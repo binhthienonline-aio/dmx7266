@@ -4,160 +4,200 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>7266 BÁO CÁO & TRUYỀN THÔNG</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=4">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=4">
+  <link rel="icon" type="image/png" href="./icon.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=5">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #060911; color: #f8fafc; }
-    .glass-panel { background: rgba(15, 23, 42, 0.88); backdrop-filter: blur(12px); border: 1px solid rgba(51, 65, 85, 0.65); }
-    .text-gold-gradient { background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .btn-gold { background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #090d16; font-weight: 800; }
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050810; color: #ffffff; }
+    .panel-card { background: #0c1322; border: 1.5px solid #1e293b; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+    .text-gold { color: #fbbf24; }
+    .btn-gold { background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%); color: #050810; font-weight: 800; }
+    .btn-gold:disabled, .btn-green:disabled { opacity: 0.38; cursor: not-allowed; filter: grayscale(0.7); }
+    .btn-green { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); color: #050810; font-weight: 800; }
+    .chip-btn { background: #131d31; border: 1px solid #334155; color: #f8fafc; font-weight: 700; transition: all 0.12s; }
+    .chip-btn:active { transform: scale(0.95); background: #f59e0b; color: #050810; border-color: #fbbf24; }
+    .chip-zero { background: #3f151d; border: 1px solid #be123c; color: #fda4af; font-weight: 800; }
+    .chip-zero:active { transform: scale(0.95); background: #e11d48; color: #ffffff; }
   </style>
 </head>
-<body class="antialiased pb-12 selection:bg-amber-500 selection:text-slate-900">
+<body class="antialiased pb-14 selection:bg-amber-400 selection:text-slate-950">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800">
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+  <!-- HEADER CỐ ĐỊNH -->
+  <header class="sticky top-0 z-40 bg-[#080d19]/95 backdrop-blur-md border-b border-slate-800">
+    <div class="max-w-xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <a href="./index.html" title="Quay về Trang Chủ 7266" class="w-9 h-9 shrink-0 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-amber-400">
-          <i class="fa-solid fa-arrow-left"></i>
+        <a href="./index.html" title="Về Trang Chủ 7266" class="w-10 h-10 shrink-0 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-sm shadow">
+          <i class="fa-solid fa-arrow-left text-base"></i>
         </a>
         <div class="truncate">
-          <h1 class="text-sm sm:text-lg font-extrabold text-gold-gradient truncate">7266 ĐẾM SỐ & TRUYỀN THÔNG</h1>
-          <p class="text-[11px] text-slate-400 truncate">Báo Cáo Cuối Ngày & Thống Kê Tự Động</p>
+          <h1 class="text-base sm:text-lg font-extrabold text-amber-400 tracking-tight truncate">7266 ĐẾM SỐ & TRUYỀN THÔNG</h1>
+          <p class="text-xs font-semibold text-slate-300 truncate">Báo Cáo Cuối Ngày Leader Room Chính</p>
         </div>
       </div>
 
-      <button id="btnAdminToggle" onclick="handleAdminAuth()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-400 flex items-center gap-1.5 cursor-pointer shrink-0">
+      <button id="btnAdminToggle" onclick="handleAdminAuth()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-slate-800 border border-slate-600 text-amber-400 flex items-center gap-1.5 cursor-pointer shrink-0">
         <i class="fa-solid fa-gear"></i>
         <span id="adminBtnLabel">Admin</span>
       </button>
     </div>
 
-    <!-- THANH 3 TAB CHÍNH -->
-    <div class="max-w-4xl mx-auto px-3 sm:px-6 pb-2.5 grid grid-cols-3 gap-1.5">
-      <button onclick="switchTab('INPUT')" id="tabBtnINPUT" class="py-2 rounded-xl text-xs font-extrabold btn-gold shadow cursor-pointer">
+    <!-- 3 TAB ĐIỀU HƯỚNG LỚN DỄ BẤM -->
+    <div class="max-w-xl mx-auto px-3 pb-2.5 grid grid-cols-3 gap-2">
+      <button onclick="switchTab('INPUT')" id="tabBtnINPUT" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold btn-gold shadow cursor-pointer">
         <i class="fa-solid fa-pen-to-square mr-1"></i> Nhập Báo Cáo
       </button>
-      <button onclick="switchTab('STATS')" id="tabBtnSTATS" class="py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700/70 cursor-pointer">
+      <button onclick="switchTab('STATS')" id="tabBtnSTATS" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-200 border border-slate-700 cursor-pointer">
         <i class="fa-solid fa-chart-column mr-1"></i> Thống Kê
       </button>
-      <button onclick="switchTab('ADMIN')" id="tabBtnADMIN" class="py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700/70 cursor-pointer">
+      <button onclick="switchTab('ADMIN')" id="tabBtnADMIN" class="py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-200 border border-slate-700 cursor-pointer">
         <i class="fa-solid fa-sliders mr-1"></i> + Hạng Mục
       </button>
     </div>
   </header>
 
-  <main class="max-w-4xl mx-auto px-3 sm:px-6 pt-4">
+  <main class="max-w-xl mx-auto px-3 pt-3.5">
 
-    <!-- ==================== TAB 1: LEADER NHẬP BÁO CÁO ==================== -->
-    <section id="sectionINPUT" class="space-y-4">
-      <div class="glass-panel rounded-2xl p-4 space-y-3.5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+    <!-- ==================== TAB 1: NHẬP BÁO CÁO (TỐI ƯU MÀN HÌNH DỌC) ==================== -->
+    <section id="sectionINPUT" class="space-y-3.5">
+      <div class="panel-card rounded-2xl p-3.5 space-y-3.5">
+
+        <!-- KHỐI CHỌN LEADER ROOM CHÍNH & NGÀY -->
+        <div class="space-y-3">
           <div>
-            <label class="block text-[11px] font-bold uppercase text-amber-400 mb-1">Ngày báo cáo *</label>
-            <input type="date" id="reportDate" onchange="loadExistingReportForDate()" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm font-bold text-white focus:border-amber-500 focus:outline-none">
+            <label class="block text-xs font-extrabold uppercase text-amber-400 mb-1.5">
+              <i class="fa-solid fa-user-shield mr-1"></i> LEADER ROOM CHÍNH *
+            </label>
+            <select id="reportSender" onchange="validateFormState()" class="w-full bg-[#060a14] border-2 border-amber-500/70 rounded-xl px-3.5 py-3 text-sm sm:text-base font-extrabold text-white focus:border-amber-400 focus:outline-none">
+              <option value="">-- Bấm chọn Leader trực báo cáo --</option>
+              <option value="Nguyễn Văn Quyền - 82654">Nguyễn Văn Quyền - 82654</option>
+              <option value="Nguyễn Ngọc Tân - 137502">Nguyễn Ngọc Tân - 137502</option>
+              <option value="Lưu Thị Tuyết Nhi - 137506">Lưu Thị Tuyết Nhi - 137506</option>
+              <option value="Võ Văn Lượng - 137501">Võ Văn Lượng - 137501</option>
+              <option value="Lê Thị Thu Hiền - 170206">Lê Thị Thu Hiền - 170206</option>
+              <option value="Lưu Văn Nhật - 181846">Lưu Văn Nhật - 181846</option>
+              <option value="Phạm Xuân Toàn - 281296">Phạm Xuân Toàn - 281296</option>
+              <option value="Võ Quốc Cường - 269200">Võ Quốc Cường - 269200</option>
+            </select>
           </div>
+
           <div>
-            <label class="block text-[11px] font-bold uppercase text-sky-400 mb-1">Leader trực báo cáo *</label>
-            <input type="text" id="reportSender" placeholder="VD: Cường HHT, Lượng..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+            <label class="block text-xs font-extrabold uppercase text-sky-400 mb-1.5">
+              <i class="fa-regular fa-calendar-check mr-1"></i> NGÀY BÁO CÁO *
+            </label>
+            <input type="date" id="reportDate" onchange="loadExistingReportForDate()" class="w-full bg-[#060a14] border-2 border-slate-700 rounded-xl px-3.5 py-3 text-sm sm:text-base font-extrabold text-amber-300 focus:border-amber-400 focus:outline-none">
           </div>
         </div>
 
-        <div id="statusDateBadge" class="text-[11px] text-slate-400 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2">
-          <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1"></i> Đang tải danh sách hạng mục...
+        <!-- TRẠNG THÁI DỮ LIỆU NGÀY -->
+        <div id="statusDateBadge" class="text-xs font-bold text-slate-200 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 leading-snug">
+          <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1"></i> Đang tải danh sách hạng mục từ Google Sheet...
         </div>
 
-        <!-- DANH SÁCH Ô NHẬP ĐỘNG -->
-        <div id="dynamicFieldsContainer" class="space-y-3 pt-1"></div>
+        <!-- DANH SÁCH CÁC HẠNG MỤC NHẬP LIỆU + NÚT BẤM NHANH -->
+        <div id="dynamicFieldsContainer" class="space-y-3"></div>
 
-        <!-- XEM TRƯỚC TIN NHẮN ROOM CHÍNH -->
-        <div class="bg-slate-950 border border-amber-500/35 rounded-xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold uppercase text-amber-400"><i class="fa-brands fa-rocketchat mr-1"></i> Bản xem trước gửi Room Chính</span>
-            <button type="button" onclick="copyRoomText()" class="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
-              <i class="fa-regular fa-copy mr-1"></i> Copy tin nhắn
+        <!-- KHUNG XEM TRƯỚC TIN NHẮN ROOM CHÍNH -->
+        <div class="bg-[#060a14] border-2 border-amber-500/50 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold uppercase text-amber-400">
+              <i class="fa-brands fa-rocketchat mr-1"></i> Xem Trước Tin Nhắn Room Chính
+            </span>
+            <button type="button" onclick="copyRoomText()" class="px-3 py-1.5 rounded-lg bg-sky-400 active:bg-sky-300 text-slate-950 text-xs font-extrabold cursor-pointer">
+              <i class="fa-regular fa-copy mr-1"></i> Copy
             </button>
           </div>
-          <pre id="roomPreviewBox" class="text-xs text-slate-200 whitespace-pre-wrap font-sans leading-relaxed bg-slate-900/80 p-3 rounded-lg border border-slate-800"></pre>
+          <pre id="roomPreviewBox" class="text-xs sm:text-sm font-semibold text-white whitespace-pre-wrap font-sans leading-relaxed bg-[#0c1322] p-3 rounded-lg border border-slate-800"></pre>
         </div>
 
-        <!-- NÚT LƯU & COPY -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-          <button type="button" onclick="submitDailyReport(false)" class="py-3 rounded-xl text-sm font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg cursor-pointer">
-            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Lưu Vào Google Sheet
+        <!-- CẢNH BÁO CÁC MỤC BẮT BUỘC CHƯA ĐIỀN -->
+        <div id="missingWarningBox" class="hidden bg-rose-950/80 border border-rose-500/80 rounded-xl px-3.5 py-2.5 text-xs font-bold text-rose-200 leading-relaxed"></div>
+
+        <!-- 2 NÚT HÀNH ĐỘNG CHÍNH (KHÓA NẾU CHƯA NHẬP ĐỦ) -->
+        <div class="space-y-2.5 pt-1">
+          <button type="button" id="btnSubmitAndCopy" onclick="submitDailyReport(true)" disabled class="w-full py-3.5 rounded-xl text-sm sm:text-base btn-gold shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-paper-plane"></i> LƯU SHEET & COPY BÁO CÁO ROOM
           </button>
-          <button type="button" onclick="submitDailyReport(true)" class="py-3 rounded-xl text-sm btn-gold shadow-lg cursor-pointer">
-            <i class="fa-solid fa-paper-plane mr-1"></i> Lưu Sheet & Copy Báo Cáo
+          <button type="button" id="btnSubmitOnly" onclick="submitDailyReport(false)" disabled class="w-full py-3 rounded-xl text-xs sm:text-sm btn-green shadow flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Chỉ Lưu Vào Google Sheet
           </button>
         </div>
       </div>
     </section>
 
     <!-- ==================== TAB 2: THỐNG KÊ NGÀY / TUẦN / THÁNG ==================== -->
-    <section id="sectionSTATS" class="hidden space-y-4">
-      <div class="glass-panel rounded-2xl p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 bg-slate-900 p-1 rounded-xl border border-slate-800">
-            <button onclick="setStatsRange('DAY')" id="rangeDAY" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 cursor-pointer">Theo Ngày</button>
-            <button onclick="setStatsRange('WEEK')" id="rangeWEEK" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 cursor-pointer">Tuần Này</button>
-            <button onclick="setStatsRange('MONTH')" id="rangeMONTH" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 cursor-pointer">Tháng Này</button>
-          </div>
-          <input type="date" id="statsAnchorDate" onchange="renderStatistics()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-1.5 text-xs font-bold text-white">
+    <section id="sectionSTATS" class="hidden space-y-3.5">
+      <div class="panel-card rounded-2xl p-3.5 space-y-3">
+        <div class="grid grid-cols-3 gap-1.5 bg-[#060a14] p-1.5 rounded-xl border border-slate-800">
+          <button onclick="setStatsRange('DAY')" id="rangeDAY" class="py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer">Theo Ngày</button>
+          <button onclick="setStatsRange('WEEK')" id="rangeWEEK" class="py-2 rounded-lg text-xs font-bold text-slate-200 cursor-pointer">Tuần Này</button>
+          <button onclick="setStatsRange('MONTH')" id="rangeMONTH" class="py-2 rounded-lg text-xs font-bold text-slate-200 cursor-pointer">Tháng Này</button>
         </div>
 
-        <p id="statsRangeDesc" class="text-xs text-sky-400 font-semibold"></p>
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-300">Mốc thời gian:</span>
+          <input type="date" id="statsAnchorDate" onchange="renderStatistics()" class="bg-[#060a14] border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-extrabold text-amber-300">
+        </div>
 
-        <!-- THẺ TỔNG HỢP TỪNG HẠNG MỤC -->
-        <div id="statsSummaryCards" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+        <p id="statsRangeDesc" class="text-xs font-extrabold text-sky-400"></p>
+
+        <!-- THẺ TỔNG HỢP SỐ LIỆU -->
+        <div id="statsSummaryCards" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- BẢNG CHI TIẾT TỪNG NGÀY TRONG KỲ -->
-      <div class="glass-panel rounded-2xl p-4">
-        <h3 class="text-xs font-extrabold uppercase text-amber-400 mb-3"><i class="fa-solid fa-table-list mr-1"></i> Lịch Sử Chi Tiết Từng Ngày</h3>
+      <!-- LỊCH SỬ TỪNG NGÀY -->
+      <div class="panel-card rounded-2xl p-3.5">
+        <h3 class="text-xs font-extrabold uppercase text-amber-400 mb-3">
+          <i class="fa-solid fa-table-list mr-1"></i> Lịch Sử Chi Tiết Từng Ngày
+        </h3>
         <div id="statsHistoryList" class="space-y-2.5"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 3: ADMIN THÊM / SỬA HẠNG MỤC ==================== -->
-    <section id="sectionADMIN" class="hidden space-y-4">
-      <div id="adminLockedNotice" class="glass-panel rounded-2xl p-6 text-center space-y-3">
+    <!-- ==================== TAB 3: ADMIN QUẢN LÝ HẠNG MỤC ==================== -->
+    <section id="sectionADMIN" class="hidden space-y-3.5">
+      <div id="adminLockedNotice" class="panel-card rounded-2xl p-6 text-center space-y-3">
         <i class="fa-solid fa-lock text-3xl text-amber-400"></i>
-        <p class="text-sm font-bold text-white">Khu vực cấu hình chỉ dành cho Admin (Ông Chủ)</p>
-        <p class="text-xs text-slate-400">Đăng nhập bằng tài khoản Admin để thêm, sửa thứ tự hoặc ẩn các hạng mục báo cáo mới.</p>
-        <button onclick="handleAdminAuth()" class="btn-gold px-5 py-2.5 rounded-xl text-xs shadow cursor-pointer">Đăng Nhập Admin Ngay</button>
+        <p class="text-base font-extrabold text-white">Khu Vực Cấu Hình Dành Cho Admin</p>
+        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để thêm, sửa thứ tự hoặc xóa hạng mục báo cáo.</p>
+        <button onclick="handleAdminAuth()" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm shadow cursor-pointer">Mở Khóa Admin Ngay</button>
       </div>
 
-      <div id="adminEditorPanel" class="hidden glass-panel rounded-2xl p-4 space-y-3.5">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      <div id="adminEditorPanel" class="hidden panel-card rounded-2xl p-3.5 space-y-3.5">
+        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
           <div>
-            <h3 class="text-sm font-extrabold text-gold-gradient">Quản Lý Các Hạng Mục Báo Cáo</h3>
-            <p class="text-[11px] text-slate-400">Thêm nhóm chỉ số mới bất kỳ lúc nào (tự động đồng bộ form nhập & thống kê).</p>
+            <h3 class="text-sm font-extrabold text-amber-400">Danh Sách Hạng Mục Báo Cáo</h3>
+            <p class="text-[11px] text-slate-300">Thêm chỉ số mới bất kỳ lúc nào.</p>
           </div>
-          <button onclick="addNewCustomField()" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-emerald-500 hover:bg-emerald-400 text-slate-950 cursor-pointer shrink-0">
-            <i class="fa-solid fa-plus mr-1"></i> Thêm Hạng Mục
+          <button onclick="addNewCustomField()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold btn-green cursor-pointer shrink-0">
+            <i class="fa-solid fa-plus mr-1"></i> Thêm Mục
           </button>
         </div>
 
-        <div id="adminFieldsList" class="space-y-2.5"></div>
+        <div id="adminFieldsList" class="space-y-3"></div>
 
-        <div class="pt-2 flex justify-end">
-          <button onclick="saveAdminFieldsToSheet()" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg cursor-pointer">
-            <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu Cấu Hình Hạng Mục
-          </button>
-        </div>
+        <button onclick="saveAdminFieldsToSheet()" class="w-full btn-gold py-3.5 rounded-xl text-sm shadow-lg cursor-pointer">
+          <i class="fa-solid fa-floppy-disk mr-1"></i> LƯU CẤU HÌNH HẠNG MỤC
+        </button>
       </div>
     </section>
 
   </main>
 
   <script>
-    // DÁN LINK WEB APP CỦA DỰ ÁN "7266 TRUYỀN THÔNG" VÀO ĐÂY:
     const REPORT_API_URL = "https://script.google.com/macros/s/AKfycby2oqv1AVZP5eWVl6h5LSuaaMPFYN88Mip1otwedgUXV4Oerho56jIlx2qMP_-yGyAa/exec";
+
+    // BỘ NÚT BẤM NHANH (QUICK CHIPS) TỐI ƯU CHO ĐIỆN THOẠI
+    const PRODUCT_CHIPS = [
+      "ĐT", "Laptop", "Tablet", "RO", "Hút bụi", "Gia dụng", "ĐCNB",
+      "Phụ kiện", "TV", "Loa kéo", "Tủ lạnh", "Máy giặt", "Máy lạnh", "Máy nước nóng"
+    ];
+
+    const REASON_CHIPS = [
+      "Khách cũ", "Khách nôn", "Đông khách", "Khách lớn tuổi", "Không mang ĐT", "Khách từ chối"
+    ];
 
     let FIELDS = [];
     let REPORTS = [];
@@ -171,17 +211,19 @@
 
     function getTodayISO() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
       const today = getTodayISO();
       document.getElementById('reportDate').value = today;
       document.getElementById('statsAnchorDate').value = today;
-      document.getElementById('reportSender').value = localStorage.getItem('7266_last_leader') || '';
+
+      const savedLeader = localStorage.getItem('7266_last_leader_room') || '';
+      const selEl = document.getElementById('reportSender');
+      if ([...selEl.options].some(o => o.value === savedLeader)) {
+        selEl.value = savedLeader;
+      }
 
       await fetchInitData();
     });
@@ -198,7 +240,7 @@
           renderAdminFieldsEditor();
         }
       } catch (err) {
-        document.getElementById('statusDateBadge').innerHTML = `<span class="text-rose-400 font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Chưa kết nối được API Google Sheet. Vui lòng kiểm tra lại REPORT_API_URL!</span>`;
+        document.getElementById('statusDateBadge').innerHTML = `<span class="text-rose-400 font-extrabold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Lỗi kết nối máy chủ Google! Vui lòng tải lại trang.</span>`;
       }
     }
 
@@ -206,16 +248,14 @@
       ['INPUT', 'STATS', 'ADMIN'].forEach(t => {
         document.getElementById('section' + t).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById('tabBtn' + t);
-        if (t === tab) {
-          btn.className = "py-2 rounded-xl text-xs font-extrabold btn-gold shadow cursor-pointer";
-        } else {
-          btn.className = "py-2 rounded-xl text-xs font-bold bg-slate-800/90 text-slate-300 border border-slate-700/70 cursor-pointer";
-        }
+        btn.className = (t === tab)
+          ? "py-2.5 rounded-xl text-xs sm:text-sm font-extrabold btn-gold shadow cursor-pointer"
+          : "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-200 border border-slate-700 cursor-pointer";
       });
       if (tab === 'STATS') renderStatistics();
     }
 
-    // ================= XỬ LÝ FORM NHẬP BÁO CÁO =================
+    // ================= TẢI DỮ LIỆU NGÀY & RENDER Ô NHẬP + NÚT BẤM NHANH =================
     function loadExistingReportForDate() {
       const dateVal = document.getElementById('reportDate').value;
       const found = REPORTS.find(r => r.date === dateVal);
@@ -223,33 +263,84 @@
 
       if (found) {
         CURRENT_VALUES = { ...found.values };
-        if (found.sender) document.getElementById('reportSender').value = found.sender;
-        badge.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check mr-1"></i>Đã có báo cáo ngày ${dateVal.split('-').reverse().join('/')}</span> (Cập nhật lúc ${found.updatedAt} bởi ${found.sender}) — Bạn có thể chỉnh sửa và lưu đè.`;
+        const selEl = document.getElementById('reportSender');
+        if (found.sender && [...selEl.options].some(o => o.value === found.sender)) {
+          selEl.value = found.sender;
+        }
+        badge.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có dữ liệu ngày ${dateVal.split('-').reverse().join('/')}</span> (Lưu lúc ${found.updatedAt} bởi ${found.sender}).`;
       } else {
         CURRENT_VALUES = {};
         FIELDS.forEach(f => {
           if (f.type === 'select') CURRENT_VALUES[f.id] = 'ht';
         });
-        badge.innerHTML = `<span class="text-amber-300 font-bold"><i class="fa-solid fa-sparkles mr-1"></i>Ngày ${dateVal.split('-').reverse().join('/')} chưa có dữ liệu</span> — Mời Leader điền thông số bên dưới.`;
+        badge.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-sparkles mr-1"></i>Ngày ${dateVal.split('-').reverse().join('/')} chưa có báo cáo</span> — Vui lòng điền đủ tất cả mục bên dưới.`;
       }
 
       renderDynamicInputs();
       updateRoomPreview();
+      validateFormState();
+    }
+
+    function getQuickChipsHTML(field) {
+      const fid = field.id;
+      const lbl = field.label.toLowerCase();
+
+      // 1. Nút bấm nhanh cho các ô SỐ
+      if (field.type === 'number') {
+        return `
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <button type="button" onclick="setExactValue('${fid}', '0')" class="chip-zero px-3 py-1.5 rounded-lg text-xs cursor-pointer">0 (Không có)</button>
+            <button type="button" onclick="adjustNumberValue('${fid}', -1)" class="chip-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">-1</button>
+            <button type="button" onclick="adjustNumberValue('${fid}', 1)" class="chip-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">+1</button>
+            <button type="button" onclick="adjustNumberValue('${fid}', 5)" class="chip-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">+5</button>
+          </div>
+        `;
+      }
+
+      // 2. Nút bấm nhanh cho dòng SP lostsale (giống ảnh mẫu 7266)
+      if (fid === 'f_lost_sp' || lbl.includes('sp') || lbl.includes('sản phẩm')) {
+        const chips = PRODUCT_CHIPS.map(item =>
+          `<button type="button" onclick="appendChipText('${fid}', '${item}')" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">+ ${item}</button>`
+        ).join('');
+        return `
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <button type="button" onclick="setExactValue('${fid}', '0')" class="chip-zero px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">0 (Không có)</button>
+            ${chips}
+          </div>
+        `;
+      }
+
+      // 3. Nút bấm nhanh cho dòng Nguyên nhân chưa mời Like
+      if (fid === 'f_like_reason' || lbl.includes('nguyên nhân') || lbl.includes('like')) {
+        const chips = REASON_CHIPS.map(item =>
+          `<button type="button" onclick="appendChipText('${fid}', '${item}')" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">+ ${item}</button>`
+        ).join('');
+        return `
+          <div class="flex flex-wrap gap-1.5 pt-2">
+            <button type="button" onclick="setExactValue('${fid}', 'Đầy đủ 100%')" class="chip-zero px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">Đầy đủ 100%</button>
+            ${chips}
+          </div>
+        `;
+      }
+
+      return '';
     }
 
     function renderDynamicInputs() {
       const container = document.getElementById('dynamicFieldsContainer');
       container.innerHTML = FIELDS.map(f => {
         const val = CURRENT_VALUES[f.id] !== undefined ? CURRENT_VALUES[f.id] : '';
+        const isEmpty = String(val).trim() === '';
+        const borderClass = isEmpty ? 'border-rose-500/60' : 'border-slate-700';
         let inputHTML = '';
 
         if (f.type === 'select') {
           inputHTML = `
             <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="setSelectField('${f.id}', 'ht')" class="py-2 rounded-xl text-xs font-extrabold border transition cursor-pointer ${val === 'ht' ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">
+              <button type="button" onclick="setExactValue('${f.id}', 'ht')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer ${val === 'ht' ? 'bg-emerald-400 text-slate-950 border-emerald-300 shadow' : 'bg-[#060a14] text-slate-300 border-slate-700'}">
                 <i class="fa-solid fa-check mr-1"></i> Hoàn tất (ht)
               </button>
-              <button type="button" onclick="setSelectField('${f.id}', 'chưa ht')" class="py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${val === 'chưa ht' ? 'bg-rose-500 text-white border-rose-400' : 'bg-slate-900 text-slate-300 border-slate-700'}">
+              <button type="button" onclick="setExactValue('${f.id}', 'chưa ht')" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer ${val === 'chưa ht' ? 'bg-rose-500 text-white border-rose-400 shadow' : 'bg-[#060a14] text-slate-300 border-slate-700'}">
                 <i class="fa-solid fa-clock mr-1"></i> Chưa hoàn tất
               </button>
             </div>
@@ -257,38 +348,109 @@
         } else if (f.type === 'number') {
           inputHTML = `
             <div class="relative">
-              <input type="number" step="any" inputmode="decimal" value="${val}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Nhập số...'}"
-                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-amber-300 focus:border-amber-500 focus:outline-none">
-              ${f.unit ? `<span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-extrabold text-slate-400">${f.unit}</span>` : ''}
+              <input id="inp_${f.id}" type="number" step="any" inputmode="decimal" value="${val}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Bắt buộc nhập số...'}"
+                class="w-full bg-[#060a14] border-2 ${borderClass} rounded-xl px-3.5 py-3 text-base font-extrabold text-amber-300 focus:border-amber-400 focus:outline-none">
+              ${f.unit ? `<span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-extrabold text-amber-400">${f.unit}</span>` : ''}
             </div>
+            ${getQuickChipsHTML(f)}
           `;
         } else {
           inputHTML = `
-            <input type="text" value="${String(val).replace(/"/g, '&quot;')}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Nhập nội dung...'}"
-              class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none">
+            <div class="relative">
+              <input id="inp_${f.id}" type="text" value="${String(val).replace(/"/g, '&quot;')}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Bắt buộc nhập hoặc bấm nút bên dưới...'}"
+                class="w-full bg-[#060a14] border-2 ${borderClass} rounded-xl px-3.5 py-3 pr-10 text-sm sm:text-base font-bold text-white focus:border-amber-400 focus:outline-none">
+              ${!isEmpty ? `<button type="button" onclick="setExactValue('${f.id}', '')" title="Xóa trắng" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-circle-xmark"></i></button>` : ''}
+            </div>
+            ${getQuickChipsHTML(f)}
           `;
         }
 
         return `
-          <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-3">
-            <label class="block text-xs font-bold text-slate-200 mb-1.5">
-              <span class="text-amber-400 font-extrabold mr-1">${f.stt}.</span> ${f.label}
-            </label>
+          <div class="bg-[#090f1d] border ${isEmpty ? 'border-rose-500/40' : 'border-slate-800'} rounded-xl p-3.5">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <label class="text-xs sm:text-sm font-extrabold text-white leading-snug">
+                <span class="text-amber-400 mr-1">${f.stt}.</span>${f.label} <span class="text-rose-400">*</span>
+              </label>
+              ${isEmpty ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">Bắt buộc</span>` : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Đã nhập</span>`}
+            </div>
             ${inputHTML}
           </div>
         `;
       }).join('');
     }
 
-    function setSelectField(id, val) {
+    function setExactValue(id, val) {
       CURRENT_VALUES[id] = val;
       renderDynamicInputs();
       updateRoomPreview();
+      validateFormState();
+    }
+
+    function adjustNumberValue(id, delta) {
+      const cur = parseFloat(CURRENT_VALUES[id]);
+      const base = isNaN(cur) ? 0 : cur;
+      const next = Math.max(0, Math.round((base + delta) * 100) / 100);
+      CURRENT_VALUES[id] = String(next);
+      renderDynamicInputs();
+      updateRoomPreview();
+      validateFormState();
+    }
+
+    function appendChipText(id, text) {
+      let cur = String(CURRENT_VALUES[id] || '').trim();
+      if (cur === '' || cur === '0' || cur === 'Đầy đủ 100%') {
+        CURRENT_VALUES[id] = text;
+      } else {
+        const parts = cur.split(',').map(s => s.trim()).filter(Boolean);
+        if (!parts.includes(text)) {
+          parts.push(text);
+        }
+        CURRENT_VALUES[id] = parts.join(', ');
+      }
+      renderDynamicInputs();
+      updateRoomPreview();
+      validateFormState();
     }
 
     function onFieldInput(id, val) {
       CURRENT_VALUES[id] = val;
       updateRoomPreview();
+      validateFormState();
+    }
+
+    // ================= RÀNG BUỘC BẮT BUỘC NHẬP ĐỦ MỚI CHO CHẠY =================
+    function getMissingFieldsList() {
+      const missing = [];
+      const sender = document.getElementById('reportSender').value.trim();
+      const dateVal = document.getElementById('reportDate').value.trim();
+      if (!sender) missing.push("LEADER ROOM CHÍNH");
+      if (!dateVal) missing.push("Ngày báo cáo");
+
+      FIELDS.forEach(f => {
+        const val = CURRENT_VALUES[f.id];
+        if (val === undefined || String(val).trim() === '') {
+          missing.push(`Mục ${f.stt} (${f.label})`);
+        }
+      });
+      return missing;
+    }
+
+    function validateFormState() {
+      const missing = getMissingFieldsList();
+      const isComplete = missing.length === 0;
+      const btn1 = document.getElementById('btnSubmitAndCopy');
+      const btn2 = document.getElementById('btnSubmitOnly');
+      const warnBox = document.getElementById('missingWarningBox');
+
+      btn1.disabled = !isComplete;
+      btn2.disabled = !isComplete;
+
+      if (!isComplete) {
+        warnBox.classList.remove('hidden');
+        warnBox.innerHTML = `<i class="fa-solid fa-circle-exclamation text-rose-400 mr-1"></i> Chưa thể gửi báo cáo — Vui lòng điền đủ: <span class="text-amber-300">${missing.join(', ')}</span>.`;
+      } else {
+        warnBox.classList.add('hidden');
+      }
     }
 
     function buildRoomMessageText() {
@@ -299,7 +461,7 @@
       let lines = [`- Báo cáo Hiệu quả bán hàng ngày:${shortDate}`, ``];
       FIELDS.forEach(f => {
         const raw = CURRENT_VALUES[f.id] !== undefined ? String(CURRENT_VALUES[f.id]).trim() : '';
-        const displayVal = raw !== '' ? `${raw}${f.unit ? f.unit : ''}` : '0';
+        const displayVal = raw !== '' ? `${raw}${f.unit ? f.unit : ''}` : '...';
         lines.push(`${f.stt}. ${f.label} :${displayVal}`);
       });
       return lines.join('\n');
@@ -310,24 +472,30 @@
     }
 
     function copyRoomText() {
-      const txt = buildRoomMessageText();
-      navigator.clipboard.writeText(txt);
-      Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã copy cú pháp báo cáo Room Chính!', showConfirmButton: false, timer: 1600, background: '#0f172a', color: '#fbbf24' });
+      const missing = getMissingFieldsList();
+      if (missing.length > 0) {
+        Swal.fire({ icon: 'warning', title: 'Chưa đủ thông tin!', text: 'Vui lòng điền đầy đủ tất cả các mục trước khi copy báo cáo.', background: '#0c1322', color: '#fff' });
+        return;
+      }
+      navigator.clipboard.writeText(buildRoomMessageText());
+      Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã copy cú pháp báo cáo Room Chính!', showConfirmButton: false, timer: 1600, background: '#0c1322', color: '#fbbf24' });
     }
 
     async function submitDailyReport(shouldCopy) {
-      const dateVal = document.getElementById('reportDate').value;
-      const sender = document.getElementById('reportSender').value.trim();
-      if (!dateVal || !sender) {
-        Swal.fire({ icon: 'warning', title: 'Thiếu thông tin', text: 'Vui lòng chọn Ngày báo cáo và nhập tên Leader trực!', background: '#0f172a', color: '#fff' });
+      const missing = getMissingFieldsList();
+      if (missing.length > 0) {
+        Swal.fire({ icon: 'warning', title: 'Thiếu thông tin bắt buộc', text: 'Còn thiếu: ' + missing.join(', '), background: '#0c1322', color: '#fff' });
         return;
       }
 
-      localStorage.setItem('7266_last_leader', sender);
+      const dateVal = document.getElementById('reportDate').value;
+      const sender = document.getElementById('reportSender').value.trim();
+
+      localStorage.setItem('7266_last_leader_room', sender);
       const roomText = buildRoomMessageText();
       if (shouldCopy) navigator.clipboard.writeText(roomText);
 
-      Swal.fire({ title: 'Đang lưu lên Google Sheet...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+      Swal.fire({ title: 'Đang lưu lên Google Sheet...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0c1322', color: '#fff' });
       try {
         const res = await fetch(REPORT_API_URL, {
           method: 'POST',
@@ -347,15 +515,15 @@
           renderStatistics();
           Swal.fire({
             icon: 'success',
-            title: shouldCopy ? 'Đã lưu Sheet & Copy tin nhắn!' : 'Đã lưu báo cáo thành công!',
-            text: shouldCopy ? 'Bạn chỉ cần dán (Paste) vào Room Chính nữa là xong.' : '',
-            timer: 1800, showConfirmButton: false, background: '#0f172a', color: '#fff'
+            title: shouldCopy ? 'Đã lưu Sheet & Copy báo cáo!' : 'Đã lưu báo cáo thành công!',
+            text: shouldCopy ? 'Chỉ cần dán (Paste) vào Room Chính nữa là hoàn tất.' : '',
+            timer: 1800, showConfirmButton: false, background: '#0c1322', color: '#fff'
           });
         } else {
           throw new Error(out.message || 'Lỗi lưu dữ liệu');
         }
       } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: err.message, background: '#0f172a', color: '#fff' });
+        Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: err.message, background: '#0c1322', color: '#fff' });
       }
     }
 
@@ -365,8 +533,8 @@
       ['DAY', 'WEEK', 'MONTH'].forEach(m => {
         const btn = document.getElementById('range' + m);
         btn.className = (m === mode)
-          ? "px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-500 text-slate-950 cursor-pointer"
-          : "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 cursor-pointer";
+          ? "py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer"
+          : "py-2 rounded-lg text-xs font-bold text-slate-200 cursor-pointer";
       });
       renderStatistics();
     }
@@ -391,7 +559,7 @@
         const monStr = monday.toISOString().slice(0, 10);
         const sunStr = sunday.toISOString().slice(0, 10);
         filtered = REPORTS.filter(r => r.date >= monStr && r.date <= sunStr);
-        desc = `Tuần từ ${monStr.split('-').reverse().join('/')} đến ${sunStr.split('-').reverse().join('/')} (${filtered.length} ngày đã báo cáo)`;
+        desc = `Tuần ${monStr.split('-').reverse().join('/')} – ${sunStr.split('-').reverse().join('/')} (${filtered.length} ngày)`;
       } else {
         const ym = anchorStr.slice(0, 7);
         filtered = REPORTS.filter(r => r.date.startsWith(ym));
@@ -409,9 +577,9 @@
         });
         const displayTotal = Number.isInteger(total) ? total : total.toFixed(1);
         return `
-          <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
-            <p class="text-[11px] text-slate-400 line-clamp-2 leading-snug mb-1">${f.label}</p>
-            <p class="text-xl font-extrabold text-amber-400">${displayTotal}<span class="text-xs font-bold text-slate-300 ml-0.5">${f.unit || ''}</span></p>
+          <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3">
+            <p class="text-xs font-bold text-slate-300 line-clamp-2 leading-snug mb-1">${f.label}</p>
+            <p class="text-2xl font-extrabold text-amber-400">${displayTotal}<span class="text-xs font-extrabold text-white ml-1">${f.unit || ''}</span></p>
           </div>
         `;
       }).join('');
@@ -419,18 +587,18 @@
       document.getElementById('statsSummaryCards').innerHTML = cardsHTML || `<p class="col-span-full text-xs text-slate-400">Chưa có chỉ số tổng hợp.</p>`;
 
       const histHTML = filtered.map(r => `
-        <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-3 space-y-1.5">
-          <div class="flex items-center justify-between">
+        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-sky-400"><i class="fa-regular fa-calendar mr-1"></i>${r.date.split('-').reverse().join('/')} • ${r.sender}</span>
-            <button onclick="navigator.clipboard.writeText(\`${r.roomText.replace(/`/g, '\\`')}\`); Swal.fire({toast:true,position:'bottom',icon:'success',title:'Đã copy!',showConfirmButton:false,timer:1000,background:'#0f172a',color:'#fff'})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-[10px] font-bold text-slate-300 cursor-pointer">
+            <button onclick="navigator.clipboard.writeText(\`${r.roomText.replace(/`/g, '\\`')}\`); Swal.fire({toast:true,position:'bottom',icon:'success',title:'Đã copy!',showConfirmButton:false,timer:1000,background:'#0c1322',color:'#fff'})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer shrink-0">
               Copy
             </button>
           </div>
-          <pre class="text-[11px] text-slate-300 whitespace-pre-wrap font-sans leading-relaxed">${r.roomText}</pre>
+          <pre class="text-xs font-semibold text-slate-100 whitespace-pre-wrap font-sans leading-relaxed">${r.roomText}</pre>
         </div>
       `).join('');
 
-      document.getElementById('statsHistoryList').innerHTML = histHTML || `<p class="text-center py-6 text-xs text-slate-500">Chưa có dữ liệu báo cáo trong khoảng thời gian này.</p>`;
+      document.getElementById('statsHistoryList').innerHTML = histHTML || `<p class="text-center py-6 text-xs font-bold text-slate-400">Chưa có dữ liệu báo cáo trong khoảng thời gian này.</p>`;
     }
 
     // ================= ADMIN QUẢN LÝ HẠNG MỤC =================
@@ -444,22 +612,22 @@
       }
 
       const { value: formVals } = await Swal.fire({
-        title: '<span class="text-amber-400 font-bold text-base">Xác Thực Admin 7266</span>',
+        title: '<span class="text-amber-400 font-extrabold text-base">Xác Thực Admin 7266</span>',
         html: `
-          <input id="adm-email" type="email" value="${ADMIN_CRED.email}" class="swal2-input !bg-slate-800 !text-white !border-slate-700 !text-sm !w-full !mx-0" placeholder="Gmail Admin...">
-          <input id="adm-pin" type="password" value="${ADMIN_CRED.pin}" class="swal2-input !bg-slate-800 !text-white !border-slate-700 !text-sm !w-full !mx-0 !mt-3" placeholder="Mã PIN...">
+          <input id="adm-email" type="email" value="${ADMIN_CRED.email}" class="swal2-input !bg-slate-900 !text-white !border-slate-700 !text-sm !w-full !mx-0" placeholder="Gmail Admin...">
+          <input id="adm-pin" type="password" value="${ADMIN_CRED.pin}" class="swal2-input !bg-slate-900 !text-white !border-slate-700 !text-sm !w-full !mx-0 !mt-3" placeholder="Mã PIN...">
         `,
         showCancelButton: true,
         confirmButtonText: 'Mở Khóa',
         cancelButtonText: 'Đóng',
         confirmButtonColor: '#f59e0b',
-        background: '#0f172a', color: '#fff',
+        background: '#0c1322', color: '#fff',
         preConfirm: () => [document.getElementById('adm-email').value, document.getElementById('adm-pin').value]
       });
 
       if (formVals) {
         const [email, pin] = formVals;
-        Swal.fire({ title: 'Đang kiểm tra...', didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+        Swal.fire({ title: 'Đang kiểm tra...', didOpen: () => Swal.showLoading(), background: '#0c1322', color: '#fff' });
         try {
           const res = await fetch(REPORT_API_URL, {
             method: 'POST',
@@ -476,12 +644,12 @@
             document.getElementById('adminLockedNotice').classList.add('hidden');
             document.getElementById('adminEditorPanel').classList.remove('hidden');
             renderAdminFieldsEditor();
-            Swal.fire({ icon: 'success', title: 'Đã mở quyền Admin!', timer: 900, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+            Swal.fire({ icon: 'success', title: 'Đã mở quyền Admin!', timer: 900, showConfirmButton: false, background: '#0c1322', color: '#fff' });
           } else {
-            Swal.fire({ icon: 'error', title: 'Sai thông tin', text: out.message, background: '#0f172a', color: '#fff' });
+            Swal.fire({ icon: 'error', title: 'Sai thông tin', text: out.message, background: '#0c1322', color: '#fff' });
           }
         } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#0f172a', color: '#fff' });
+          Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#0c1322', color: '#fff' });
         }
       }
     }
@@ -489,22 +657,22 @@
     function renderAdminFieldsEditor() {
       const listEl = document.getElementById('adminFieldsList');
       listEl.innerHTML = FIELDS.map((f, idx) => `
-        <div class="bg-slate-900 border border-slate-700/80 rounded-xl p-3 space-y-2">
+        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
           <div class="flex items-center gap-2">
-            <input type="text" value="${f.stt}" onchange="FIELDS[${idx}].stt = this.value" placeholder="STT" class="w-12 bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-xs font-bold text-amber-400 text-center">
-            <input type="text" value="${f.label.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].label = this.value" placeholder="Tên hạng mục..." class="flex-1 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white">
-            <button type="button" onclick="removeFieldRow(${idx})" class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer shrink-0">
+            <input type="text" value="${f.stt}" onchange="FIELDS[${idx}].stt = this.value" placeholder="STT" class="w-12 bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-extrabold text-amber-400 text-center">
+            <input type="text" value="${f.label.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].label = this.value" placeholder="Tên hạng mục..." class="flex-1 bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-extrabold text-white">
+            <button type="button" onclick="removeFieldRow(${idx})" class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer shrink-0">
               <i class="fa-solid fa-trash text-xs"></i>
             </button>
           </div>
           <div class="grid grid-cols-3 gap-2">
-            <select onchange="FIELDS[${idx}].type = this.value" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">
-              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Nhập Số (Cộng dồn)</option>
-              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Nhập Chữ / Ghi chú</option>
-              <option value="select" ${f.type === 'select' ? 'selected' : ''}>Chọn ht / chưa ht</option>
+            <select onchange="FIELDS[${idx}].type = this.value" class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
+              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Nhập Số</option>
+              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Nhập Chữ</option>
+              <option value="select" ${f.type === 'select' ? 'selected' : ''}>ht / chưa ht</option>
             </select>
-            <input type="text" value="${f.unit}" onchange="FIELDS[${idx}].unit = this.value" placeholder="Đơn vị (VD: tr)" class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">
-            <input type="text" value="${f.placeholder.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].placeholder = this.value" placeholder="Gợi ý nhập..." class="bg-slate-950 border border-slate-700 rounded-lg px-2 py-1.5 text-[11px] text-slate-200">
+            <input type="text" value="${f.unit}" onchange="FIELDS[${idx}].unit = this.value" placeholder="Đơn vị (tr)" class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
+            <input type="text" value="${f.placeholder.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].placeholder = this.value" placeholder="Gợi ý..." class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
           </div>
         </div>
       `).join('');
@@ -517,7 +685,7 @@
         label: "Hạng mục mới",
         type: "number",
         unit: "",
-        placeholder: "Nhập số lượng...",
+        placeholder: "Nhập số...",
         isSum: true
       });
       renderAdminFieldsEditor();
@@ -530,7 +698,7 @@
 
     async function saveAdminFieldsToSheet() {
       FIELDS.forEach(f => { f.isSum = (f.type === 'number'); });
-      Swal.fire({ title: 'Đang lưu cấu hình...', didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+      Swal.fire({ title: 'Đang lưu cấu hình...', didOpen: () => Swal.showLoading(), background: '#0c1322', color: '#fff' });
       try {
         const res = await fetch(REPORT_API_URL, {
           method: 'POST',
@@ -547,12 +715,12 @@
           FIELDS = out.fields || FIELDS;
           loadExistingReportForDate();
           renderStatistics();
-          Swal.fire({ icon: 'success', title: 'Đã cập nhật hạng mục mới!', timer: 1100, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+          Swal.fire({ icon: 'success', title: 'Đã cập nhật hạng mục!', timer: 1100, showConfirmButton: false, background: '#0c1322', color: '#fff' });
         } else {
           throw new Error(out.message || 'Lỗi lưu cấu hình');
         }
       } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#0f172a', color: '#fff' });
+        Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#0c1322', color: '#fff' });
       }
     }
   </script>
