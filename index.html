@@ -90,7 +90,7 @@
           <i class="fa-solid fa-circle-notch fa-spin"></i>
         </span>
 
-        <!-- Nút Quản lý danh sách hẹn giờ / Xin quyền thông báo -->
+        <!-- Nút Quản lý danh sách hẹn giờ -->
         <button id="btnNotifyCenter" onclick="openNotifyManagerModal()" title="Danh sách lịch nhắc việc đã hẹn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer relative">
           <i class="fa-solid fa-bell text-amber-400"></i>
           <span class="hidden sm:inline">Lịch nhắc</span>
@@ -217,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Nút chọn giờ nhanh hay dùng tại siêu thị -->
         <div>
           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1.5">Chọn nhanh khung giờ vàng:</label>
           <div class="flex flex-wrap gap-1.5">
@@ -328,6 +327,7 @@
   </div>
 
   <script>
+    // ĐÃ SỬA CHUẨN CHỮ 'I' HOA TRONG LINK WEB APP
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwQaT0sf6CfCMFGwOQP0W060-pjsLww5i52O6NPRnzhuf-gENzIDoRTWI1GAPDC_cLYWw/exec";
 
     // 36 CÂU TRUYỀN ĐỘNG LỰC CHUYÊN BIỆT CHO TẬP THỂ 7266
@@ -378,7 +378,6 @@
       pin: localStorage.getItem('7266_auth_pin') || ''
     };
 
-    // Kho lưu lịch hẹn giờ Notify trên thiết bị người dùng: { [linkId]: { id, title, url, date, time, repeat, note, lastTriggeredKey } }
     let NOTIFY_MAP = {};
     try {
       NOTIFY_MAP = JSON.parse(localStorage.getItem('7266_notify_schedules') || '{}');
@@ -400,11 +399,10 @@
       showRandomQuote();
     }
 
-    // Phát tiếng chuông báo nhẹ nhàng bằng Web Audio API (không cần file mp3 ngoài)
     function playBellSound() {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const notes = [587.33, 880, 1174.66]; // D5 - A5 - D6
+        const notes = [587.33, 880, 1174.66];
         notes.forEach((freq, idx) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
@@ -420,7 +418,6 @@
       } catch (e) {}
     }
 
-    // Xin quyền thông báo đẩy của trình duyệt
     function requestBrowserNotificationPermission() {
       if ('Notification' in window && Notification.permission === 'default') {
         Notification.requestPermission();
@@ -444,7 +441,6 @@
       }
     }
 
-    // Mở Modal đặt giờ cho 1 công việc
     function openNotifyModal(linkId) {
       const item = ALL_LINKS.find(x => String(x.id) === String(linkId));
       if (!item) return;
@@ -472,13 +468,8 @@
       document.getElementById('notifyModal').classList.remove('hidden');
     }
 
-    function closeNotifyModal() {
-      document.getElementById('notifyModal').classList.add('hidden');
-    }
-
-    function quickSetTime(timeStr) {
-      document.getElementById('notifyTime').value = timeStr;
-    }
+    function closeNotifyModal() { document.getElementById('notifyModal').classList.add('hidden'); }
+    function quickSetTime(timeStr) { document.getElementById('notifyTime').value = timeStr; }
 
     function saveNotifySchedule(e) {
       e.preventDefault();
@@ -542,9 +533,7 @@
       document.getElementById('notifyManagerModal').classList.remove('hidden');
     }
 
-    function closeNotifyManagerModal() {
-      document.getElementById('notifyManagerModal').classList.add('hidden');
-    }
+    function closeNotifyManagerModal() { document.getElementById('notifyManagerModal').classList.add('hidden'); }
 
     function renderNotifyManagerList() {
       const list = Object.values(NOTIFY_MAP);
@@ -572,7 +561,6 @@
       }).join('');
     }
 
-    // BỘ QUÉT TỰ ĐỘNG KIỂM TRA ĐẾN GIỜ NHẮC MỖI 5 GIÂY
     function checkScheduledNotifications() {
       if (isAlertOpen) return;
 
@@ -611,7 +599,6 @@
       isAlertOpen = true;
       playBellSound();
 
-      // Gửi thêm thông báo hệ thống của trình duyệt/điện thoại
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
           const sysNotif = new Notification(`⏰ ĐẾN GIỜ HOÀN TẤT: ${n.title}`, {
@@ -647,7 +634,6 @@
         if (result.isConfirmed) {
           window.open(n.url, '_blank', 'noopener,noreferrer');
         } else if (result.isDenied) {
-          // Báo lại sau 5 phút
           const snoozeDate = new Date(Date.now() + 5 * 60000);
           const sY = snoozeDate.getFullYear();
           const sM = String(snoozeDate.getMonth() + 1).padStart(2, '0');
@@ -667,7 +653,13 @@
       });
     }
 
+    // KẾT NỐI API SIÊU TỐC (GET CHO TẢI CÔNG KHAI + POST CHO QUẢN TRỊ)
     async function callGasApi(payload) {
+      if (payload.action === "getPublic") {
+        const resGet = await fetch(GAS_API_URL + "?action=getPublic&t=" + Date.now());
+        if (!resGet.ok) throw new Error("Lỗi kết nối máy chủ (" + resGet.status + ")");
+        return await resGet.json();
+      }
       const response = await fetch(GAS_API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
@@ -680,7 +672,7 @@
     window.addEventListener('DOMContentLoaded', async () => {
       showRandomQuote();
       updateNotifyHeaderBadge();
-      setInterval(checkScheduledNotifications, 5000); // Chạy bộ kiểm tra hẹn giờ mỗi 5 giây
+      setInterval(checkScheduledNotifications, 5000);
 
       const cachedLocal = localStorage.getItem('7266_cached_links');
       if (cachedLocal) {
@@ -719,6 +711,14 @@
         }
       } catch (err) {
         console.error(err);
+        if (ALL_LINKS.length === 0) {
+          document.getElementById('publicLinksGrid').innerHTML = `
+            <div class="col-span-full text-center py-8 px-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs space-y-2">
+              <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Không thể tải dữ liệu từ máy chủ Google!</p>
+              <p class="text-[11px] text-slate-400">Vui lòng kiểm tra lại cấu hình Triển khai Apps Script ("Người có quyền truy cập: Bất kỳ ai") và tải lại trang.</p>
+            </div>
+          `;
+        }
       } finally {
         syncEl.classList.add('hidden');
         syncEl.classList.remove('flex');
