@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>7266 BÁO CÁO & TRUYỀN THÔNG</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=5">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=5">
+  <link rel="icon" type="image/png" href="./icon.png?v=6">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=6">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -13,14 +13,14 @@
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050810; color: #ffffff; }
     .panel-card { background: #0c1322; border: 1.5px solid #1e293b; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
-    .text-gold { color: #fbbf24; }
     .btn-gold { background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%); color: #050810; font-weight: 800; }
-    .btn-gold:disabled, .btn-green:disabled { opacity: 0.38; cursor: not-allowed; filter: grayscale(0.7); }
+    .btn-gold:disabled, .btn-green:disabled { opacity: 0.35; cursor: not-allowed; filter: grayscale(0.7); }
     .btn-green { background: linear-gradient(135deg, #34d399 0%, #10b981 100%); color: #050810; font-weight: 800; }
-    .chip-btn { background: #131d31; border: 1px solid #334155; color: #f8fafc; font-weight: 700; transition: all 0.12s; }
-    .chip-btn:active { transform: scale(0.95); background: #f59e0b; color: #050810; border-color: #fbbf24; }
+    .chip-btn { background: #131d31; border: 1px solid #334155; color: #f8fafc; font-weight: 800; transition: all 0.1s; }
+    .chip-btn:active { transform: scale(0.94); background: #f59e0b; color: #050810; border-color: #fbbf24; }
+    .chip-active { background: #f59e0b !important; color: #050810 !important; border-color: #fde68a !important; }
     .chip-zero { background: #3f151d; border: 1px solid #be123c; color: #fda4af; font-weight: 800; }
-    .chip-zero:active { transform: scale(0.95); background: #e11d48; color: #ffffff; }
+    .chip-zero:active { transform: scale(0.94); background: #e11d48; color: #ffffff; }
   </style>
 </head>
 <body class="antialiased pb-14 selection:bg-amber-400 selection:text-slate-950">
@@ -44,7 +44,7 @@
       </button>
     </div>
 
-    <!-- 3 TAB ĐIỀU HƯỚNG LỚN DỄ BẤM -->
+    <!-- 3 TAB ĐIỀU HƯỚNG -->
     <div class="max-w-xl mx-auto px-3 pb-2.5 grid grid-cols-3 gap-2">
       <button onclick="switchTab('INPUT')" id="tabBtnINPUT" class="py-2.5 rounded-xl text-xs sm:text-sm font-extrabold btn-gold shadow cursor-pointer">
         <i class="fa-solid fa-pen-to-square mr-1"></i> Nhập Báo Cáo
@@ -60,11 +60,10 @@
 
   <main class="max-w-xl mx-auto px-3 pt-3.5">
 
-    <!-- ==================== TAB 1: NHẬP BÁO CÁO (TỐI ƯU MÀN HÌNH DỌC) ==================== -->
+    <!-- ==================== TAB 1: NHẬP BÁO CÁO ==================== -->
     <section id="sectionINPUT" class="space-y-3.5">
       <div class="panel-card rounded-2xl p-3.5 space-y-3.5">
 
-        <!-- KHỐI CHỌN LEADER ROOM CHÍNH & NGÀY -->
         <div class="space-y-3">
           <div>
             <label class="block text-xs font-extrabold uppercase text-amber-400 mb-1.5">
@@ -72,14 +71,6 @@
             </label>
             <select id="reportSender" onchange="validateFormState()" class="w-full bg-[#060a14] border-2 border-amber-500/70 rounded-xl px-3.5 py-3 text-sm sm:text-base font-extrabold text-white focus:border-amber-400 focus:outline-none">
               <option value="">-- Bấm chọn Leader trực báo cáo --</option>
-              <option value="Nguyễn Văn Quyền - 82654">Nguyễn Văn Quyền - 82654</option>
-              <option value="Nguyễn Ngọc Tân - 137502">Nguyễn Ngọc Tân - 137502</option>
-              <option value="Lưu Thị Tuyết Nhi - 137506">Lưu Thị Tuyết Nhi - 137506</option>
-              <option value="Võ Văn Lượng - 137501">Võ Văn Lượng - 137501</option>
-              <option value="Lê Thị Thu Hiền - 170206">Lê Thị Thu Hiền - 170206</option>
-              <option value="Lưu Văn Nhật - 181846">Lưu Văn Nhật - 181846</option>
-              <option value="Phạm Xuân Toàn - 281296">Phạm Xuân Toàn - 281296</option>
-              <option value="Võ Quốc Cường - 269200">Võ Quốc Cường - 269200</option>
             </select>
           </div>
 
@@ -91,12 +82,10 @@
           </div>
         </div>
 
-        <!-- TRẠNG THÁI DỮ LIỆU NGÀY -->
         <div id="statusDateBadge" class="text-xs font-bold text-slate-200 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 leading-snug">
-          <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1"></i> Đang tải danh sách hạng mục từ Google Sheet...
+          <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1"></i> Đang tải cấu hình từ Google Sheet...
         </div>
 
-        <!-- DANH SÁCH CÁC HẠNG MỤC NHẬP LIỆU + NÚT BẤM NHANH -->
         <div id="dynamicFieldsContainer" class="space-y-3"></div>
 
         <!-- KHUNG XEM TRƯỚC TIN NHẮN ROOM CHÍNH -->
@@ -112,10 +101,8 @@
           <pre id="roomPreviewBox" class="text-xs sm:text-sm font-semibold text-white whitespace-pre-wrap font-sans leading-relaxed bg-[#0c1322] p-3 rounded-lg border border-slate-800"></pre>
         </div>
 
-        <!-- CẢNH BÁO CÁC MỤC BẮT BUỘC CHƯA ĐIỀN -->
         <div id="missingWarningBox" class="hidden bg-rose-950/80 border border-rose-500/80 rounded-xl px-3.5 py-2.5 text-xs font-bold text-rose-200 leading-relaxed"></div>
 
-        <!-- 2 NÚT HÀNH ĐỘNG CHÍNH (KHÓA NẾU CHƯA NHẬP ĐỦ) -->
         <div class="space-y-2.5 pt-1">
           <button type="button" id="btnSubmitAndCopy" onclick="submitDailyReport(true)" disabled class="w-full py-3.5 rounded-xl text-sm sm:text-base btn-gold shadow-lg flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-paper-plane"></i> LƯU SHEET & COPY BÁO CÁO ROOM
@@ -142,12 +129,9 @@
         </div>
 
         <p id="statsRangeDesc" class="text-xs font-extrabold text-sky-400"></p>
-
-        <!-- THẺ TỔNG HỢP SỐ LIỆU -->
         <div id="statsSummaryCards" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- LỊCH SỬ TỪNG NGÀY -->
       <div class="panel-card rounded-2xl p-3.5">
         <h3 class="text-xs font-extrabold uppercase text-amber-400 mb-3">
           <i class="fa-solid fa-table-list mr-1"></i> Lịch Sử Chi Tiết Từng Ngày
@@ -156,30 +140,48 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: ADMIN QUẢN LÝ HẠNG MỤC ==================== -->
+    <!-- ==================== TAB 3: ADMIN QUẢN LÝ TOÀN DIỆN ==================== -->
     <section id="sectionADMIN" class="hidden space-y-3.5">
       <div id="adminLockedNotice" class="panel-card rounded-2xl p-6 text-center space-y-3">
         <i class="fa-solid fa-lock text-3xl text-amber-400"></i>
-        <p class="text-base font-extrabold text-white">Khu Vực Cấu Hình Dành Cho Admin</p>
-        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để thêm, sửa thứ tự hoặc xóa hạng mục báo cáo.</p>
+        <p class="text-base font-extrabold text-white">Khu Vực Quản Trị Admin 7266</p>
+        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để thêm/bớt Leader Room Chính, chỉnh sửa hạng mục báo cáo và tùy biến các nút gợi ý bấm nhanh.</p>
         <button onclick="handleAdminAuth()" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm shadow cursor-pointer">Mở Khóa Admin Ngay</button>
       </div>
 
-      <div id="adminEditorPanel" class="hidden panel-card rounded-2xl p-3.5 space-y-3.5">
-        <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-3">
-          <div>
-            <h3 class="text-sm font-extrabold text-amber-400">Danh Sách Hạng Mục Báo Cáo</h3>
-            <p class="text-[11px] text-slate-300">Thêm chỉ số mới bất kỳ lúc nào.</p>
+      <div id="adminEditorPanel" class="hidden space-y-4">
+
+        <!-- KHỐI A: QUẢN LÝ DANH SÁCH LEADER ROOM CHÍNH -->
+        <div class="panel-card rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div>
+              <h3 class="text-sm font-extrabold text-emerald-400"><i class="fa-solid fa-users-gear mr-1"></i> Danh Sách Leader Room Chính</h3>
+              <p class="text-[11px] text-slate-300">Thêm, sửa hoặc xóa nhân sự hiển thị ở ô chọn đầu trang.</p>
+            </div>
+            <button type="button" onclick="addNewLeaderRow()" class="px-3 py-2 rounded-xl text-xs font-extrabold btn-green cursor-pointer shrink-0">
+              <i class="fa-solid fa-user-plus mr-1"></i> Thêm Leader
+            </button>
           </div>
-          <button onclick="addNewCustomField()" class="px-3.5 py-2 rounded-xl text-xs font-extrabold btn-green cursor-pointer shrink-0">
-            <i class="fa-solid fa-plus mr-1"></i> Thêm Mục
-          </button>
+          <div id="adminLeadersList" class="space-y-2"></div>
         </div>
 
-        <div id="adminFieldsList" class="space-y-3"></div>
+        <!-- KHỐI B: QUẢN LÝ HẠNG MỤC & NÚT GỢI Ý BẤM NHANH -->
+        <div class="panel-card rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div>
+              <h3 class="text-sm font-extrabold text-amber-400"><i class="fa-solid fa-list-check mr-1"></i> Hạng Mục & Nút Gợi Ý Nhanh</h3>
+              <p class="text-[11px] text-slate-300">Sửa trực tiếp các nút gợi ý cách nhau bởi dấu phẩy (,).</p>
+            </div>
+            <button type="button" onclick="addNewCustomField()" class="px-3 py-2 rounded-xl text-xs font-extrabold btn-green cursor-pointer shrink-0">
+              <i class="fa-solid fa-plus mr-1"></i> Thêm Mục
+            </button>
+          </div>
+          <div id="adminFieldsList" class="space-y-3"></div>
+        </div>
 
-        <button onclick="saveAdminFieldsToSheet()" class="w-full btn-gold py-3.5 rounded-xl text-sm shadow-lg cursor-pointer">
-          <i class="fa-solid fa-floppy-disk mr-1"></i> LƯU CẤU HÌNH HẠNG MỤC
+        <!-- NÚT LƯU TỔNG HỢP LÊN GOOGLE SHEET -->
+        <button type="button" onclick="saveAllAdminConfig()" class="w-full btn-gold py-4 rounded-2xl text-sm sm:text-base shadow-xl cursor-pointer">
+          <i class="fa-solid fa-floppy-disk mr-1"></i> LƯU TOÀN BỘ CẤU HÌNH ADMIN
         </button>
       </div>
     </section>
@@ -189,17 +191,8 @@
   <script>
     const REPORT_API_URL = "https://script.google.com/macros/s/AKfycby2oqv1AVZP5eWVl6h5LSuaaMPFYN88Mip1otwedgUXV4Oerho56jIlx2qMP_-yGyAa/exec";
 
-    // BỘ NÚT BẤM NHANH (QUICK CHIPS) TỐI ƯU CHO ĐIỆN THOẠI
-    const PRODUCT_CHIPS = [
-      "ĐT", "Laptop", "Tablet", "RO", "Hút bụi", "Gia dụng", "ĐCNB",
-      "Phụ kiện", "TV", "Loa kéo", "Tủ lạnh", "Máy giặt", "Máy lạnh", "Máy nước nóng"
-    ];
-
-    const REASON_CHIPS = [
-      "Khách cũ", "Khách nôn", "Đông khách", "Khách lớn tuổi", "Không mang ĐT", "Khách từ chối"
-    ];
-
     let FIELDS = [];
+    let LEADERS = [];
     let REPORTS = [];
     let CURRENT_VALUES = {};
     let STATS_MODE = 'DAY';
@@ -214,17 +207,28 @@
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     }
 
+    function formatVNDateDisplay(rawStr) {
+      if (!rawStr) return '';
+      const s = String(rawStr).trim();
+      if (s.includes('GMT') || s.includes('Standard Time') || /^[A-Za-z]{3}\s[A-Za-z]{3}/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          const hh = String(d.getHours()).padStart(2, '0');
+          const mm = String(d.getMinutes()).padStart(2, '0');
+          const ss = String(d.getSeconds()).padStart(2, '0');
+          const dd = String(d.getDate()).padStart(2, '0');
+          const mo = String(d.getMonth() + 1).padStart(2, '0');
+          const yy = d.getFullYear();
+          return `${hh}:${mm}:${ss} ngày ${dd}/${mo}/${yy}`;
+        }
+      }
+      return s;
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
       const today = getTodayISO();
       document.getElementById('reportDate').value = today;
       document.getElementById('statsAnchorDate').value = today;
-
-      const savedLeader = localStorage.getItem('7266_last_leader_room') || '';
-      const selEl = document.getElementById('reportSender');
-      if ([...selEl.options].some(o => o.value === savedLeader)) {
-        selEl.value = savedLeader;
-      }
-
       await fetchInitData();
     });
 
@@ -234,13 +238,26 @@
         const json = await res.json();
         if (json && json.success) {
           FIELDS = json.fields || [];
+          LEADERS = json.leaders || [];
           REPORTS = json.reports || [];
+
+          renderLeadersDropdown();
           loadExistingReportForDate();
           renderStatistics();
-          renderAdminFieldsEditor();
+          renderAdminEditors();
         }
       } catch (err) {
         document.getElementById('statusDateBadge').innerHTML = `<span class="text-rose-400 font-extrabold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Lỗi kết nối máy chủ Google! Vui lòng tải lại trang.</span>`;
+      }
+    }
+
+    function renderLeadersDropdown() {
+      const selEl = document.getElementById('reportSender');
+      const currentVal = selEl.value || localStorage.getItem('7266_last_leader_room') || '';
+      selEl.innerHTML = `<option value="">-- Bấm chọn Leader trực báo cáo --</option>` +
+        LEADERS.map(name => `<option value="${name.replace(/"/g, '&quot;')}">${name}</option>`).join('');
+      if (currentVal && LEADERS.includes(currentVal)) {
+        selEl.value = currentVal;
       }
     }
 
@@ -255,7 +272,7 @@
       if (tab === 'STATS') renderStatistics();
     }
 
-    // ================= TẢI DỮ LIỆU NGÀY & RENDER Ô NHẬP + NÚT BẤM NHANH =================
+    // ================= TẢI DỮ LIỆU NGÀY & RENDER Ô NHẬP + NÚT GỢI Ý =================
     function loadExistingReportForDate() {
       const dateVal = document.getElementById('reportDate').value;
       const found = REPORTS.find(r => r.date === dateVal);
@@ -264,10 +281,11 @@
       if (found) {
         CURRENT_VALUES = { ...found.values };
         const selEl = document.getElementById('reportSender');
-        if (found.sender && [...selEl.options].some(o => o.value === found.sender)) {
+        if (found.sender && LEADERS.includes(found.sender)) {
           selEl.value = found.sender;
         }
-        badge.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có dữ liệu ngày ${dateVal.split('-').reverse().join('/')}</span> (Lưu lúc ${found.updatedAt} bởi ${found.sender}).`;
+        const vnTime = formatVNDateDisplay(found.updatedAt);
+        badge.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có dữ liệu ngày ${dateVal.split('-').reverse().join('/')}</span> (Lưu lúc ${vnTime} bởi ${found.sender}).`;
       } else {
         CURRENT_VALUES = {};
         FIELDS.forEach(f => {
@@ -283,47 +301,38 @@
 
     function getQuickChipsHTML(field) {
       const fid = field.id;
-      const lbl = field.label.toLowerCase();
+      const rawChips = String(field.chips || '').split(',').map(s => s.trim()).filter(Boolean);
+      if (rawChips.length === 0) return '';
 
-      // 1. Nút bấm nhanh cho các ô SỐ
+      const curVal = String(CURRENT_VALUES[fid] || '').trim();
+
       if (field.type === 'number') {
-        return `
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <button type="button" onclick="setExactValue('${fid}', '0')" class="chip-zero px-3 py-1.5 rounded-lg text-xs cursor-pointer">0 (Không có)</button>
-            <button type="button" onclick="adjustNumberValue('${fid}', -1)" class="chip-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">-1</button>
-            <button type="button" onclick="adjustNumberValue('${fid}', 1)" class="chip-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">+1</button>
-            <button type="button" onclick="adjustNumberValue('${fid}', 5)" class="chip-btn px-3 py-1.5 rounded-lg text-xs cursor-pointer">+5</button>
-          </div>
-        `;
+        // Bố cục lưới rộng phủ kín chiều ngang màn hình điện thoại, chỉ số dương
+        const btns = rawChips.map(chip => {
+          if (chip.startsWith('+')) {
+            const step = parseFloat(chip.replace('+', '')) || 1;
+            return `<button type="button" onclick="adjustNumberValue('${fid}', ${step})" class="chip-btn py-2 px-2.5 rounded-lg text-xs cursor-pointer">${chip}</button>`;
+          }
+          const isZero = chip === '0' || chip.startsWith('0 ');
+          const isSelected = curVal === chip;
+          const cls = isZero ? 'chip-zero' : (isSelected ? 'chip-btn chip-active' : 'chip-btn');
+          return `<button type="button" onclick="setExactValue('${fid}', '${chip.replace(/'/g, "\\'")}')" class="${cls} py-2 px-2.5 rounded-lg text-xs cursor-pointer">${chip}</button>`;
+        }).join('');
+
+        return `<div class="grid grid-cols-6 gap-1.5 pt-2.5">${btns}</div>`;
       }
 
-      // 2. Nút bấm nhanh cho dòng SP lostsale (giống ảnh mẫu 7266)
-      if (fid === 'f_lost_sp' || lbl.includes('sp') || lbl.includes('sản phẩm')) {
-        const chips = PRODUCT_CHIPS.map(item =>
-          `<button type="button" onclick="appendChipText('${fid}', '${item}')" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">+ ${item}</button>`
-        ).join('');
-        return `
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <button type="button" onclick="setExactValue('${fid}', '0')" class="chip-zero px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">0 (Không có)</button>
-            ${chips}
-          </div>
-        `;
-      }
+      // Dạng chữ (Sản phẩm, Nguyên nhân...)
+      const btns = rawChips.map(chip => {
+        const isResetChip = chip.startsWith('0') || chip.toLowerCase().includes('đầy đủ');
+        if (isResetChip) {
+          const cleanVal = chip.startsWith('0') ? '0' : chip;
+          return `<button type="button" onclick="setExactValue('${fid}', '${cleanVal.replace(/'/g, "\\'")}')" class="chip-zero px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">${chip}</button>`;
+        }
+        return `<button type="button" onclick="appendChipText('${fid}', '${chip.replace(/'/g, "\\'")}')" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">+ ${chip}</button>`;
+      }).join('');
 
-      // 3. Nút bấm nhanh cho dòng Nguyên nhân chưa mời Like
-      if (fid === 'f_like_reason' || lbl.includes('nguyên nhân') || lbl.includes('like')) {
-        const chips = REASON_CHIPS.map(item =>
-          `<button type="button" onclick="appendChipText('${fid}', '${item}')" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">+ ${item}</button>`
-        ).join('');
-        return `
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <button type="button" onclick="setExactValue('${fid}', 'Đầy đủ 100%')" class="chip-zero px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">Đầy đủ 100%</button>
-            ${chips}
-          </div>
-        `;
-      }
-
-      return '';
+      return `<div class="flex flex-wrap gap-1.5 pt-2.5">${btns}</div>`;
     }
 
     function renderDynamicInputs() {
@@ -348,7 +357,7 @@
         } else if (f.type === 'number') {
           inputHTML = `
             <div class="relative">
-              <input id="inp_${f.id}" type="number" step="any" inputmode="decimal" value="${val}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Bắt buộc nhập số...'}"
+              <input id="inp_${f.id}" type="number" min="0" step="any" inputmode="decimal" value="${val}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Chọn hoặc nhập số...'}"
                 class="w-full bg-[#060a14] border-2 ${borderClass} rounded-xl px-3.5 py-3 text-base font-extrabold text-amber-300 focus:border-amber-400 focus:outline-none">
               ${f.unit ? `<span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs sm:text-sm font-extrabold text-amber-400">${f.unit}</span>` : ''}
             </div>
@@ -357,7 +366,7 @@
         } else {
           inputHTML = `
             <div class="relative">
-              <input id="inp_${f.id}" type="text" value="${String(val).replace(/"/g, '&quot;')}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Bắt buộc nhập hoặc bấm nút bên dưới...'}"
+              <input id="inp_${f.id}" type="text" value="${String(val).replace(/"/g, '&quot;')}" oninput="onFieldInput('${f.id}', this.value)" placeholder="${f.placeholder || 'Bấm chọn nhanh hoặc gõ...'}"
                 class="w-full bg-[#060a14] border-2 ${borderClass} rounded-xl px-3.5 py-3 pr-10 text-sm sm:text-base font-bold text-white focus:border-amber-400 focus:outline-none">
               ${!isEmpty ? `<button type="button" onclick="setExactValue('${f.id}', '')" title="Xóa trắng" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-rose-400 cursor-pointer"><i class="fa-solid fa-circle-xmark"></i></button>` : ''}
             </div>
@@ -413,12 +422,13 @@
     }
 
     function onFieldInput(id, val) {
+      if (val !== '' && parseFloat(val) < 0) val = '0';
       CURRENT_VALUES[id] = val;
       updateRoomPreview();
       validateFormState();
     }
 
-    // ================= RÀNG BUỘC BẮT BUỘC NHẬP ĐỦ MỚI CHO CHẠY =================
+    // ================= RÀNG BUỘC BẮT BUỘC NHẬP ĐỦ =================
     function getMissingFieldsList() {
       const missing = [];
       const sender = document.getElementById('reportSender').value.trim();
@@ -438,13 +448,10 @@
     function validateFormState() {
       const missing = getMissingFieldsList();
       const isComplete = missing.length === 0;
-      const btn1 = document.getElementById('btnSubmitAndCopy');
-      const btn2 = document.getElementById('btnSubmitOnly');
+      document.getElementById('btnSubmitAndCopy').disabled = !isComplete;
+      document.getElementById('btnSubmitOnly').disabled = !isComplete;
+
       const warnBox = document.getElementById('missingWarningBox');
-
-      btn1.disabled = !isComplete;
-      btn2.disabled = !isComplete;
-
       if (!isComplete) {
         warnBox.classList.remove('hidden');
         warnBox.innerHTML = `<i class="fa-solid fa-circle-exclamation text-rose-400 mr-1"></i> Chưa thể gửi báo cáo — Vui lòng điền đủ: <span class="text-amber-300">${missing.join(', ')}</span>.`;
@@ -472,8 +479,7 @@
     }
 
     function copyRoomText() {
-      const missing = getMissingFieldsList();
-      if (missing.length > 0) {
+      if (getMissingFieldsList().length > 0) {
         Swal.fire({ icon: 'warning', title: 'Chưa đủ thông tin!', text: 'Vui lòng điền đầy đủ tất cả các mục trước khi copy báo cáo.', background: '#0c1322', color: '#fff' });
         return;
       }
@@ -601,7 +607,7 @@
       document.getElementById('statsHistoryList').innerHTML = histHTML || `<p class="text-center py-6 text-xs font-bold text-slate-400">Chưa có dữ liệu báo cáo trong khoảng thời gian này.</p>`;
     }
 
-    // ================= ADMIN QUẢN LÝ HẠNG MỤC =================
+    // ================= ADMIN QUẢN LÝ TOÀN DIỆN (LEADER + HẠNG MỤC + NÚT GỢI Ý) =================
     async function handleAdminAuth() {
       if (IS_ADMIN) {
         IS_ADMIN = false;
@@ -643,7 +649,7 @@
             document.getElementById('adminBtnLabel').textContent = 'Thoát Admin';
             document.getElementById('adminLockedNotice').classList.add('hidden');
             document.getElementById('adminEditorPanel').classList.remove('hidden');
-            renderAdminFieldsEditor();
+            renderAdminEditors();
             Swal.fire({ icon: 'success', title: 'Đã mở quyền Admin!', timer: 900, showConfirmButton: false, background: '#0c1322', color: '#fff' });
           } else {
             Swal.fire({ icon: 'error', title: 'Sai thông tin', text: out.message, background: '#0c1322', color: '#fff' });
@@ -654,28 +660,54 @@
       }
     }
 
-    function renderAdminFieldsEditor() {
-      const listEl = document.getElementById('adminFieldsList');
-      listEl.innerHTML = FIELDS.map((f, idx) => `
-        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
+    function renderAdminEditors() {
+      // 1. Render danh sách Leader
+      const leaderEl = document.getElementById('adminLeadersList');
+      leaderEl.innerHTML = LEADERS.map((name, idx) => `
+        <div class="flex items-center gap-2">
+          <span class="w-6 text-center text-xs font-extrabold text-emerald-400">${idx + 1}.</span>
+          <input type="text" value="${name.replace(/"/g, '&quot;')}" onchange="LEADERS[${idx}] = this.value" placeholder="Họ tên - Mã NV..." class="flex-1 bg-[#060a14] border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white">
+          <button type="button" onclick="removeLeaderRow(${idx})" class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer shrink-0">
+            <i class="fa-solid fa-trash text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // 2. Render danh sách Hạng mục & Nút gợi ý
+      const fieldEl = document.getElementById('adminFieldsList');
+      fieldEl.innerHTML = FIELDS.map((f, idx) => `
+        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center gap-2">
-            <input type="text" value="${f.stt}" onchange="FIELDS[${idx}].stt = this.value" placeholder="STT" class="w-12 bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-extrabold text-amber-400 text-center">
+            <input type="text" value="${f.stt}" onchange="FIELDS[${idx}].stt = this.value" placeholder="STT" class="w-11 bg-[#060a14] border border-slate-700 rounded-lg px-1.5 py-2 text-xs font-extrabold text-amber-400 text-center">
             <input type="text" value="${f.label.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].label = this.value" placeholder="Tên hạng mục..." class="flex-1 bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-extrabold text-white">
             <button type="button" onclick="removeFieldRow(${idx})" class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer shrink-0">
               <i class="fa-solid fa-trash text-xs"></i>
             </button>
           </div>
-          <div class="grid grid-cols-3 gap-2">
+          <div class="grid grid-cols-2 gap-2">
             <select onchange="FIELDS[${idx}].type = this.value" class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
-              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Nhập Số</option>
-              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Nhập Chữ</option>
-              <option value="select" ${f.type === 'select' ? 'selected' : ''}>ht / chưa ht</option>
+              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Kiểu: Nhập Số</option>
+              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Kiểu: Nhập Chữ</option>
+              <option value="select" ${f.type === 'select' ? 'selected' : ''}>Kiểu: ht / chưa ht</option>
             </select>
-            <input type="text" value="${f.unit}" onchange="FIELDS[${idx}].unit = this.value" placeholder="Đơn vị (tr)" class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
-            <input type="text" value="${f.placeholder.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].placeholder = this.value" placeholder="Gợi ý..." class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
+            <input type="text" value="${f.unit}" onchange="FIELDS[${idx}].unit = this.value" placeholder="Đơn vị (VD: tr)" class="bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold text-white">
+          </div>
+          <div>
+            <label class="block text-[10px] font-extrabold uppercase text-sky-400 mb-1">Các nút bấm nhanh (cách nhau bằng dấu phẩy):</label>
+            <textarea rows="2" onchange="FIELDS[${idx}].chips = this.value" placeholder="VD: 0, 1, 2, 3, 5, +1 hoặc ĐT, Laptop, Tủ lạnh..." class="w-full bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-200 focus:border-amber-400 focus:outline-none">${f.chips || ''}</textarea>
           </div>
         </div>
       `).join('');
+    }
+
+    function addNewLeaderRow() {
+      LEADERS.push("Tên Leader Mới - Mã NV");
+      renderAdminEditors();
+    }
+
+    function removeLeaderRow(idx) {
+      LEADERS.splice(idx, 1);
+      renderAdminEditors();
     }
 
     function addNewCustomField() {
@@ -685,37 +717,44 @@
         label: "Hạng mục mới",
         type: "number",
         unit: "",
-        placeholder: "Nhập số...",
-        isSum: true
+        placeholder: "Chọn hoặc nhập số...",
+        isSum: true,
+        chips: "0, 1, 2, 3, 5, 10, +1"
       });
-      renderAdminFieldsEditor();
+      renderAdminEditors();
     }
 
     function removeFieldRow(idx) {
       FIELDS.splice(idx, 1);
-      renderAdminFieldsEditor();
+      renderAdminEditors();
     }
 
-    async function saveAdminFieldsToSheet() {
+    async function saveAllAdminConfig() {
       FIELDS.forEach(f => { f.isSum = (f.type === 'number'); });
-      Swal.fire({ title: 'Đang lưu cấu hình...', didOpen: () => Swal.showLoading(), background: '#0c1322', color: '#fff' });
+      const cleanLeaders = LEADERS.map(s => s.trim()).filter(Boolean);
+
+      Swal.fire({ title: 'Đang lưu cấu hình Admin...', didOpen: () => Swal.showLoading(), background: '#0c1322', color: '#fff' });
       try {
         const res = await fetch(REPORT_API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
-            action: 'saveFields',
+            action: 'saveAdminConfig',
             email: ADMIN_CRED.email,
             pin: ADMIN_CRED.pin,
-            fields: FIELDS
+            fields: FIELDS,
+            leaders: cleanLeaders
           })
         });
         const out = await res.json();
         if (out && out.success) {
           FIELDS = out.fields || FIELDS;
+          LEADERS = out.leaders || cleanLeaders;
+          renderLeadersDropdown();
           loadExistingReportForDate();
           renderStatistics();
-          Swal.fire({ icon: 'success', title: 'Đã cập nhật hạng mục!', timer: 1100, showConfirmButton: false, background: '#0c1322', color: '#fff' });
+          renderAdminEditors();
+          Swal.fire({ icon: 'success', title: 'Đã lưu cấu hình thành công!', timer: 1200, showConfirmButton: false, background: '#0c1322', color: '#fff' });
         } else {
           throw new Error(out.message || 'Lỗi lưu cấu hình');
         }
