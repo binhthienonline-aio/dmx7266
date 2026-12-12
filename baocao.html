@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>7266 TỔNG HỢP HIỆU QUẢ KINH DOANH</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=7">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=7">
+  <title>7266 BÁO CÁO & TRUYỀN THÔNG</title>
+  <link rel="icon" type="image/png" href="./icon.png?v=8">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=8">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -87,31 +87,26 @@
           <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1"></i> Đang tải cấu hình từ Google Sheet...
         </div>
 
-        <!-- ========== KHỐI DÁN TIN NHẮN LINE CỦA TỐI ĐA 11 NHÂN VIÊN ========== -->
+        <!-- ========== KHỐI DÁN TIN NHẮN LINE CỦA TỐI ĐA 11 NHÂN VIÊN (1 NÚT DUY NHẤT) ========== -->
         <div class="bg-[#071122] border-2 border-sky-500/60 rounded-2xl p-3.5 space-y-2.5 shadow-lg">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="text-xs sm:text-sm font-extrabold uppercase text-sky-400">
                 <i class="fa-brands fa-line mr-1 text-emerald-400"></i> Dán Báo Cáo Cuối Ca Line (Tối đa 11 NV)
               </h2>
-              <p class="text-[11px] text-slate-300 leading-snug">Copy toàn bộ tin nhắn cuối ca của các bạn trên Line dán vào đây để tự cộng dồn.</p>
+              <p class="text-[11px] text-slate-300 leading-snug">Copy tin nhắn cuối ca trên Line rồi bấm nút bên dưới để tự lọc sạch & cộng dồn.</p>
             </div>
             <button type="button" onclick="clearBulkPasteBox()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] font-extrabold cursor-pointer shrink-0">
               Xóa ô dán
             </button>
           </div>
 
-          <textarea id="bulkLineInput" rows="5" placeholder="Dán toàn bộ tin nhắn báo cáo cuối ca của các bạn nhân viên vào đây (tối đa 11 bạn)..."
+          <textarea id="bulkLineInput" rows="4" oninput="autoParseOnPaste()" placeholder="Dán tin nhắn báo cáo cuối ca vào đây hoặc bấm nút màu xanh bên dưới..."
             class="w-full bg-[#040812] border border-slate-700 rounded-xl p-3 text-xs text-slate-100 placeholder-slate-500 focus:border-sky-400 focus:outline-none leading-relaxed"></textarea>
 
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="pasteFromClipboardAndParse()" class="py-2.5 px-3 rounded-xl text-xs font-extrabold bg-slate-800 hover:bg-slate-700 border border-sky-500/50 text-sky-300 flex items-center justify-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-paste"></i> Dán Từ Bộ Nhớ & Cộng
-            </button>
-            <button type="button" onclick="parseAndFillFromLine()" class="py-2.5 px-3 rounded-xl text-xs btn-sky shadow flex items-center justify-center gap-1.5 cursor-pointer">
-              <i class="fa-solid fa-wand-magic-sparkles"></i> Tự Cộng & Điền Số
-            </button>
-          </div>
+          <button type="button" onclick="pasteFromClipboardAndParse()" class="w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm btn-sky shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> DÁN TỪ BỘ NHỚ & CỘNG & TỰ ĐIỀN SỐ
+          </button>
 
           <!-- BẢNG KẾT QUẢ BÓC TÁCH TỪNG NHÂN VIÊN -->
           <div id="parsedStaffSummaryBox" class="hidden bg-[#040812] border border-emerald-500/40 rounded-xl p-3 space-y-2"></div>
@@ -300,55 +295,132 @@
       if (tab === 'STATS') renderStatistics();
     }
 
-    // ================= BỘ MÁY TỰ ĐỘNG BÓC TÁCH & CỘNG DỒN BÁO CÁO LINE (MAX 11 NV) =================
+    // ================= BỘ MÁY LÀM SẠCH CHÍNH TẢ & BÓC TÁCH BÁO CÁO LINE =================
     function clearBulkPasteBox() {
       document.getElementById('bulkLineInput').value = '';
       document.getElementById('parsedStaffSummaryBox').classList.add('hidden');
     }
 
+    let pasteTimer = null;
+    function autoParseOnPaste() {
+      clearTimeout(pasteTimer);
+      pasteTimer = setTimeout(() => {
+        const val = document.getElementById('bulkLineInput').value.trim();
+        if (val && /Tên\s*:|Lostsale|SP\s*chính/i.test(val)) {
+          parseAndFillFromLine(true);
+        }
+      }, 250);
+    }
+
     async function pasteFromClipboardAndParse() {
+      const existingText = document.getElementById('bulkLineInput').value.trim();
       try {
-        const text = await navigator.clipboard.readText();
-        if (!text || !text.trim()) {
-          Swal.fire({ icon: 'warning', title: 'Bộ nhớ tạm trống!', text: 'Bạn chưa copy tin nhắn báo cáo nào trên Line.', background: '#0c1322', color: '#fff' });
+        const clipText = await navigator.clipboard.readText();
+        if (clipText && clipText.trim()) {
+          document.getElementById('bulkLineInput').value = clipText;
+          parseAndFillFromLine(false);
           return;
         }
-        document.getElementById('bulkLineInput').value = text;
-        parseAndFillFromLine();
       } catch (err) {
-        Swal.fire({ icon: 'info', title: 'Chạm giữ vào ô trống bên trên rồi chọn Dán (Paste)', text: 'Sau đó bấm nút "Tự Cộng & Điền Số" bên cạnh nhé!', background: '#0c1322', color: '#fff' });
+        // Trình duyệt chặn đọc clipboard tự động -> nếu ô đã có chữ sẵn thì xử lý luôn ô đó
+      }
+
+      if (existingText) {
+        parseAndFillFromLine(false);
+      } else {
+        Swal.fire({
+          icon: 'info',
+          title: 'Chạm giữ vào khung trống phía trên rồi chọn "Dán" (Paste)',
+          text: 'Hệ thống sẽ tự động cộng dồn và điền số ngay lập tức!',
+          background: '#0c1322', color: '#fff'
+        });
       }
     }
 
-    // Chuyển đổi chuỗi tiền/số kiểu Việt Nam (VD: "6tr583" -> 6.583, "15tr" -> 15, "500k" -> 0.5)
+    // Chuẩn hóa tên sản phẩm (sửa lỗi gõ phím như "máy giăth", "tivi", "đt"...)
+    function normalizeProductName(raw) {
+      let s = String(raw || '').replace(/^[\-\*\+•\s:]+|[\-\*\+•\s:]+$/g, '').trim();
+      if (!s) return '';
+      // Loại bỏ các dòng tiêu đề khác lỡ dính vào
+      if (/^(tổng|doanh\s*thu|số\s*đơn|số\s*lượng|nguyên\s*nhân|hoàn\s*tất|ca\s*làm|tên|http|—+)/i.test(s)) return '';
+      if (/^(0|không|ko|k|k\s*có|không\s*có|none|null|\.+|\-+)$/i.test(s)) return '';
+
+      const low = s.toLowerCase();
+      if (/^(tv|tivi|ti\s*vi)$/.test(low)) return 'TV';
+      if (/^(đt|dt|điện\s*thoại|dien\s*thoai)$/.test(low)) return 'ĐT';
+      if (/^(laptop|lap|máy\s*tính\s*xách\s*tay)$/.test(low)) return 'Laptop';
+      if (/^(tablet|máy\s*tính\s*bảng|ipad)$/.test(low)) return 'Tablet';
+      if (/^máy\s*gi[ặaă]t\w*$/i.test(low)) return 'Máy giặt';
+      if (/^máy\s*l[ạa]nh\w*|điều\s*hòa$/i.test(low)) return 'Máy lạnh';
+      if (/^t[ủu]\s*l[ạa]nh\w*$/i.test(low)) return 'Tủ lạnh';
+      if (/^máy\s*nước\s*nóng\w*$/i.test(low)) return 'Máy nước nóng';
+      if (/^(ro|máy\s*lọc\s*nước|lọc\s*nước)$/.test(low)) return 'RO';
+      if (/^hút\s*bụi\w*$/.test(low)) return 'Hút bụi';
+      if (/^gia\s*dụng\w*$/.test(low)) return 'Gia dụng';
+      if (/^(đcnb|dcnb|đồ\s*chơi\s*nhà\s*bếp)$/.test(low)) return 'ĐCNB';
+      if (/^phụ\s*kiện\w*$/.test(low)) return 'Phụ kiện';
+      if (/^loa\s*kéo\w*$/.test(low)) return 'Loa kéo';
+
+      // Viết hoa chữ cái đầu cho đẹp
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
+    // Chuẩn hóa lý do chưa mời KH (gọt số đếm thừa, sửa chính tả, lọc câu vô nghĩa)
+    function normalizeLikeReason(raw) {
+      let s = String(raw || '')
+        .replace(/^[\-\*\+•\s:]+|[\-\*\+•\s:]+$/g, '')
+        // Xóa số đếm đứng đầu (VD: "1 khách cũ" -> "khách cũ")
+        .replace(/^\d+\s*(khách|bạn|người|lượt)?\s*/i, (m, unit) => unit ? unit + ' ' : '')
+        // Xóa số đếm đứng cuối (VD: "Khách cũ 2" -> "Khách cũ")
+        .replace(/\s+\d+$/, '')
+        .trim();
+
+      if (!s) return '';
+      // Loại bỏ tuyệt đối các dòng tiêu đề mục khác nếu nhân viên quên dấu *
+      if (/^(tổng|doanh\s*thu|số\s*đơn|số\s*lượng|sản\s*phẩm|hoàn\s*tất|link\s*địa\s*chỉ|ca\s*làm|tên|http|báo\s*cáo|—+)/i.test(s)) return '';
+      if (/^(0|không|ko|k|k\s*có|không\s*có|đầy\s*đủ|đủ|none|\.+|\-+|\d+)$/i.test(s)) return '';
+
+      // Sửa chính tả viết tắt phổ biến
+      s = s
+        .replace(/\bko\b/gi, 'không')
+        .replace(/\bk\b/gi, 'không')
+        .replace(/\bkh\b/gi, 'khách')
+        .replace(/\bđt\b/gi, 'ĐT')
+        .replace(/\bdt\b/gi, 'ĐT')
+        .replace(/\bzl\b/gi, 'Zalo')
+        .replace(/\bfb\b/gi, 'Facebook')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+
     function parseVNNumberMillion(rawText) {
       if (!rawText) return 0;
       const clean = String(rawText).toLowerCase().replace(/\s+/g, '').replace(/,/g, '.');
-      // Kiểu 6tr583 hoặc 6tr5
       const trMatch = clean.match(/(\d+(?:\.\d+)?)tr(\d+)?/);
       if (trMatch) {
         const mainPart = parseFloat(trMatch[1]) || 0;
         const decPart = trMatch[2] ? parseFloat("0." + trMatch[2]) : 0;
         return Math.round((mainPart + decPart) * 1000) / 1000;
       }
-      // Kiểu 500k -> 0.5 triệu
       const kMatch = clean.match(/(\d+(?:\.\d+)?)k/);
       if (kMatch) {
         return Math.round(((parseFloat(kMatch[1]) || 0) / 1000) * 1000) / 1000;
       }
-      // Số thuần
       const numMatch = clean.match(/(\d+(?:\.\d+)?)/);
       return numMatch ? (parseFloat(numMatch[1]) || 0) : 0;
     }
 
-    function parseAndFillFromLine() {
+    function parseAndFillFromLine(isSilent = false) {
       const rawAll = document.getElementById('bulkLineInput').value.trim();
       if (!rawAll) {
-        Swal.fire({ icon: 'warning', title: 'Chưa có nội dung!', text: 'Vui lòng dán tin nhắn báo cáo cuối ca của các bạn nhân viên vào ô trên.', background: '#0c1322', color: '#fff' });
+        if (!isSilent) {
+          Swal.fire({ icon: 'warning', title: 'Chưa có nội dung!', text: 'Vui lòng dán tin nhắn báo cáo cuối ca vào ô trên.', background: '#0c1322', color: '#fff' });
+        }
         return;
       }
 
-      // Tách từng khối báo cáo theo từ khóa "BÁO CÁO CUỐI CA" hoặc dòng bắt đầu bằng "Tên:"
       let blocks = rawAll.split(/(?=⭐️?\s*BÁO CÁO CUỐI CA)/i).map(b => b.trim()).filter(Boolean);
       if (blocks.length <= 1 && (rawAll.match(/(?:^|\n)\s*Tên\s*:/gi) || []).length > 1) {
         blocks = rawAll.split(/(?=(?:^|\n)\s*Tên\s*:)/i).map(b => b.trim()).filter(Boolean);
@@ -356,12 +428,10 @@
 
       const validBlocks = blocks.filter(b => /Tên\s*:|Lostsale|SP\s*chính/i.test(b));
       if (validBlocks.length === 0) {
-        Swal.fire({ icon: 'error', title: 'Không nhận diện được mẫu báo cáo!', text: 'Nội dung dán vào chưa đúng cú pháp "BÁO CÁO CUỐI CA LÀM VIỆC / Tên: ...".', background: '#0c1322', color: '#fff' });
+        if (!isSilent) {
+          Swal.fire({ icon: 'error', title: 'Không nhận diện được mẫu báo cáo!', text: 'Nội dung dán vào chưa đúng cú pháp báo cáo cuối ca.', background: '#0c1322', color: '#fff' });
+        }
         return;
-      }
-
-      if (validBlocks.length > 11) {
-        Swal.fire({ icon: 'warning', title: `Phát hiện ${validBlocks.length} báo cáo!`, text: 'Hệ thống chỉ lấy tối đa 11 nhân viên đầu tiên theo quy định.', background: '#0c1322', color: '#fff' });
       }
 
       const targetBlocks = validBlocks.slice(0, 11);
@@ -381,76 +451,69 @@
       const staffDetails = [];
 
       targetBlocks.forEach((blk, idx) => {
-        // 1. Tên nhân viên & Ca
         const nameMatch = blk.match(/Tên\s*:\s*([^\n\r]+?)(?:\s{2,}|Ca\s*làm\s*việc|$)/i);
         const staffName = nameMatch ? nameMatch[1].trim() : `NV ${idx + 1}`;
 
-        // 2. Số đơn Lostsale
         const lostCntMatch = blk.match(/Số\s*đơn\s*Lostsale\s*:\s*(\d+)/i);
         const lostCnt = lostCntMatch ? parseInt(lostCntMatch[1], 10) : 0;
         totalLostCount += lostCnt;
 
-        // 3. Sản phẩm Lostsale
-        const lostSpMatch = blk.match(/Sản\s*phẩm\s*Lostsale\s*:\s*([^\n\r]+)/i);
-        const lostSpRaw = lostSpMatch ? lostSpMatch[1].trim() : '0';
-        if (lostSpRaw && !/^(0|không|ko|k|none|-|\.+)$/i.test(lostSpRaw)) {
-          lostSpRaw.split(/[,;/]+/).map(s => s.trim()).filter(Boolean).forEach(item => {
-            if (!/^(0|không|ko)$/i.test(item)) lostProductsList.push(item);
-          });
-        }
-
-        // 4. Tổng doanh thu Lostsale
-        const lostRevMatch = blk.match(/Tổng\s*doanh\s*Thu\s*lostsale\s*:\s*([^\n\r]+)/i);
-        const lostRev = lostRevMatch ? parseVNNumberMillion(lostRevMatch[1]) : 0;
-        totalLostRev = Math.round((totalLostRev + lostRev) * 1000) / 1000;
-
-        // 5. Doanh thu ngày (tham khảo thêm cho Leader)
-        const dtMatch = blk.match(/Doanh\s*thu\s*ngày\s*\/\s*Mục\s*tiêu\s*ngày\s*:\s*([^\n\r\/]+)/i);
-        const dtVal = dtMatch ? parseVNNumberMillion(dtMatch[1]) : 0;
-        totalDTNgay = Math.round((totalDTNgay + dtVal) * 1000) / 1000;
-
-        // 6. Hồ sơ trả chậm
-        const tcMatch = blk.match(/Số\s*lượng\s*hồ\s*sơ\s*trả\s*chậm\s*:\s*(\d+)/i);
-        const tcVal = tcMatch ? parseInt(tcMatch[1], 10) : 0;
-        totalTraCham += tcVal;
-
-        // 7. Số lượng SP chính
-        const spMatch = blk.match(/Số\s*lượng\s*SP\s*chính\s*:\s*(\d+)/i);
-        const spVal = spMatch ? parseInt(spMatch[1], 10) : 0;
-        totalSpChinh += spVal;
-
-        // 8. Số lượt mời KH quét Zalo + Facebook + Tiktok
-        const likeMatch = blk.match(/Số\s*lượt\s*mời\s*KH[^\n\r:]*:\s*(\d+)/i);
-        const likeVal = likeMatch ? parseInt(likeMatch[1], 10) : 0;
-        totalLikeCount += likeVal;
-
-        // 9. Nguyên nhân chưa mời KH quét Zalo/Face/Tiktok (nhiều dòng ngay dưới tiêu đề 🚨Nguyên nhân...)
-        const reasonBlockMatch = blk.match(/Nguyên\s*nhân\s*chưa\s*mời\s*KH[^\n\r:]*:\s*([\s\S]*?)(?=\n\s*[\*\-•⭐️🚨]|\n\s*Số\s*lượng\s*RO|$)/i);
-        if (reasonBlockMatch && reasonBlockMatch[1]) {
-          const lines = reasonBlockMatch[1].split(/\r?\n/).map(l => l.replace(/^[\-\*\+•\s]+/, '').trim()).filter(Boolean);
-          lines.forEach(line => {
-            if (!/^(0|không|ko|đầy đủ|đủ|none|-|\.+)$/i.test(line)) {
-              // Tách tiếp nếu bạn đó ghi trên 1 dòng ngăn bằng dấu phẩy
-              line.split(/[,;]+/).map(x => x.trim()).filter(Boolean).forEach(rItem => {
-                const exists = likeReasonsList.some(existing => existing.toLowerCase() === rItem.toLowerCase());
-                if (!exists) likeReasonsList.push(rItem);
-              });
+        // Chỉ lấy nội dung nằm TRÊN CÙNG MỘT DÒNG sau "Sản phẩm Lostsale:" (không bao giờ ăn xuống dòng dưới)
+        const lostSpMatch = blk.match(/Sản\s*phẩm\s*Lostsale\s*:[ \t]*([^\r\n]*)/i);
+        const lostSpRaw = lostSpMatch ? lostSpMatch[1].trim() : '';
+        if (lostSpRaw) {
+          lostSpRaw.split(/[,;/\+]+/).forEach(part => {
+            const cleanProd = normalizeProductName(part);
+            if (cleanProd && !lostProductsList.some(x => x.toLowerCase() === cleanProd.toLowerCase())) {
+              lostProductsList.push(cleanProd);
             }
           });
         }
 
-        // 10. RO / Gói Bảo Dưỡng
-        const roMatch = blk.match(/Số\s*lượng\s*RO[^\n\r:]*:\s*(\d+)/i);
+        const lostRevMatch = blk.match(/Tổng\s*doanh\s*Thu\s*lostsale\s*:[ \t]*([^\r\n]*)/i);
+        const lostRev = lostRevMatch ? parseVNNumberMillion(lostRevMatch[1]) : 0;
+        totalLostRev = Math.round((totalLostRev + lostRev) * 1000) / 1000;
+
+        const dtMatch = blk.match(/Doanh\s*thu\s*ngày\s*\/\s*Mục\s*tiêu\s*ngày\s*:[ \t]*([^\r\n\/]*)/i);
+        const dtVal = dtMatch ? parseVNNumberMillion(dtMatch[1]) : 0;
+        totalDTNgay = Math.round((totalDTNgay + dtVal) * 1000) / 1000;
+
+        const tcMatch = blk.match(/Số\s*lượng\s*hồ\s*sơ\s*trả\s*chậm\s*:\s*(\d+)/i);
+        const tcVal = tcMatch ? parseInt(tcMatch[1], 10) : 0;
+        totalTraCham += tcVal;
+
+        const spMatch = blk.match(/Số\s*lượng\s*SP\s*chính\s*:\s*(\d+)/i);
+        const spVal = spMatch ? parseInt(spMatch[1], 10) : 0;
+        totalSpChinh += spVal;
+
+        const likeMatch = blk.match(/Số\s*lượt\s*mời\s*KH[^\r\n:]*:\s*(\d+)/i);
+        const likeVal = likeMatch ? parseInt(likeMatch[1], 10) : 0;
+        totalLikeCount += likeVal;
+
+        // Bóc tách Nguyên nhân chưa mời KH: dừng ngay khi gặp bất kỳ tiêu đề mục nào khác (kể cả không có dấu *)
+        const reasonBlockMatch = blk.match(
+          /Nguyên\s*nhân\s*chưa\s*mời\s*KH[^\r\n:]*:[ \t]*([\s\S]*?)(?=\r?\n\s*(?:[\*\-•⭐️🚨—]|Số\s*lượng|Tổng\s*Doanh|Doanh\s*thu|Hoàn\s*tất|Link\s*địa\s*chỉ|Tên\s*:|BÁO\s*CÁO|http)|$)/i
+        );
+        if (reasonBlockMatch && reasonBlockMatch[1]) {
+          reasonBlockMatch[1].split(/\r?\n/).forEach(line => {
+            line.split(/[,;/]+/).forEach(chunk => {
+              const cleanReason = normalizeLikeReason(chunk);
+              if (cleanReason && !likeReasonsList.some(x => x.toLowerCase() === cleanReason.toLowerCase())) {
+                likeReasonsList.push(cleanReason);
+              }
+            });
+          });
+        }
+
+        const roMatch = blk.match(/Số\s*lượng\s*RO[^\r\n:]*:\s*(\d+)/i);
         const roVal = roMatch ? parseInt(roMatch[1], 10) : 0;
         totalRO += roVal;
 
-        // 11. Doanh thu Bảo Hiểm
-        const bhMatch = blk.match(/Tổng\s*Doanh\s*thu\s*Bảo\s*Hiểm\s*:\s*([^\n\r]+)/i);
+        const bhMatch = blk.match(/Tổng\s*Doanh\s*thu\s*Bảo\s*Hiểm\s*:[ \t]*([^\r\n]*)/i);
         const bhVal = bhMatch ? parseVNNumberMillion(bhMatch[1]) : 0;
         totalBH = Math.round((totalBH + bhVal) * 1000) / 1000;
 
-        // 12. Hoàn tất điền link địa chỉ KH sau 3 tiếng
-        const linkMatch = blk.match(/Hoàn\s*tất\s*điền\s*link\s*địa\s*chỉ[^\n\r:]*:\s*([^\n\r]+)/i);
+        const linkMatch = blk.match(/Hoàn\s*tất\s*điền\s*link\s*địa\s*chỉ[^\r\n:]*:[ \t]*([^\r\n]*)/i);
         const linkStatusRaw = linkMatch ? linkMatch[1].trim().toLowerCase() : '';
         const isLinkHT = /^(ht|hoàn tất|ok|rồi|đủ|0)$/i.test(linkStatusRaw) || (linkStatusRaw.includes('ht') && !linkStatusRaw.includes('chưa'));
         if (!isLinkHT) {
@@ -471,7 +534,7 @@
         });
       });
 
-      // ĐIỀN TỰ ĐỘNG VÀO CÁC HẠNG MỤC BÁO CÁO ROOM CHÍNH
+      // ĐIỀN SẠCH ĐẸP VÀO TỪNG Ô BÁO CÁO
       CURRENT_VALUES['f_lost_count']  = String(totalLostCount);
       CURRENT_VALUES['f_lost_sp']     = lostProductsList.length > 0 ? lostProductsList.join(', ') : '0';
       CURRENT_VALUES['f_lost_rev']    = String(totalLostRev);
@@ -481,7 +544,6 @@
       CURRENT_VALUES['f_link_diachi'] = notDoneAddressStaff.length === 0 ? 'ht' : 'chưa ht';
       if (!CURRENT_VALUES['f_bcnb']) CURRENT_VALUES['f_bcnb'] = 'ht';
 
-      // Hiển thị bảng đối soát chi tiết từng nhân viên vừa bóc tách
       const summaryBox = document.getElementById('parsedStaffSummaryBox');
       summaryBox.classList.remove('hidden');
       summaryBox.innerHTML = `
@@ -508,8 +570,8 @@
 
       Swal.fire({
         toast: true, position: 'bottom', icon: 'success',
-        title: `Đã cộng xong số liệu của ${staffDetails.length} nhân viên!`,
-        showConfirmButton: false, timer: 1800, background: '#0c1322', color: '#34d399'
+        title: `Đã lọc sạch & cộng xong ${staffDetails.length} nhân viên!`,
+        showConfirmButton: false, timer: 1600, background: '#0c1322', color: '#34d399'
       });
     }
 
@@ -650,7 +712,7 @@
         CURRENT_VALUES[id] = text;
       } else {
         const parts = cur.split(',').map(s => s.trim()).filter(Boolean);
-        if (!parts.includes(text)) {
+        if (!parts.some(p => p.toLowerCase() === text.toLowerCase())) {
           parts.push(text);
         }
         CURRENT_VALUES[id] = parts.join(', ');
