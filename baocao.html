@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>7266 BÁO CÁO & TRUYỀN THÔNG</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=8">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=8">
+  <title>7266 - LEADER TỔNG HỢP HIỆU QUẢ KINH DOANH</title>
+  <link rel="icon" type="image/png" href="./icon.png?v=9">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=9">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -33,8 +33,8 @@
         <a href="./index.html" title="Về Trang Chủ 7266" class="w-10 h-10 shrink-0 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-extrabold text-sm shadow">
           <i class="fa-solid fa-arrow-left text-base"></i>
         </a>
-        <div class="truncate">
-          <h1 class="text-base sm:text-lg font-extrabold text-amber-400 tracking-tight truncate">7266 ĐẾM SỐ & TRUYỀN THÔNG</h1>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-amber-400 tracking-tight leading-snug">7266 - LEADER TỔNG HỢP HIỆU QUẢ KINH DOANH</h1>
           <p class="text-xs font-semibold text-slate-300 truncate">Báo Cáo Cuối Ngày Leader Room Chính</p>
         </div>
       </div>
@@ -213,6 +213,7 @@
 
   <script>
     const REPORT_API_URL = "https://script.google.com/macros/s/AKfycby2oqv1AVZP5eWVl6h5LSuaaMPFYN88Mip1otwedgUXV4Oerho56jIlx2qMP_-yGyAa/exec";
+    const LINK_DIA_CHI_KH_URL = "https://docs.google.com/spreadsheets/d/1foMW1Lo3o-5-EHkEchN7S_Y3MS2BM1gD6tgAeKaunvM/edit?gid=472963912#gid=472963912";
 
     let FIELDS = [];
     let LEADERS = [];
@@ -295,7 +296,7 @@
       if (tab === 'STATS') renderStatistics();
     }
 
-    // ================= BỘ MÁY LÀM SẠCH CHÍNH TẢ & BÓC TÁCH BÁO CÁO LINE =================
+    // ================= BỘ MÁY LÀM SẠCH CHÍNH TẢ & CỘNG DỒN LÝ DO CÓ SỐ LƯỢNG =================
     function clearBulkPasteBox() {
       document.getElementById('bulkLineInput').value = '';
       document.getElementById('parsedStaffSummaryBox').classList.add('hidden');
@@ -321,9 +322,7 @@
           parseAndFillFromLine(false);
           return;
         }
-      } catch (err) {
-        // Trình duyệt chặn đọc clipboard tự động -> nếu ô đã có chữ sẵn thì xử lý luôn ô đó
-      }
+      } catch (err) {}
 
       if (existingText) {
         parseAndFillFromLine(false);
@@ -337,11 +336,9 @@
       }
     }
 
-    // Chuẩn hóa tên sản phẩm (sửa lỗi gõ phím như "máy giăth", "tivi", "đt"...)
     function normalizeProductName(raw) {
       let s = String(raw || '').replace(/^[\-\*\+•\s:]+|[\-\*\+•\s:]+$/g, '').trim();
       if (!s) return '';
-      // Loại bỏ các dòng tiêu đề khác lỡ dính vào
       if (/^(tổng|doanh\s*thu|số\s*đơn|số\s*lượng|nguyên\s*nhân|hoàn\s*tất|ca\s*làm|tên|http|—+)/i.test(s)) return '';
       if (/^(0|không|ko|k|k\s*có|không\s*có|none|null|\.+|\-+)$/i.test(s)) return '';
 
@@ -361,30 +358,41 @@
       if (/^phụ\s*kiện\w*$/.test(low)) return 'Phụ kiện';
       if (/^loa\s*kéo\w*$/.test(low)) return 'Loa kéo';
 
-      // Viết hoa chữ cái đầu cho đẹp
       return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
-    // Chuẩn hóa lý do chưa mời KH (gọt số đếm thừa, sửa chính tả, lọc câu vô nghĩa)
-    function normalizeLikeReason(raw) {
-      let s = String(raw || '')
-        .replace(/^[\-\*\+•\s:]+|[\-\*\+•\s:]+$/g, '')
-        // Xóa số đếm đứng đầu (VD: "1 khách cũ" -> "khách cũ")
-        .replace(/^\d+\s*(khách|bạn|người|lượt)?\s*/i, (m, unit) => unit ? unit + ' ' : '')
-        // Xóa số đếm đứng cuối (VD: "Khách cũ 2" -> "Khách cũ")
-        .replace(/\s+\d+$/, '')
-        .trim();
+    // Phân tích từng dòng lý do: tách { count, label } và chuẩn hóa chính tả không bao giờ dính lỗi "Kháchách"
+    function parseReasonItemWithCount(raw) {
+      let s = String(raw || '').replace(/^[\-\*\+•\s:]+|[\-\*\+•\s:]+$/g, '').trim();
+      if (!s) return null;
 
-      if (!s) return '';
-      // Loại bỏ tuyệt đối các dòng tiêu đề mục khác nếu nhân viên quên dấu *
-      if (/^(tổng|doanh\s*thu|số\s*đơn|số\s*lượng|sản\s*phẩm|hoàn\s*tất|link\s*địa\s*chỉ|ca\s*làm|tên|http|báo\s*cáo|—+)/i.test(s)) return '';
-      if (/^(0|không|ko|k|k\s*có|không\s*có|đầy\s*đủ|đủ|none|\.+|\-+|\d+)$/i.test(s)) return '';
+      // Loại bỏ tiêu đề mục khác nếu nhân viên quên dấu *
+      if (/^(tổng|doanh\s*thu|số\s*đơn|số\s*lượng|sản\s*phẩm|hoàn\s*tất|link\s*địa\s*chỉ|ca\s*làm|tên|http|báo\s*cáo|—+)/i.test(s)) return null;
+      if (/^(0|không|ko|k|k\s*có|không\s*có|đầy\s*đủ|đủ|none|\.+|\-+|\d+)$/i.test(s)) return null;
 
-      // Sửa chính tả viết tắt phổ biến
+      // Tách số lượng đứng đầu hoặc đứng cuối (VD: "2 khách cũ" -> count=2, "Khách cũ 3" -> count=3, "Khách online" -> count=1)
+      let count = 1;
+      const leadNumMatch = s.match(/^(\d+)\s*(?:lượt|bạn|người)?\s*(.+)$/i);
+      if (leadNumMatch) {
+        count = parseInt(leadNumMatch[1], 10) || 1;
+        s = leadNumMatch[2].trim();
+      } else {
+        const trailNumMatch = s.match(/^(.+?)\s*[:\-]?\s*(\d+)\s*(?:khách|lượt|bạn|người)?$/i);
+        if (trailNumMatch) {
+          s = trailNumMatch[1].trim();
+          count = parseInt(trailNumMatch[2], 10) || 1;
+        }
+      }
+
+      if (!s || /^\d+$/.test(s)) return null;
+
+      // Chuẩn hóa từ "Khách" / "kh" thành "KH" sạch sẽ (không bao giờ replace đè vào từ "Khách")
       s = s
+        .replace(/^khách\s*hàng\b/i, 'KH')
+        .replace(/^khách\b/i, 'KH')
+        .replace(/^kh\b/i, 'KH')
         .replace(/\bko\b/gi, 'không')
         .replace(/\bk\b/gi, 'không')
-        .replace(/\bkh\b/gi, 'khách')
         .replace(/\bđt\b/gi, 'ĐT')
         .replace(/\bdt\b/gi, 'ĐT')
         .replace(/\bzl\b/gi, 'Zalo')
@@ -392,7 +400,20 @@
         .replace(/\s+/g, ' ')
         .trim();
 
-      return s.charAt(0).toUpperCase() + s.slice(1);
+      // Ánh xạ về các nhóm lý do chuẩn của siêu thị để cộng dồn chính xác
+      const low = s.toLowerCase();
+      let canonicalLabel = s.charAt(0).toUpperCase() + s.slice(1);
+      if (/kh\s*cũ|khách\s*cũ/.test(low)) canonicalLabel = 'KH cũ';
+      else if (/kh\s*gấp|kh\s*nôn|khách\s*gấp|khách\s*nôn|vội/.test(low)) canonicalLabel = 'KH gấp';
+      else if (/kh\s*đông|đông\s*khách/.test(low)) canonicalLabel = 'KH đông';
+      else if (/kh\s*online|online/.test(low)) canonicalLabel = 'KH online';
+      else if (/kh\s*quen|người\s*quen/.test(low)) canonicalLabel = 'KH quen';
+      else if (/lớn\s*tuổi|người\s*già/.test(low)) canonicalLabel = 'KH lớn tuổi';
+      else if (/không\s*mang\s*đt|quên\s*đt|không\s*có\s*đt/.test(low)) canonicalLabel = 'KH không mang ĐT';
+      else if (/từ\s*chối|không\s*chịu|không\s*đồng\s*ý/.test(low)) canonicalLabel = 'KH từ chối';
+      else if (/không\s*quét|chưa\s*quét/.test(low)) canonicalLabel = 'KH không quét';
+
+      return { count, label: canonicalLabel };
     }
 
     function parseVNNumberMillion(rawText) {
@@ -446,8 +467,8 @@
       let totalDTNgay = 0;
 
       const lostProductsList = [];
-      const likeReasonsList = [];
-      const notDoneAddressStaff = [];
+      // Map cộng dồn số lượng từng nguyên nhân: { "kh cũ": { label: "KH cũ", count: 3 } }
+      const reasonCountsMap = {};
       const staffDetails = [];
 
       targetBlocks.forEach((blk, idx) => {
@@ -458,7 +479,6 @@
         const lostCnt = lostCntMatch ? parseInt(lostCntMatch[1], 10) : 0;
         totalLostCount += lostCnt;
 
-        // Chỉ lấy nội dung nằm TRÊN CÙNG MỘT DÒNG sau "Sản phẩm Lostsale:" (không bao giờ ăn xuống dòng dưới)
         const lostSpMatch = blk.match(/Sản\s*phẩm\s*Lostsale\s*:[ \t]*([^\r\n]*)/i);
         const lostSpRaw = lostSpMatch ? lostSpMatch[1].trim() : '';
         if (lostSpRaw) {
@@ -490,16 +510,20 @@
         const likeVal = likeMatch ? parseInt(likeMatch[1], 10) : 0;
         totalLikeCount += likeVal;
 
-        // Bóc tách Nguyên nhân chưa mời KH: dừng ngay khi gặp bất kỳ tiêu đề mục nào khác (kể cả không có dấu *)
+        // Bóc tách & cộng dồn từng nguyên nhân chưa mời KH
         const reasonBlockMatch = blk.match(
           /Nguyên\s*nhân\s*chưa\s*mời\s*KH[^\r\n:]*:[ \t]*([\s\S]*?)(?=\r?\n\s*(?:[\*\-•⭐️🚨—]|Số\s*lượng|Tổng\s*Doanh|Doanh\s*thu|Hoàn\s*tất|Link\s*địa\s*chỉ|Tên\s*:|BÁO\s*CÁO|http)|$)/i
         );
         if (reasonBlockMatch && reasonBlockMatch[1]) {
           reasonBlockMatch[1].split(/\r?\n/).forEach(line => {
             line.split(/[,;/]+/).forEach(chunk => {
-              const cleanReason = normalizeLikeReason(chunk);
-              if (cleanReason && !likeReasonsList.some(x => x.toLowerCase() === cleanReason.toLowerCase())) {
-                likeReasonsList.push(cleanReason);
+              const parsed = parseReasonItemWithCount(chunk);
+              if (parsed) {
+                const key = parsed.label.toLowerCase();
+                if (!reasonCountsMap[key]) {
+                  reasonCountsMap[key] = { label: parsed.label, count: 0 };
+                }
+                reasonCountsMap[key].count += parsed.count;
               }
             });
           });
@@ -516,9 +540,6 @@
         const linkMatch = blk.match(/Hoàn\s*tất\s*điền\s*link\s*địa\s*chỉ[^\r\n:]*:[ \t]*([^\r\n]*)/i);
         const linkStatusRaw = linkMatch ? linkMatch[1].trim().toLowerCase() : '';
         const isLinkHT = /^(ht|hoàn tất|ok|rồi|đủ|0)$/i.test(linkStatusRaw) || (linkStatusRaw.includes('ht') && !linkStatusRaw.includes('chưa'));
-        if (!isLinkHT) {
-          notDoneAddressStaff.push(`${staffName} (${linkStatusRaw || 'chưa ghi'})`);
-        }
 
         staffDetails.push({
           name: staffName,
@@ -534,15 +555,21 @@
         });
       });
 
-      // ĐIỀN SẠCH ĐẸP VÀO TỪNG Ô BÁO CÁO
+      // Ghép chuỗi lý do theo đúng định dạng: "3 KH gấp, 2 KH cũ, 1 KH online"
+      const aggregatedReasons = Object.values(reasonCountsMap)
+        .sort((a, b) => b.count - a.count)
+        .map(item => `${item.count} ${item.label}`)
+        .join(', ');
+
+      // ĐIỀN MỤC 1 -> 6 (KHÔNG TỰ ĐIỀN MỤC 7 VÀ MỤC 8 ĐỂ LEAD TỰ CHỌN NÚT)
       CURRENT_VALUES['f_lost_count']  = String(totalLostCount);
       CURRENT_VALUES['f_lost_sp']     = lostProductsList.length > 0 ? lostProductsList.join(', ') : '0';
       CURRENT_VALUES['f_lost_rev']    = String(totalLostRev);
       CURRENT_VALUES['f_sp_chinh']    = String(totalSpChinh);
       CURRENT_VALUES['f_like_count']  = String(totalLikeCount);
-      CURRENT_VALUES['f_like_reason'] = likeReasonsList.length > 0 ? likeReasonsList.join(', ') : 'Đầy đủ 100%';
-      CURRENT_VALUES['f_link_diachi'] = notDoneAddressStaff.length === 0 ? 'ht' : 'chưa ht';
-      if (!CURRENT_VALUES['f_bcnb']) CURRENT_VALUES['f_bcnb'] = 'ht';
+      CURRENT_VALUES['f_like_reason'] = aggregatedReasons || 'Đầy đủ 100%';
+      CURRENT_VALUES['f_bcnb']        = '';
+      CURRENT_VALUES['f_link_diachi'] = '';
 
       const summaryBox = document.getElementById('parsedStaffSummaryBox');
       summaryBox.classList.remove('hidden');
@@ -561,7 +588,7 @@
             </div>
           `).join('')}
         </div>
-        ${notDoneAddressStaff.length > 0 ? `<p class="text-[11px] font-extrabold text-rose-400 pt-1"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Chưa hoàn tất link địa chỉ: ${notDoneAddressStaff.join(', ')}</p>` : ''}
+        <p class="text-[11px] font-bold text-amber-300 pt-1"><i class="fa-solid fa-hand-pointer mr-1"></i>Vui lòng kiểm tra và bấm chọn nút ở Mục 7 & Mục 8 bên dưới.</p>
       `;
 
       renderDynamicInputs();
@@ -570,8 +597,8 @@
 
       Swal.fire({
         toast: true, position: 'bottom', icon: 'success',
-        title: `Đã lọc sạch & cộng xong ${staffDetails.length} nhân viên!`,
-        showConfirmButton: false, timer: 1600, background: '#0c1322', color: '#34d399'
+        title: `Đã cộng xong ${staffDetails.length} NV! Hãy chọn Mục 7 & 8.`,
+        showConfirmButton: false, timer: 1800, background: '#0c1322', color: '#34d399'
       });
     }
 
@@ -590,10 +617,8 @@
         const vnTime = formatVNDateDisplay(found.updatedAt);
         badge.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có dữ liệu ngày ${dateVal.split('-').reverse().join('/')}</span> (Lưu lúc ${vnTime} bởi ${found.sender}).`;
       } else {
+        // Không tự động điền sẵn Mục 7 & Mục 8 để Lead chủ động chọn nút
         CURRENT_VALUES = {};
-        FIELDS.forEach(f => {
-          if (f.type === 'select') CURRENT_VALUES[f.id] = 'ht';
-        });
         badge.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-sparkles mr-1"></i>Ngày ${dateVal.split('-').reverse().join('/')} chưa có báo cáo</span> — Dán tin nhắn Line ở trên hoặc điền từng mục bên dưới.`;
       }
 
@@ -675,6 +700,17 @@
           `;
         }
 
+        // Mục 8 (f_link_diachi): Gắn link Google Sheet kiểm tra địa chỉ ngay bên dưới
+        const isLinkDiaChiField = f.id === 'f_link_diachi' || f.label.toLowerCase().includes('link địa chỉ');
+        const checkLinkHTML = isLinkDiaChiField ? `
+          <div class="mt-2.5 pt-2.5 border-t border-slate-800/80">
+            <a href="${LINK_DIA_CHI_KH_URL}" target="_blank" rel="noopener noreferrer"
+              class="w-full py-2.5 px-3 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/50 text-sky-300 text-xs font-extrabold flex items-center justify-center gap-2 transition">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Mở Sheet Link Địa Chỉ KH Để Check
+            </a>
+          </div>
+        ` : '';
+
         return `
           <div class="bg-[#090f1d] border ${isEmpty ? 'border-rose-500/40' : 'border-slate-800'} rounded-xl p-3.5">
             <div class="flex items-start justify-between gap-2 mb-2">
@@ -684,6 +720,7 @@
               ${isEmpty ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">Bắt buộc</span>` : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Đã nhập</span>`}
             </div>
             ${inputHTML}
+            ${checkLinkHTML}
           </div>
         `;
       }).join('');
@@ -708,12 +745,13 @@
 
     function appendChipText(id, text) {
       let cur = String(CURRENT_VALUES[id] || '').trim();
+      const chipToAdd = (id === 'f_like_reason') ? `1 ${text}` : text;
       if (cur === '' || cur === '0' || cur === 'Đầy đủ 100%') {
-        CURRENT_VALUES[id] = text;
+        CURRENT_VALUES[id] = chipToAdd;
       } else {
         const parts = cur.split(',').map(s => s.trim()).filter(Boolean);
-        if (!parts.some(p => p.toLowerCase() === text.toLowerCase())) {
-          parts.push(text);
+        if (!parts.some(p => p.toLowerCase().includes(text.toLowerCase()))) {
+          parts.push(chipToAdd);
         }
         CURRENT_VALUES[id] = parts.join(', ');
       }
