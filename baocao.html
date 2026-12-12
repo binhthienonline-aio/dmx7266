@@ -4,11 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>7266 - LEADER TỔNG HỢP HIỆU QUẢ KINH DOANH</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=10">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=10">
+  <link rel="icon" type="image/png" href="./icon.png?v=11">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=11">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
     body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #050810; color: #ffffff; }
@@ -22,6 +23,9 @@
     .chip-active { background: #f59e0b !important; color: #050810 !important; border-color: #fde68a !important; }
     .chip-zero { background: #3f151d; border: 1px solid #be123c; color: #fda4af; font-weight: 800; }
     .chip-zero:active { transform: scale(0.94); background: #e11d48; color: #ffffff; }
+    .sortable-ghost { opacity: 0.45; border: 2px dashed #fbbf24 !important; background: #1e293b !important; }
+    .drag-handle { touch-action: none; cursor: grab; }
+    .drag-handle:active { cursor: grabbing; }
   </style>
 </head>
 <body class="antialiased pb-14 selection:bg-amber-400 selection:text-slate-950">
@@ -92,7 +96,7 @@
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 id="bulkBoxTitle" class="text-xs sm:text-sm font-extrabold uppercase text-sky-400">
-                <i class="fa-brands fa-line mr-1 text-emerald-400"></i> Dán Báo Cáo Cuối Ca Line (8 NV)
+                <i class="fa-brands fa-line mr-1 text-emerald-400"></i> Dán Báo Cáo Cuối Ca Line (8/11 NV)
               </h2>
               <p class="text-[11px] text-slate-300 leading-snug">Copy tin nhắn cuối ca trên Line rồi bấm nút bên dưới để tự cộng & báo tên NV thiếu.</p>
             </div>
@@ -159,13 +163,12 @@
         <div id="statsSummaryCards" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- 4 MỤC PHÂN TÍCH CHUYÊN SÂU MỚI BỔ SUNG -->
+      <!-- 4 MỤC PHÂN TÍCH CHUYÊN SÂU -->
       <div class="panel-card rounded-2xl p-3.5 space-y-3.5">
         <h3 class="text-xs font-extrabold uppercase text-emerald-400 border-b border-slate-800 pb-2">
           <i class="fa-solid fa-magnifying-glass-chart mr-1"></i> Phân Tích Chi Tiết Vận Hành & Nhân Sự
         </h3>
 
-        <!-- 3 & 4: Gói thay lõi RO & Vệ sinh Máy lạnh -->
         <div class="grid grid-cols-2 gap-2.5">
           <div class="bg-[#090f1d] border border-cyan-500/40 rounded-xl p-3">
             <p class="text-[11px] font-bold text-cyan-300 mb-1">3. Số gói thay lõi RO</p>
@@ -177,13 +180,11 @@
           </div>
         </div>
 
-        <!-- 1: Nguyên nhân KH chưa mời Like / Lostsale đếm số lượng theo từng nguyên nhân -->
         <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
           <p class="text-xs font-extrabold text-amber-400">1. Nguyên nhân KH (Đếm số lượng từng lý do)</p>
           <div id="statReasonsBreakdown" class="space-y-1.5"></div>
         </div>
 
-        <!-- 2: Số lần Lostsale theo từng Nhân viên -->
         <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
           <p class="text-xs font-extrabold text-rose-400">2. Số lần Lostsale theo Nhân viên</p>
           <div id="statStaffLostsaleBreakdown" class="space-y-1.5"></div>
@@ -203,7 +204,7 @@
       <div id="adminLockedNotice" class="panel-card rounded-2xl p-6 text-center space-y-3">
         <i class="fa-solid fa-lock text-3xl text-amber-400"></i>
         <p class="text-base font-extrabold text-white">Khu Vực Quản Trị Admin 7266</p>
-        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để quản lý đội ngũ tối đa 11 nhân viên, Leader Room Chính và các hạng mục báo cáo.</p>
+        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để quản lý đội ngũ tối đa 11 nhân viên, Leader Room Chính và kéo thả sắp xếp vị trí các hạng mục.</p>
         <button onclick="handleAdminAuth()" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm shadow cursor-pointer">Mở Khóa Admin Ngay</button>
       </div>
 
@@ -238,17 +239,24 @@
           <div id="adminLeadersList" class="space-y-2"></div>
         </div>
 
-        <!-- QUẢN LÝ HẠNG MỤC -->
+        <!-- QUẢN LÝ HẠNG MỤC & KÉO THẢ ĐỔI VỊ TRÍ -->
         <div class="panel-card rounded-2xl p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
-              <h3 class="text-sm font-extrabold text-amber-400"><i class="fa-solid fa-list-check mr-1"></i> Hạng Mục & Nút Gợi Ý Nhanh</h3>
-              <p class="text-[11px] text-slate-300">Sửa trực tiếp các nút gợi ý cách nhau bởi dấu phẩy (,).</p>
+              <h3 class="text-sm font-extrabold text-amber-400"><i class="fa-solid fa-list-check mr-1"></i> Hạng Mục (Kéo Thả / Đổi Vị Trí)</h3>
+              <p class="text-[11px] text-slate-300">Giữ biểu tượng <i class="fa-solid fa-grip-vertical text-amber-400"></i> kéo lên/xuống hoặc bấm mũi tên ▲▼. Tính năng gốc của từng ô vẫn giữ nguyên.</p>
             </div>
             <button type="button" onclick="addNewCustomField()" class="px-3 py-2 rounded-xl text-xs font-extrabold btn-green cursor-pointer shrink-0">
               <i class="fa-solid fa-plus mr-1"></i> Thêm Mục
             </button>
           </div>
+
+          <div class="flex justify-end">
+            <button type="button" onclick="autoRenumberStt()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-extrabold text-sky-300 cursor-pointer">
+              <i class="fa-solid fa-arrow-down-1-9 mr-1"></i> Đánh lại số STT tự động 1 → N
+            </button>
+          </div>
+
           <div id="adminFieldsList" class="space-y-3"></div>
         </div>
 
@@ -272,6 +280,7 @@
     let CURRENT_VALUES = {};
     let STATS_MODE = 'DAY';
     let IS_ADMIN = false;
+    let ADMIN_SORTABLE = null;
     let ADMIN_CRED = {
       email: localStorage.getItem('7266_auth_email') || '',
       pin: localStorage.getItem('7266_auth_pin') || ''
@@ -357,6 +366,7 @@
           : "py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-slate-200 border border-slate-700 cursor-pointer";
       });
       if (tab === 'STATS') renderStatistics();
+      if (tab === 'ADMIN' && IS_ADMIN) renderAdminEditors();
     }
 
     // ================= SO KHỚP TÊN NHÂN VIÊN & TÌM NV NỘP THIẾU =================
@@ -602,7 +612,6 @@
           });
         }
 
-        // Bóc tách Gói thay lõi RO & Gói vệ sinh Máy lạnh
         let roVal = 0;
         let vsmlVal = 0;
         const vsmlSeparateMatch = blk.match(/(?:Số\s*gói\s*)?vệ\s*sinh\s*máy\s*lạnh[^\r\n:]*:\s*(\d+)/i);
@@ -652,9 +661,9 @@
         .map(item => `${item.count} ${item.label}`)
         .join(', ');
 
-      // Lọc danh sách nhân viên chưa gửi báo cáo dựa trên danh sách Admin cấu hình
       const missingStaffNames = STAFF_LIST.filter(name => !submittedRosterSet.has(name));
 
+      // Tự điền vào đúng ID gốc (bất kể thứ tự hiển thị đã kéo lên trên hay xuống dưới)
       CURRENT_VALUES['f_lost_count']  = String(totalLostCount);
       CURRENT_VALUES['f_lost_sp']     = lostProductsList.length > 0 ? lostProductsList.join(', ') : '0';
       CURRENT_VALUES['f_lost_rev']    = String(totalLostRev);
@@ -664,7 +673,17 @@
       CURRENT_VALUES['f_bcnb']        = '';
       CURRENT_VALUES['f_link_diachi'] = '';
 
-      // Lưu kèm metadata chi tiết từng NV, RO, VSML & danh sách lý do để Tab Thống Kê tổng hợp Ngày / Tháng / Năm
+      // Đồng bộ tự động nếu Admin có tạo thêm hạng mục Thay Lõi RO hoặc Vệ Sinh Máy Lạnh
+      FIELDS.forEach(f => {
+        const lbl = f.label.toLowerCase();
+        if (lbl.includes('thay lõi ro') || (lbl.includes('gói') && lbl.includes('ro'))) {
+          CURRENT_VALUES[f.id] = String(totalRO);
+        }
+        if (lbl.includes('vệ sinh máy lạnh')) {
+          CURRENT_VALUES[f.id] = String(totalVSML);
+        }
+      });
+
       CURRENT_VALUES['_meta'] = {
         staffDetails: staffDetails,
         totalRO: totalRO,
@@ -702,7 +721,7 @@
             </div>
           `).join('')}
         </div>
-        <p class="text-[11px] font-bold text-amber-300 pt-1"><i class="fa-solid fa-hand-pointer mr-1"></i>Vui lòng kiểm tra và bấm chọn nút ở Mục 7 & Mục 8 bên dưới.</p>
+        <p class="text-[11px] font-bold text-amber-300 pt-1"><i class="fa-solid fa-hand-pointer mr-1"></i>Vui lòng kiểm tra và bấm chọn nút BCNB & Link địa chỉ bên dưới.</p>
       `;
 
       renderDynamicInputs();
@@ -749,9 +768,10 @@
 
       if (field.type === 'number') {
         const btns = rawChips.map(chip => {
-          if (chip.startsWith('+')) {
-            const step = parseFloat(chip.replace('+', '')) || 1;
-            return `<button type="button" onclick="adjustNumberValue('${fid}', ${step})" class="chip-btn py-2 px-2.5 rounded-lg text-xs cursor-pointer">${chip}</button>`;
+          if (/^[+\-]\d/.test(chip)) {
+            const step = parseFloat(chip) || 1;
+            const isNeg = step < 0;
+            return `<button type="button" onclick="adjustNumberValue('${fid}', ${step})" class="${isNeg ? 'chip-zero' : 'chip-btn'} py-2 px-2.5 rounded-lg text-xs cursor-pointer">${chip}</button>`;
           }
           const isZero = chip === '0' || chip.startsWith('0 ');
           const isSelected = curVal === chip;
@@ -776,10 +796,11 @@
 
     function renderDynamicInputs() {
       const container = document.getElementById('dynamicFieldsContainer');
-      container.innerHTML = FIELDS.map(f => {
+      container.innerHTML = FIELDS.map((f, index) => {
         const val = CURRENT_VALUES[f.id] !== undefined ? CURRENT_VALUES[f.id] : '';
         const isEmpty = String(val).trim() === '';
         const borderClass = isEmpty ? 'border-rose-500/60' : 'border-slate-700';
+        const displayStt = f.stt || String(index + 1);
         let inputHTML = '';
 
         if (f.type === 'select') {
@@ -813,6 +834,7 @@
           `;
         }
 
+        // Giữ nguyên tính năng mở Sheet kiểm tra đối với ô Link địa chỉ dù kéo lên vị trí số 1 hay 2
         const isLinkDiaChiField = f.id === 'f_link_diachi' || f.label.toLowerCase().includes('link địa chỉ');
         const checkLinkHTML = isLinkDiaChiField ? `
           <div class="mt-2.5 pt-2.5 border-t border-slate-800/80">
@@ -827,7 +849,7 @@
           <div class="bg-[#090f1d] border ${isEmpty ? 'border-rose-500/40' : 'border-slate-800'} rounded-xl p-3.5">
             <div class="flex items-start justify-between gap-2 mb-2">
               <label class="text-xs sm:text-sm font-extrabold text-white leading-snug">
-                <span class="text-amber-400 mr-1">${f.stt}.</span>${f.label} <span class="text-rose-400">*</span>
+                <span class="text-amber-400 mr-1">${displayStt}.</span>${f.label} <span class="text-rose-400">*</span>
               </label>
               ${isEmpty ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 shrink-0">Bắt buộc</span>` : `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 shrink-0">Đã nhập</span>`}
             </div>
@@ -887,10 +909,10 @@
       if (!sender) missing.push("LEADER ROOM CHÍNH");
       if (!dateVal) missing.push("Ngày báo cáo");
 
-      FIELDS.forEach(f => {
+      FIELDS.forEach((f, idx) => {
         const val = CURRENT_VALUES[f.id];
         if (val === undefined || String(val).trim() === '') {
-          missing.push(`Mục ${f.stt} (${f.label})`);
+          missing.push(`Mục ${f.stt || (idx + 1)} (${f.label})`);
         }
       });
       return missing;
@@ -917,10 +939,10 @@
       const shortDate = parts.length === 3 ? `${parts[2]}/${parts[1]}` : dateVal;
 
       let lines = [`- Báo cáo Hiệu quả bán hàng ngày:${shortDate}`, ``];
-      FIELDS.forEach(f => {
+      FIELDS.forEach((f, idx) => {
         const raw = CURRENT_VALUES[f.id] !== undefined ? String(CURRENT_VALUES[f.id]).trim() : '';
         const displayVal = raw !== '' ? `${raw}${f.unit ? f.unit : ''}` : '...';
-        lines.push(`${f.stt}. ${f.label} :${displayVal}`);
+        lines.push(`${f.stt || (idx + 1)}. ${f.label} :${displayVal}`);
       });
       return lines.join('\n');
     }
@@ -1016,7 +1038,6 @@
 
       document.getElementById('statsRangeDesc').textContent = desc;
 
-      // Tổng hợp các thẻ chỉ số chính
       const numericFields = FIELDS.filter(f => f.type === 'number' || f.isSum);
       const cardsHTML = numericFields.map(f => {
         let total = 0;
@@ -1034,17 +1055,11 @@
       }).join('');
       document.getElementById('statsSummaryCards').innerHTML = cardsHTML || `<p class="col-span-full text-xs text-slate-400">Chưa có chỉ số tổng hợp.</p>`;
 
-      // Tổng hợp 4 mục chuyên sâu:
-      // 1. Nguyên nhân KH đếm số lượng từng lý do
-      // 2. Số lần lostsale theo Nhân viên
-      // 3. Số gói thay lõi RO
-      // 4. Số gói vệ sinh Máy lạnh
       let sumRO = 0;
       let sumVSML = 0;
       const reasonTotalMap = {};
       const staffLostMap = {};
 
-      // Khởi tạo sẵn tất cả nhân viên trong danh sách để theo dõi đầy đủ
       STAFF_LIST.forEach(name => {
         staffLostMap[name] = { name: name, lostCount: 0, lostRev: 0 };
       });
@@ -1068,7 +1083,6 @@
           }
         }
 
-        // Cộng dồn nguyên nhân từ chuỗi f_like_reason (hỗ trợ cả dữ liệu cũ lẫn mới)
         const reasonStr = String((r.values && r.values.f_like_reason) || '').trim();
         if (reasonStr && !/^(0|đầy đủ 100%)$/i.test(reasonStr)) {
           reasonStr.split(/[,;]+/).forEach(part => {
@@ -1087,7 +1101,6 @@
       document.getElementById('statTotalRO').innerHTML = `${sumRO} <span class="text-xs font-bold text-slate-400">gói</span>`;
       document.getElementById('statTotalVSML').innerHTML = `${sumVSML} <span class="text-xs font-bold text-slate-400">gói</span>`;
 
-      // Render Mục 1: Nguyên nhân đếm số lượng
       const sortedReasons = Object.values(reasonTotalMap).sort((a, b) => b.count - a.count);
       document.getElementById('statReasonsBreakdown').innerHTML = sortedReasons.length > 0
         ? sortedReasons.map(item => `
@@ -1098,7 +1111,6 @@
           `).join('')
         : `<p class="text-xs text-slate-400 italic">Chưa ghi nhận nguyên nhân chưa mời trong khoảng thời gian này.</p>`;
 
-      // Render Mục 2: Số lần Lostsale theo Nhân viên
       const sortedStaffLost = Object.values(staffLostMap).sort((a, b) => b.lostCount - a.lostCount || b.lostRev - a.lostRev);
       document.getElementById('statStaffLostsaleBreakdown').innerHTML = sortedStaffLost.length > 0
         ? sortedStaffLost.map((st, idx) => `
@@ -1111,7 +1123,6 @@
           `).join('')
         : `<p class="text-xs text-slate-400 italic">Chưa có dữ liệu nhân viên.</p>`;
 
-      // Lịch sử từng ngày
       const histHTML = filtered.map(r => `
         <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -1127,7 +1138,7 @@
       document.getElementById('statsHistoryList').innerHTML = histHTML || `<p class="text-center py-6 text-xs font-bold text-slate-400">Chưa có dữ liệu báo cáo trong khoảng thời gian này.</p>`;
     }
 
-    // ================= ADMIN QUẢN LÝ TOÀN DIỆN =================
+    // ================= ADMIN QUẢN LÝ TOÀN DIỆN & KÉO THẢ ĐỔI VỊ TRÍ =================
     async function handleAdminAuth() {
       if (IS_ADMIN) {
         IS_ADMIN = false;
@@ -1180,6 +1191,51 @@
       }
     }
 
+    function moveFieldPosition(idx, direction) {
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= FIELDS.length) return;
+      const temp = FIELDS[idx];
+      FIELDS[idx] = FIELDS[targetIdx];
+      FIELDS[targetIdx] = temp;
+      // Cập nhật lại số STT hiển thị theo vị trí mới để khớp thứ tự
+      FIELDS.forEach((item, i) => { item.stt = String(i + 1); });
+      renderAdminEditors();
+      renderDynamicInputs();
+      updateRoomPreview();
+    }
+
+    function autoRenumberStt() {
+      FIELDS.forEach((item, i) => { item.stt = String(i + 1); });
+      renderAdminEditors();
+      renderDynamicInputs();
+      updateRoomPreview();
+      Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã đánh lại STT 1 → ' + FIELDS.length, showConfirmButton: false, timer: 1200, background: '#0c1322', color: '#38bdf8' });
+    }
+
+    function initAdminSortable() {
+      const fieldEl = document.getElementById('adminFieldsList');
+      if (!fieldEl || typeof Sortable === 'undefined') return;
+      if (ADMIN_SORTABLE) {
+        ADMIN_SORTABLE.destroy();
+      }
+      ADMIN_SORTABLE = new Sortable(fieldEl, {
+        handle: '.drag-handle',
+        animation: 180,
+        ghostClass: 'sortable-ghost',
+        onEnd: function (evt) {
+          const oldIdx = evt.oldIndex;
+          const newIdx = evt.newIndex;
+          if (oldIdx === undefined || newIdx === undefined || oldIdx === newIdx) return;
+          const movedItem = FIELDS.splice(oldIdx, 1)[0];
+          FIELDS.splice(newIdx, 0, movedItem);
+          FIELDS.forEach((item, i) => { item.stt = String(i + 1); });
+          renderAdminEditors();
+          renderDynamicInputs();
+          updateRoomPreview();
+        }
+      });
+    }
+
     function renderAdminEditors() {
       updateStaffHeadcountUI();
 
@@ -1207,31 +1263,65 @@
         </div>
       `).join('');
 
-      // Danh sách Hạng mục
+      // Danh sách Hạng mục (có tay nắm kéo thả + nút lên/xuống)
       const fieldEl = document.getElementById('adminFieldsList');
-      fieldEl.innerHTML = FIELDS.map((f, idx) => `
-        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2.5">
-          <div class="flex items-center gap-2">
-            <input type="text" value="${f.stt}" onchange="FIELDS[${idx}].stt = this.value" placeholder="STT" class="w-11 bg-[#060a14] border border-slate-700 rounded-lg px-1.5 py-2 text-xs font-extrabold text-amber-400 text-center">
-            <input type="text" value="${f.label.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].label = this.value" placeholder="Tên hạng mục..." class="flex-1 bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-extrabold text-white">
-            <button type="button" onclick="removeFieldRow(${idx})" class="w-8 h-8 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer shrink-0">
-              <i class="fa-solid fa-trash text-xs"></i>
-            </button>
+      fieldEl.innerHTML = FIELDS.map((f, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === FIELDS.length - 1;
+        const specialBadge = (f.id === 'f_link_diachi' || f.label.toLowerCase().includes('link địa chỉ'))
+          ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40"><i class="fa-solid fa-link mr-1"></i>Kèm nút mở Sheet Check</span>`
+          : (f.id === 'f_bcnb' ? `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"><i class="fa-solid fa-check-double mr-1"></i>Nút chọn BCNB</span>` : '');
+
+        return `
+          <div data-id="${f.id}" class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2.5 transition">
+            <div class="flex items-center justify-between gap-1.5 border-b border-slate-800/80 pb-2">
+              <div class="flex items-center gap-2">
+                <div title="Giữ và kéo để đổi vị trí" class="drag-handle w-8 h-8 rounded-lg bg-slate-800 border border-slate-600 text-amber-400 flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-grip-vertical text-sm"></i>
+                </div>
+                <span class="text-[11px] font-extrabold text-slate-400">Vị trí #${idx + 1}</span>
+                ${specialBadge}
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="moveFieldPosition(${idx}, -1)" ${isFirst ? 'disabled' : ''} title="Đẩy lên trên"
+                  class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-slate-950 disabled:opacity-30 text-slate-200 flex items-center justify-center cursor-pointer">
+                  <i class="fa-solid fa-chevron-up text-xs"></i>
+                </button>
+                <button type="button" onclick="moveFieldPosition(${idx}, 1)" ${isLast ? 'disabled' : ''} title="Đẩy xuống dưới"
+                  class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-amber-400 hover:text-slate-950 disabled:opacity-30 text-slate-200 flex items-center justify-center cursor-pointer">
+                  <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
+                <button type="button" onclick="removeFieldRow(${idx})" title="Xóa mục này"
+                  class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer ml-1">
+                  <i class="fa-solid fa-trash text-xs"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input type="text" value="${f.stt}" onchange="FIELDS[${idx}].stt = this.value" placeholder="STT" class="w-11 bg-[#060a14] border border-slate-700 rounded-lg px-1.5 py-2 text-xs font-extrabold text-amber-400 text-center">
+              <input type="text" value="${f.label.replace(/"/g, '&quot;')}" onchange="FIELDS[${idx}].label = this.value" placeholder="Tên hạng mục..." class="flex-1 bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-extrabold text-white">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <select onchange="FIELDS[${idx}].type = this.value" class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
+                <option value="number" ${f.type === 'number' ? 'selected' : ''}>Kiểu: Nhập Số</option>
+                <option value="text" ${f.type === 'text' ? 'selected' : ''}>Kiểu: Nhập Chữ</option>
+                <option value="select" ${f.type === 'select' ? 'selected' : ''}>Kiểu: ht / chưa ht</option>
+              </select>
+              <input type="text" value="${f.unit}" onchange="FIELDS[${idx}].unit = this.value" placeholder="Đơn vị (VD: tr)" class="bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold text-white">
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase text-sky-400 mb-1">Các nút bấm nhanh (cách nhau bằng dấu phẩy):</label>
+              <textarea rows="2" onchange="FIELDS[${idx}].chips = this.value" placeholder="VD: 0, 1, 2, 3, 5, +1, -1 hoặc ĐT, Laptop..." class="w-full bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-200 focus:border-amber-400 focus:outline-none">${f.chips || ''}</textarea>
+            </div>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <select onchange="FIELDS[${idx}].type = this.value" class="bg-[#060a14] border border-slate-700 rounded-lg px-2 py-2 text-xs font-bold text-white">
-              <option value="number" ${f.type === 'number' ? 'selected' : ''}>Kiểu: Nhập Số</option>
-              <option value="text" ${f.type === 'text' ? 'selected' : ''}>Kiểu: Nhập Chữ</option>
-              <option value="select" ${f.type === 'select' ? 'selected' : ''}>Kiểu: ht / chưa ht</option>
-            </select>
-            <input type="text" value="${f.unit}" onchange="FIELDS[${idx}].unit = this.value" placeholder="Đơn vị (VD: tr)" class="bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-2 text-xs font-bold text-white">
-          </div>
-          <div>
-            <label class="block text-[10px] font-extrabold uppercase text-sky-400 mb-1">Các nút bấm nhanh (cách nhau bằng dấu phẩy):</label>
-            <textarea rows="2" onchange="FIELDS[${idx}].chips = this.value" placeholder="VD: 0, 1, 2, 3, 5, +1 hoặc ĐT, Laptop, Tủ lạnh..." class="w-full bg-[#060a14] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-amber-200 focus:border-amber-400 focus:outline-none">${f.chips || ''}</textarea>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+
+      initAdminSortable();
     }
 
     function addNewStaffRow() {
@@ -1267,13 +1357,14 @@
         unit: "",
         placeholder: "Chọn hoặc nhập số...",
         isSum: true,
-        chips: "0, 1, 2, 3, 5, 10, +1"
+        chips: "0, 1, 2, 3, 4, 5, +1, -1"
       });
       renderAdminEditors();
     }
 
     function removeFieldRow(idx) {
       FIELDS.splice(idx, 1);
+      FIELDS.forEach((item, i) => { item.stt = String(i + 1); });
       renderAdminEditors();
     }
 
@@ -1306,7 +1397,7 @@
           loadExistingReportForDate();
           renderStatistics();
           renderAdminEditors();
-          Swal.fire({ icon: 'success', title: 'Đã lưu cấu hình thành công!', timer: 1200, showConfirmButton: false, background: '#0c1322', color: '#fff' });
+          Swal.fire({ icon: 'success', title: 'Đã lưu thứ tự & cấu hình thành công!', timer: 1200, showConfirmButton: false, background: '#0c1322', color: '#fff' });
         } else {
           throw new Error(out.message || 'Lỗi lưu cấu hình');
         }
