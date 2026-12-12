@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <title>7266 - LEADER TỔNG HỢP HIỆU QUẢ KINH DOANH</title>
-  <link rel="icon" type="image/png" href="./icon.png?v=9">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=9">
+  <link rel="icon" type="image/png" href="./icon.png?v=10">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png?v=10">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -87,14 +87,14 @@
           <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1"></i> Đang tải cấu hình từ Google Sheet...
         </div>
 
-        <!-- ========== KHỐI DÁN TIN NHẮN LINE CỦA TỐI ĐA 11 NHÂN VIÊN (1 NÚT DUY NHẤT) ========== -->
+        <!-- ========== KHỐI DÁN TIN NHẮN LINE CỦA NHÂN VIÊN ========== -->
         <div class="bg-[#071122] border-2 border-sky-500/60 rounded-2xl p-3.5 space-y-2.5 shadow-lg">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-xs sm:text-sm font-extrabold uppercase text-sky-400">
-                <i class="fa-brands fa-line mr-1 text-emerald-400"></i> Dán Báo Cáo Cuối Ca Line (Tối đa 11 NV)
+              <h2 id="bulkBoxTitle" class="text-xs sm:text-sm font-extrabold uppercase text-sky-400">
+                <i class="fa-brands fa-line mr-1 text-emerald-400"></i> Dán Báo Cáo Cuối Ca Line (8 NV)
               </h2>
-              <p class="text-[11px] text-slate-300 leading-snug">Copy tin nhắn cuối ca trên Line rồi bấm nút bên dưới để tự lọc sạch & cộng dồn.</p>
+              <p class="text-[11px] text-slate-300 leading-snug">Copy tin nhắn cuối ca trên Line rồi bấm nút bên dưới để tự cộng & báo tên NV thiếu.</p>
             </div>
             <button type="button" onclick="clearBulkPasteBox()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-[11px] font-extrabold cursor-pointer shrink-0">
               Xóa ô dán
@@ -108,7 +108,7 @@
             <i class="fa-solid fa-wand-magic-sparkles"></i> DÁN TỪ BỘ NHỚ & CỘNG & TỰ ĐIỀN SỐ
           </button>
 
-          <!-- BẢNG KẾT QUẢ BÓC TÁCH TỪNG NHÂN VIÊN -->
+          <!-- BẢNG KẾT QUẢ BÓC TÁCH TỪNG NHÂN VIÊN & CẢNH BÁO NV THIẾU -->
           <div id="parsedStaffSummaryBox" class="hidden bg-[#040812] border border-emerald-500/40 rounded-xl p-3 space-y-2"></div>
         </div>
 
@@ -141,13 +141,13 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: THỐNG KÊ NGÀY / TUẦN / THÁNG ==================== -->
+    <!-- ==================== TAB 2: THỐNG KÊ NGÀY / THÁNG / NĂM ==================== -->
     <section id="sectionSTATS" class="hidden space-y-3.5">
       <div class="panel-card rounded-2xl p-3.5 space-y-3">
         <div class="grid grid-cols-3 gap-1.5 bg-[#060a14] p-1.5 rounded-xl border border-slate-800">
           <button onclick="setStatsRange('DAY')" id="rangeDAY" class="py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer">Theo Ngày</button>
-          <button onclick="setStatsRange('WEEK')" id="rangeWEEK" class="py-2 rounded-lg text-xs font-bold text-slate-200 cursor-pointer">Tuần Này</button>
           <button onclick="setStatsRange('MONTH')" id="rangeMONTH" class="py-2 rounded-lg text-xs font-bold text-slate-200 cursor-pointer">Tháng Này</button>
+          <button onclick="setStatsRange('YEAR')" id="rangeYEAR" class="py-2 rounded-lg text-xs font-bold text-slate-200 cursor-pointer">Năm Nay</button>
         </div>
 
         <div class="flex items-center justify-between gap-2">
@@ -157,6 +157,37 @@
 
         <p id="statsRangeDesc" class="text-xs font-extrabold text-sky-400"></p>
         <div id="statsSummaryCards" class="grid grid-cols-2 gap-2.5"></div>
+      </div>
+
+      <!-- 4 MỤC PHÂN TÍCH CHUYÊN SÂU MỚI BỔ SUNG -->
+      <div class="panel-card rounded-2xl p-3.5 space-y-3.5">
+        <h3 class="text-xs font-extrabold uppercase text-emerald-400 border-b border-slate-800 pb-2">
+          <i class="fa-solid fa-magnifying-glass-chart mr-1"></i> Phân Tích Chi Tiết Vận Hành & Nhân Sự
+        </h3>
+
+        <!-- 3 & 4: Gói thay lõi RO & Vệ sinh Máy lạnh -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="bg-[#090f1d] border border-cyan-500/40 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-cyan-300 mb-1">3. Số gói thay lõi RO</p>
+            <p id="statTotalRO" class="text-2xl font-extrabold text-white">0 <span class="text-xs font-bold text-slate-400">gói</span></p>
+          </div>
+          <div class="bg-[#090f1d] border border-sky-500/40 rounded-xl p-3">
+            <p class="text-[11px] font-bold text-sky-300 mb-1">4. Gói vệ sinh Máy lạnh</p>
+            <p id="statTotalVSML" class="text-2xl font-extrabold text-white">0 <span class="text-xs font-bold text-slate-400">gói</span></p>
+          </div>
+        </div>
+
+        <!-- 1: Nguyên nhân KH chưa mời Like / Lostsale đếm số lượng theo từng nguyên nhân -->
+        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
+          <p class="text-xs font-extrabold text-amber-400">1. Nguyên nhân KH (Đếm số lượng từng lý do)</p>
+          <div id="statReasonsBreakdown" class="space-y-1.5"></div>
+        </div>
+
+        <!-- 2: Số lần Lostsale theo từng Nhân viên -->
+        <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
+          <p class="text-xs font-extrabold text-rose-400">2. Số lần Lostsale theo Nhân viên</p>
+          <div id="statStaffLostsaleBreakdown" class="space-y-1.5"></div>
+        </div>
       </div>
 
       <div class="panel-card rounded-2xl p-3.5">
@@ -172,11 +203,28 @@
       <div id="adminLockedNotice" class="panel-card rounded-2xl p-6 text-center space-y-3">
         <i class="fa-solid fa-lock text-3xl text-amber-400"></i>
         <p class="text-base font-extrabold text-white">Khu Vực Quản Trị Admin 7266</p>
-        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để thêm/bớt Leader Room Chính, chỉnh sửa hạng mục báo cáo và tùy biến các nút gợi ý bấm nhanh.</p>
+        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để quản lý đội ngũ tối đa 11 nhân viên, Leader Room Chính và các hạng mục báo cáo.</p>
         <button onclick="handleAdminAuth()" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm shadow cursor-pointer">Mở Khóa Admin Ngay</button>
       </div>
 
       <div id="adminEditorPanel" class="hidden space-y-4">
+        <!-- QUẢN LÝ DANH SÁCH NHÂN VIÊN BÁO CÁO CUỐI CA (MAX 11 NGƯỜI) -->
+        <div class="panel-card rounded-2xl p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
+            <div>
+              <h3 class="text-sm font-extrabold text-sky-400">
+                <i class="fa-solid fa-user-group mr-1"></i> Đội Ngũ Nhân Viên Báo Cáo (<span id="adminStaffCountLabel">8</span>/11)
+              </h3>
+              <p class="text-[11px] text-slate-300">Hệ thống dựa vào danh sách này để tự động báo tên NV nộp thiếu cuối ca.</p>
+            </div>
+            <button type="button" onclick="addNewStaffRow()" class="px-3 py-2 rounded-xl text-xs font-extrabold btn-sky cursor-pointer shrink-0">
+              <i class="fa-solid fa-user-plus mr-1"></i> Thêm NV
+            </button>
+          </div>
+          <div id="adminStaffList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- QUẢN LÝ LEADER ROOM CHÍNH -->
         <div class="panel-card rounded-2xl p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
@@ -190,6 +238,7 @@
           <div id="adminLeadersList" class="space-y-2"></div>
         </div>
 
+        <!-- QUẢN LÝ HẠNG MỤC -->
         <div class="panel-card rounded-2xl p-3.5 space-y-3">
           <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
             <div>
@@ -214,9 +263,11 @@
   <script>
     const REPORT_API_URL = "https://script.google.com/macros/s/AKfycby2oqv1AVZP5eWVl6h5LSuaaMPFYN88Mip1otwedgUXV4Oerho56jIlx2qMP_-yGyAa/exec";
     const LINK_DIA_CHI_KH_URL = "https://docs.google.com/spreadsheets/d/1foMW1Lo3o-5-EHkEchN7S_Y3MS2BM1gD6tgAeKaunvM/edit?gid=472963912#gid=472963912";
+    const FALLBACK_STAFF = ["Quyền", "Tân", "Nhật", "Cường", "Toàn", "Lượng", "Nhi", "Hiền"];
 
     let FIELDS = [];
     let LEADERS = [];
+    let STAFF_LIST = [...FALLBACK_STAFF];
     let REPORTS = [];
     let CURRENT_VALUES = {};
     let STATS_MODE = 'DAY';
@@ -263,8 +314,10 @@
         if (json && json.success) {
           FIELDS = json.fields || [];
           LEADERS = json.leaders || [];
+          STAFF_LIST = (json.staffList && json.staffList.length > 0) ? json.staffList : [...FALLBACK_STAFF];
           REPORTS = json.reports || [];
 
+          updateStaffHeadcountUI();
           renderLeadersDropdown();
           loadExistingReportForDate();
           renderStatistics();
@@ -273,6 +326,16 @@
       } catch (err) {
         document.getElementById('statusDateBadge').innerHTML = `<span class="text-rose-400 font-extrabold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Lỗi kết nối máy chủ Google! Vui lòng tải lại trang.</span>`;
       }
+    }
+
+    function updateStaffHeadcountUI() {
+      const total = STAFF_LIST.length;
+      const titleEl = document.getElementById('bulkBoxTitle');
+      if (titleEl) {
+        titleEl.innerHTML = `<i class="fa-brands fa-line mr-1 text-emerald-400"></i> Dán Báo Cáo Cuối Ca Line (${total}/11 NV)`;
+      }
+      const admCountEl = document.getElementById('adminStaffCountLabel');
+      if (admCountEl) admCountEl.textContent = total;
     }
 
     function renderLeadersDropdown() {
@@ -296,7 +359,19 @@
       if (tab === 'STATS') renderStatistics();
     }
 
-    // ================= BỘ MÁY LÀM SẠCH CHÍNH TẢ & CỘNG DỒN LÝ DO CÓ SỐ LƯỢNG =================
+    // ================= SO KHỚP TÊN NHÂN VIÊN & TÌM NV NỘP THIẾU =================
+    function matchStaffToRoster(rawStaffName) {
+      const clean = String(rawStaffName || '').toLowerCase().trim();
+      if (!clean) return null;
+      for (const rosterName of STAFF_LIST) {
+        const rLow = rosterName.toLowerCase().trim();
+        if (clean === rLow || clean.includes(rLow) || rLow.includes(clean)) {
+          return rosterName;
+        }
+      }
+      return null;
+    }
+
     function clearBulkPasteBox() {
       document.getElementById('bulkLineInput').value = '';
       document.getElementById('parsedStaffSummaryBox').classList.add('hidden');
@@ -330,7 +405,7 @@
         Swal.fire({
           icon: 'info',
           title: 'Chạm giữ vào khung trống phía trên rồi chọn "Dán" (Paste)',
-          text: 'Hệ thống sẽ tự động cộng dồn và điền số ngay lập tức!',
+          text: 'Hệ thống sẽ tự động cộng dồn, điền số và liệt kê nhân viên nộp thiếu ngay!',
           background: '#0c1322', color: '#fff'
         });
       }
@@ -361,16 +436,13 @@
       return s.charAt(0).toUpperCase() + s.slice(1);
     }
 
-    // Phân tích từng dòng lý do: tách { count, label } và chuẩn hóa chính tả không bao giờ dính lỗi "Kháchách"
     function parseReasonItemWithCount(raw) {
       let s = String(raw || '').replace(/^[\-\*\+•\s:]+|[\-\*\+•\s:]+$/g, '').trim();
       if (!s) return null;
 
-      // Loại bỏ tiêu đề mục khác nếu nhân viên quên dấu *
       if (/^(tổng|doanh\s*thu|số\s*đơn|số\s*lượng|sản\s*phẩm|hoàn\s*tất|link\s*địa\s*chỉ|ca\s*làm|tên|http|báo\s*cáo|—+)/i.test(s)) return null;
       if (/^(0|không|ko|k|k\s*có|không\s*có|đầy\s*đủ|đủ|none|\.+|\-+|\d+)$/i.test(s)) return null;
 
-      // Tách số lượng đứng đầu hoặc đứng cuối (VD: "2 khách cũ" -> count=2, "Khách cũ 3" -> count=3, "Khách online" -> count=1)
       let count = 1;
       const leadNumMatch = s.match(/^(\d+)\s*(?:lượt|bạn|người)?\s*(.+)$/i);
       if (leadNumMatch) {
@@ -386,7 +458,6 @@
 
       if (!s || /^\d+$/.test(s)) return null;
 
-      // Chuẩn hóa từ "Khách" / "kh" thành "KH" sạch sẽ (không bao giờ replace đè vào từ "Khách")
       s = s
         .replace(/^khách\s*hàng\b/i, 'KH')
         .replace(/^khách\b/i, 'KH')
@@ -400,7 +471,6 @@
         .replace(/\s+/g, ' ')
         .trim();
 
-      // Ánh xạ về các nhóm lý do chuẩn của siêu thị để cộng dồn chính xác
       const low = s.toLowerCase();
       let canonicalLabel = s.charAt(0).toUpperCase() + s.slice(1);
       if (/kh\s*cũ|khách\s*cũ/.test(low)) canonicalLabel = 'KH cũ';
@@ -463,17 +533,21 @@
       let totalLikeCount = 0;
       let totalTraCham = 0;
       let totalRO = 0;
+      let totalVSML = 0;
       let totalBH = 0;
       let totalDTNgay = 0;
 
       const lostProductsList = [];
-      // Map cộng dồn số lượng từng nguyên nhân: { "kh cũ": { label: "KH cũ", count: 3 } }
       const reasonCountsMap = {};
       const staffDetails = [];
+      const submittedRosterSet = new Set();
 
       targetBlocks.forEach((blk, idx) => {
         const nameMatch = blk.match(/Tên\s*:\s*([^\n\r]+?)(?:\s{2,}|Ca\s*làm\s*việc|$)/i);
-        const staffName = nameMatch ? nameMatch[1].trim() : `NV ${idx + 1}`;
+        const rawStaffName = nameMatch ? nameMatch[1].trim() : `NV ${idx + 1}`;
+        const matchedRosterName = matchStaffToRoster(rawStaffName);
+        const displayStaffName = matchedRosterName || rawStaffName;
+        if (matchedRosterName) submittedRosterSet.add(matchedRosterName);
 
         const lostCntMatch = blk.match(/Số\s*đơn\s*Lostsale\s*:\s*(\d+)/i);
         const lostCnt = lostCntMatch ? parseInt(lostCntMatch[1], 10) : 0;
@@ -510,7 +584,6 @@
         const likeVal = likeMatch ? parseInt(likeMatch[1], 10) : 0;
         totalLikeCount += likeVal;
 
-        // Bóc tách & cộng dồn từng nguyên nhân chưa mời KH
         const reasonBlockMatch = blk.match(
           /Nguyên\s*nhân\s*chưa\s*mời\s*KH[^\r\n:]*:[ \t]*([\s\S]*?)(?=\r?\n\s*(?:[\*\-•⭐️🚨—]|Số\s*lượng|Tổng\s*Doanh|Doanh\s*thu|Hoàn\s*tất|Link\s*địa\s*chỉ|Tên\s*:|BÁO\s*CÁO|http)|$)/i
         );
@@ -529,9 +602,27 @@
           });
         }
 
-        const roMatch = blk.match(/Số\s*lượng\s*RO[^\r\n:]*:\s*(\d+)/i);
-        const roVal = roMatch ? parseInt(roMatch[1], 10) : 0;
+        // Bóc tách Gói thay lõi RO & Gói vệ sinh Máy lạnh
+        let roVal = 0;
+        let vsmlVal = 0;
+        const vsmlSeparateMatch = blk.match(/(?:Số\s*gói\s*)?vệ\s*sinh\s*máy\s*lạnh[^\r\n:]*:\s*(\d+)/i);
+        if (vsmlSeparateMatch) {
+          vsmlVal = parseInt(vsmlSeparateMatch[1], 10) || 0;
+        }
+        const roLineMatch = blk.match(/Số\s*lượng\s*RO[^\r\n:]*:[ \t]*([^\r\n]*)/i);
+        if (roLineMatch) {
+          const roStr = roLineMatch[1].trim();
+          const slashNums = roStr.match(/^(\d+)\s*\/\s*(\d+)/);
+          if (slashNums && !vsmlSeparateMatch) {
+            roVal = parseInt(slashNums[1], 10) || 0;
+            vsmlVal = parseInt(slashNums[2], 10) || 0;
+          } else {
+            const firstNum = roStr.match(/(\d+)/);
+            roVal = firstNum ? (parseInt(firstNum[1], 10) || 0) : 0;
+          }
+        }
         totalRO += roVal;
+        totalVSML += vsmlVal;
 
         const bhMatch = blk.match(/Tổng\s*Doanh\s*thu\s*Bảo\s*Hiểm\s*:[ \t]*([^\r\n]*)/i);
         const bhVal = bhMatch ? parseVNNumberMillion(bhMatch[1]) : 0;
@@ -542,7 +633,7 @@
         const isLinkHT = /^(ht|hoàn tất|ok|rồi|đủ|0)$/i.test(linkStatusRaw) || (linkStatusRaw.includes('ht') && !linkStatusRaw.includes('chưa'));
 
         staffDetails.push({
-          name: staffName,
+          name: displayStaffName,
           lostCnt,
           lostRev,
           spVal,
@@ -551,17 +642,19 @@
           dtVal,
           tcVal,
           roVal,
+          vsmlVal,
           bhVal
         });
       });
 
-      // Ghép chuỗi lý do theo đúng định dạng: "3 KH gấp, 2 KH cũ, 1 KH online"
       const aggregatedReasons = Object.values(reasonCountsMap)
         .sort((a, b) => b.count - a.count)
         .map(item => `${item.count} ${item.label}`)
         .join(', ');
 
-      // ĐIỀN MỤC 1 -> 6 (KHÔNG TỰ ĐIỀN MỤC 7 VÀ MỤC 8 ĐỂ LEAD TỰ CHỌN NÚT)
+      // Lọc danh sách nhân viên chưa gửi báo cáo dựa trên danh sách Admin cấu hình
+      const missingStaffNames = STAFF_LIST.filter(name => !submittedRosterSet.has(name));
+
       CURRENT_VALUES['f_lost_count']  = String(totalLostCount);
       CURRENT_VALUES['f_lost_sp']     = lostProductsList.length > 0 ? lostProductsList.join(', ') : '0';
       CURRENT_VALUES['f_lost_rev']    = String(totalLostRev);
@@ -571,15 +664,36 @@
       CURRENT_VALUES['f_bcnb']        = '';
       CURRENT_VALUES['f_link_diachi'] = '';
 
+      // Lưu kèm metadata chi tiết từng NV, RO, VSML & danh sách lý do để Tab Thống Kê tổng hợp Ngày / Tháng / Năm
+      CURRENT_VALUES['_meta'] = {
+        staffDetails: staffDetails,
+        totalRO: totalRO,
+        totalVSML: totalVSML,
+        reasonCounts: Object.values(reasonCountsMap),
+        missingStaff: missingStaffNames
+      };
+
       const summaryBox = document.getElementById('parsedStaffSummaryBox');
       summaryBox.classList.remove('hidden');
       summaryBox.innerHTML = `
-        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 gap-2">
           <span class="text-xs font-extrabold text-emerald-400">
-            <i class="fa-solid fa-check-double mr-1"></i> Đã tổng hợp ${staffDetails.length}/11 nhân viên
+            <i class="fa-solid fa-check-double mr-1"></i> Đã tổng hợp ${staffDetails.length}/${STAFF_LIST.length} nhân viên
           </span>
-          <span class="text-[11px] font-bold text-amber-300">DT: ${totalDTNgay}tr | TC: ${totalTraCham} | RO: ${totalRO} | BH: ${totalBH}tr</span>
+          <span class="text-[11px] font-bold text-amber-300">DT: ${totalDTNgay}tr | TC: ${totalTraCham} | RO: ${totalRO} | VSML: ${totalVSML} | BH: ${totalBH}tr</span>
         </div>
+
+        ${missingStaffNames.length > 0 ? `
+          <div class="bg-rose-950/80 border border-rose-500/70 rounded-lg px-2.5 py-2 text-xs font-extrabold text-rose-200">
+            <i class="fa-solid fa-user-clock text-rose-400 mr-1"></i> Nhân viên thiếu báo cáo (${missingStaffNames.length}):
+            <span class="text-amber-300">${missingStaffNames.join(', ')}</span>
+          </div>
+        ` : `
+          <div class="bg-emerald-950/70 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-emerald-300">
+            <i class="fa-solid fa-circle-check mr-1"></i> Đủ 100% quân số báo cáo cuối ca!
+          </div>
+        `}
+
         <div class="space-y-1 max-h-44 overflow-y-auto pr-1">
           ${staffDetails.map((s, i) => `
             <div class="flex items-center justify-between text-[11px] bg-slate-900/90 px-2.5 py-1.5 rounded-lg border border-slate-800">
@@ -597,8 +711,8 @@
 
       Swal.fire({
         toast: true, position: 'bottom', icon: 'success',
-        title: `Đã cộng xong ${staffDetails.length} NV! Hãy chọn Mục 7 & 8.`,
-        showConfirmButton: false, timer: 1800, background: '#0c1322', color: '#34d399'
+        title: missingStaffNames.length > 0 ? `Đã cộng ${staffDetails.length}/${STAFF_LIST.length} NV (Thiếu: ${missingStaffNames.join(', ')})` : `Đã cộng đủ ${staffDetails.length}/${STAFF_LIST.length} NV!`,
+        showConfirmButton: false, timer: 2200, background: '#0c1322', color: '#34d399'
       });
     }
 
@@ -617,7 +731,6 @@
         const vnTime = formatVNDateDisplay(found.updatedAt);
         badge.innerHTML = `<span class="text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i>Đã có dữ liệu ngày ${dateVal.split('-').reverse().join('/')}</span> (Lưu lúc ${vnTime} bởi ${found.sender}).`;
       } else {
-        // Không tự động điền sẵn Mục 7 & Mục 8 để Lead chủ động chọn nút
         CURRENT_VALUES = {};
         badge.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-sparkles mr-1"></i>Ngày ${dateVal.split('-').reverse().join('/')} chưa có báo cáo</span> — Dán tin nhắn Line ở trên hoặc điền từng mục bên dưới.`;
       }
@@ -700,7 +813,6 @@
           `;
         }
 
-        // Mục 8 (f_link_diachi): Gắn link Google Sheet kiểm tra địa chỉ ngay bên dưới
         const isLinkDiaChiField = f.id === 'f_link_diachi' || f.label.toLowerCase().includes('link địa chỉ');
         const checkLinkHTML = isLinkDiaChiField ? `
           <div class="mt-2.5 pt-2.5 border-t border-slate-800/80">
@@ -872,10 +984,10 @@
       }
     }
 
-    // ================= THỐNG KÊ NGÀY / TUẦN / THÁNG =================
+    // ================= THỐNG KÊ NGÀY / THÁNG / NĂM + 4 CHỈ SỐ CHUYÊN SÂU =================
     function setStatsRange(mode) {
       STATS_MODE = mode;
-      ['DAY', 'WEEK', 'MONTH'].forEach(m => {
+      ['DAY', 'MONTH', 'YEAR'].forEach(m => {
         const btn = document.getElementById('range' + m);
         btn.className = (m === mode)
           ? "py-2 rounded-lg text-xs font-extrabold bg-amber-400 text-slate-950 cursor-pointer"
@@ -886,33 +998,25 @@
 
     function renderStatistics() {
       const anchorStr = document.getElementById('statsAnchorDate').value || getTodayISO();
-      const anchorDate = new Date(anchorStr + "T00:00:00");
       let filtered = [];
       let desc = "";
 
       if (STATS_MODE === 'DAY') {
         filtered = REPORTS.filter(r => r.date === anchorStr);
         desc = `Số liệu ngày ${anchorStr.split('-').reverse().join('/')}`;
-      } else if (STATS_MODE === 'WEEK') {
-        const dayOfWeek = anchorDate.getDay();
-        const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-        const monday = new Date(anchorDate);
-        monday.setDate(anchorDate.getDate() + diffToMon);
-        const sunday = new Date(monday);
-        sunday.setDate(monday.getDate() + 6);
-
-        const monStr = monday.toISOString().slice(0, 10);
-        const sunStr = sunday.toISOString().slice(0, 10);
-        filtered = REPORTS.filter(r => r.date >= monStr && r.date <= sunStr);
-        desc = `Tuần ${monStr.split('-').reverse().join('/')} – ${sunStr.split('-').reverse().join('/')} (${filtered.length} ngày)`;
-      } else {
+      } else if (STATS_MODE === 'MONTH') {
         const ym = anchorStr.slice(0, 7);
         filtered = REPORTS.filter(r => r.date.startsWith(ym));
         desc = `Tháng ${ym.split('-').reverse().join('/')} (${filtered.length} ngày đã báo cáo)`;
+      } else {
+        const yr = anchorStr.slice(0, 4);
+        filtered = REPORTS.filter(r => r.date.startsWith(yr));
+        desc = `Năm ${yr} (${filtered.length} ngày đã báo cáo)`;
       }
 
       document.getElementById('statsRangeDesc').textContent = desc;
 
+      // Tổng hợp các thẻ chỉ số chính
       const numericFields = FIELDS.filter(f => f.type === 'number' || f.isSum);
       const cardsHTML = numericFields.map(f => {
         let total = 0;
@@ -928,9 +1032,86 @@
           </div>
         `;
       }).join('');
-
       document.getElementById('statsSummaryCards').innerHTML = cardsHTML || `<p class="col-span-full text-xs text-slate-400">Chưa có chỉ số tổng hợp.</p>`;
 
+      // Tổng hợp 4 mục chuyên sâu:
+      // 1. Nguyên nhân KH đếm số lượng từng lý do
+      // 2. Số lần lostsale theo Nhân viên
+      // 3. Số gói thay lõi RO
+      // 4. Số gói vệ sinh Máy lạnh
+      let sumRO = 0;
+      let sumVSML = 0;
+      const reasonTotalMap = {};
+      const staffLostMap = {};
+
+      // Khởi tạo sẵn tất cả nhân viên trong danh sách để theo dõi đầy đủ
+      STAFF_LIST.forEach(name => {
+        staffLostMap[name] = { name: name, lostCount: 0, lostRev: 0 };
+      });
+
+      filtered.forEach(r => {
+        const meta = (r.values && r.values._meta) ? r.values._meta : null;
+
+        if (meta) {
+          sumRO += Number(meta.totalRO) || 0;
+          sumVSML += Number(meta.totalVSML) || 0;
+
+          if (Array.isArray(meta.staffDetails)) {
+            meta.staffDetails.forEach(sd => {
+              const sName = matchStaffToRoster(sd.name) || sd.name;
+              if (!staffLostMap[sName]) {
+                staffLostMap[sName] = { name: sName, lostCount: 0, lostRev: 0 };
+              }
+              staffLostMap[sName].lostCount += Number(sd.lostCnt) || 0;
+              staffLostMap[sName].lostRev = Math.round((staffLostMap[sName].lostRev + (Number(sd.lostRev) || 0)) * 1000) / 1000;
+            });
+          }
+        }
+
+        // Cộng dồn nguyên nhân từ chuỗi f_like_reason (hỗ trợ cả dữ liệu cũ lẫn mới)
+        const reasonStr = String((r.values && r.values.f_like_reason) || '').trim();
+        if (reasonStr && !/^(0|đầy đủ 100%)$/i.test(reasonStr)) {
+          reasonStr.split(/[,;]+/).forEach(part => {
+            const parsed = parseReasonItemWithCount(part);
+            if (parsed) {
+              const key = parsed.label.toLowerCase();
+              if (!reasonTotalMap[key]) {
+                reasonTotalMap[key] = { label: parsed.label, count: 0 };
+              }
+              reasonTotalMap[key].count += parsed.count;
+            }
+          });
+        }
+      });
+
+      document.getElementById('statTotalRO').innerHTML = `${sumRO} <span class="text-xs font-bold text-slate-400">gói</span>`;
+      document.getElementById('statTotalVSML').innerHTML = `${sumVSML} <span class="text-xs font-bold text-slate-400">gói</span>`;
+
+      // Render Mục 1: Nguyên nhân đếm số lượng
+      const sortedReasons = Object.values(reasonTotalMap).sort((a, b) => b.count - a.count);
+      document.getElementById('statReasonsBreakdown').innerHTML = sortedReasons.length > 0
+        ? sortedReasons.map(item => `
+            <div class="flex items-center justify-between text-xs bg-slate-900/90 px-3 py-2 rounded-lg border border-slate-800">
+              <span class="font-bold text-slate-200">${item.label}</span>
+              <span class="font-extrabold text-amber-400">${item.count} lượt</span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-slate-400 italic">Chưa ghi nhận nguyên nhân chưa mời trong khoảng thời gian này.</p>`;
+
+      // Render Mục 2: Số lần Lostsale theo Nhân viên
+      const sortedStaffLost = Object.values(staffLostMap).sort((a, b) => b.lostCount - a.lostCount || b.lostRev - a.lostRev);
+      document.getElementById('statStaffLostsaleBreakdown').innerHTML = sortedStaffLost.length > 0
+        ? sortedStaffLost.map((st, idx) => `
+            <div class="flex items-center justify-between text-xs bg-slate-900/90 px-3 py-2 rounded-lg border border-slate-800">
+              <span class="font-extrabold text-white">${idx + 1}. ${st.name}</span>
+              <span class="font-extrabold ${st.lostCount > 0 ? 'text-rose-400' : 'text-emerald-400'}">
+                ${st.lostCount} lần ${st.lostRev > 0 ? `(${st.lostRev}tr)` : ''}
+              </span>
+            </div>
+          `).join('')
+        : `<p class="text-xs text-slate-400 italic">Chưa có dữ liệu nhân viên.</p>`;
+
+      // Lịch sử từng ngày
       const histHTML = filtered.map(r => `
         <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
@@ -1000,6 +1181,21 @@
     }
 
     function renderAdminEditors() {
+      updateStaffHeadcountUI();
+
+      // Danh sách Nhân viên (max 11 người)
+      const staffEl = document.getElementById('adminStaffList');
+      staffEl.innerHTML = STAFF_LIST.map((name, idx) => `
+        <div class="flex items-center gap-2">
+          <span class="w-6 text-center text-xs font-extrabold text-sky-400">${idx + 1}.</span>
+          <input type="text" value="${name.replace(/"/g, '&quot;')}" onchange="STAFF_LIST[${idx}] = this.value" placeholder="Tên NV..." class="flex-1 bg-[#060a14] border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm font-bold text-white">
+          <button type="button" onclick="removeStaffRow(${idx})" class="w-8 h-8 rounded-xl bg-rose-500/20 text-rose-400 hover:bg-rose-500 hover:text-white flex items-center justify-center cursor-pointer shrink-0">
+            <i class="fa-solid fa-trash text-xs"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Danh sách Leader
       const leaderEl = document.getElementById('adminLeadersList');
       leaderEl.innerHTML = LEADERS.map((name, idx) => `
         <div class="flex items-center gap-2">
@@ -1011,6 +1207,7 @@
         </div>
       `).join('');
 
+      // Danh sách Hạng mục
       const fieldEl = document.getElementById('adminFieldsList');
       fieldEl.innerHTML = FIELDS.map((f, idx) => `
         <div class="bg-[#090f1d] border border-slate-700 rounded-xl p-3 space-y-2.5">
@@ -1035,6 +1232,20 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function addNewStaffRow() {
+      if (STAFF_LIST.length >= 11) {
+        Swal.fire({ icon: 'warning', title: 'Đã đạt tối đa 11 nhân viên!', background: '#0c1322', color: '#fff' });
+        return;
+      }
+      STAFF_LIST.push("NV Mới");
+      renderAdminEditors();
+    }
+
+    function removeStaffRow(idx) {
+      STAFF_LIST.splice(idx, 1);
+      renderAdminEditors();
     }
 
     function addNewLeaderRow() {
@@ -1069,6 +1280,7 @@
     async function saveAllAdminConfig() {
       FIELDS.forEach(f => { f.isSum = (f.type === 'number'); });
       const cleanLeaders = LEADERS.map(s => s.trim()).filter(Boolean);
+      const cleanStaff = STAFF_LIST.map(s => s.trim()).filter(Boolean).slice(0, 11);
 
       Swal.fire({ title: 'Đang lưu cấu hình Admin...', didOpen: () => Swal.showLoading(), background: '#0c1322', color: '#fff' });
       try {
@@ -1080,13 +1292,16 @@
             email: ADMIN_CRED.email,
             pin: ADMIN_CRED.pin,
             fields: FIELDS,
-            leaders: cleanLeaders
+            leaders: cleanLeaders,
+            staffList: cleanStaff
           })
         });
         const out = await res.json();
         if (out && out.success) {
           FIELDS = out.fields || FIELDS;
           LEADERS = out.leaders || cleanLeaders;
+          STAFF_LIST = (out.staffList && out.staffList.length > 0) ? out.staffList : cleanStaff;
+          updateStaffHeadcountUI();
           renderLeadersDropdown();
           loadExistingReportForDate();
           renderStatistics();
