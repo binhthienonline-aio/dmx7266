@@ -380,7 +380,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-white mb-1.5">Tổng Doanh thu Bảo Hiểm (triệu) *</label>
+            <label class="block text-xs font-extrabold text-white mb-1.5">Tổng Doanh thu Bảo Hiểm (triệu) * <span class="text-[11px] font-normal text-slate-300">(VD: 5.5 hoặc 5,5 = 5tr5)</span></label>
             <div class="relative flex items-center">
               <input type="text" inputmode="decimal" id="st_bhRev" oninput="onRevenueInput('st_bhRev')" onblur="finalizeRevenueInput('st_bhRev')" placeholder="0"
                 class="w-full input-box rounded-xl pl-3.5 pr-16 py-2.5 text-base font-extrabold text-emerald-300">
@@ -389,6 +389,14 @@
                 <button type="button" onclick="adjustStaffNum('st_bhRev', 1)" class="spin-btn w-8 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-up text-xs"></i></button>
                 <button type="button" onclick="adjustStaffNum('st_bhRev', -1)" class="spin-btn w-8 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-down text-xs"></i></button>
               </div>
+            </div>
+            <div class="grid grid-cols-6 gap-1.5 pt-2">
+              <button type="button" onclick="setStaffField('st_bhRev', '0')" class="chip-zero py-1.5 rounded-lg text-xs cursor-pointer">0</button>
+              <button type="button" onclick="setStaffField('st_bhRev', '2')" class="chip-btn py-1.5 rounded-lg text-xs cursor-pointer">2</button>
+              <button type="button" onclick="setStaffField('st_bhRev', '5')" class="chip-btn py-1.5 rounded-lg text-xs cursor-pointer">5</button>
+              <button type="button" onclick="setStaffField('st_bhRev', '10')" class="chip-btn py-1.5 rounded-lg text-xs cursor-pointer">10</button>
+              <button type="button" onclick="adjustStaffNum('st_bhRev', 1)" class="chip-btn py-1.5 rounded-lg text-xs cursor-pointer">+1</button>
+              <button type="button" onclick="adjustStaffNum('st_bhRev', -1)" class="chip-zero py-1.5 rounded-lg text-xs cursor-pointer">-1</button>
             </div>
           </div>
 
@@ -479,7 +487,7 @@
 
         <!-- NÚT LƯU & COPY NẰM TRÊN CHỖ COPY TIN NHẮN -->
         <div class="pt-1">
-          <button type="button" id="btnSubmitAndCopy" onclick="submitDailyReport(true)" disabled class="w-full py-3.5 rounded-xl text-sm sm:text-base btn-amber shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+          <button type="button" id="btnSubmitAndCopy" onclick="submitDailyReport(true)" class="w-full py-3.5 rounded-xl text-sm sm:text-base btn-amber shadow-lg flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-paper-plane"></i> LƯU SHEET & COPY BÁO CÁO ROOM
           </button>
         </div>
@@ -490,9 +498,6 @@
             <span class="text-xs font-extrabold uppercase text-amber-300">
               <i class="fa-brands fa-rocketchat mr-1"></i> Tin Nhắn Chuẩn Gửi Room Chính
             </span>
-            <button type="button" onclick="copyRoomText()" class="px-3 py-1.5 rounded-lg bg-emerald-400 active:bg-emerald-300 text-slate-950 text-xs font-extrabold cursor-pointer">
-              <i class="fa-regular fa-copy mr-1"></i> Copy
-            </button>
           </div>
           <pre id="roomPreviewBox" class="text-xs sm:text-sm font-semibold text-white whitespace-pre-wrap font-sans leading-relaxed bg-[#0e1513] p-3 rounded-lg border border-[#2b3c37]"></pre>
         </div>
@@ -553,7 +558,7 @@
         </div>
 
         <div class="sub-box rounded-xl p-3 space-y-2">
-          <p class="text-xs font-extrabold text-rose-300">2. Số lần Lostsale theo Nhân viên</p>
+          <p class="text-xs font-extrabold text-rose-300">2. Số lần Lostsale theo Chiến binh</p>
           <div id="statStaffLostsaleBreakdown" class="space-y-1.5"></div>
         </div>
       </div>
@@ -587,7 +592,7 @@
       <div id="adminLockedNotice" class="panel-card rounded-2xl p-6 text-center space-y-3">
         <i class="fa-solid fa-lock text-3xl text-amber-300"></i>
         <p class="text-base font-extrabold text-white">Khu Vực Quản Trị Admin 7266</p>
-        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để quản lý danh sách tối đa 11 nhân viên, Leader Room Chính và kéo thả sắp xếp vị trí các hạng mục.</p>
+        <p class="text-xs text-slate-300">Đăng nhập Gmail & Mã PIN Admin để quản lý danh sách tối đa 11 Chiến binh, Leader Room Chính và kéo thả sắp xếp vị trí các hạng mục.</p>
         <button onclick="handleAdminAuth()" class="btn-amber px-6 py-3 rounded-xl text-xs sm:text-sm shadow cursor-pointer">Mở Khóa Admin Ngay</button>
       </div>
 
@@ -1027,25 +1032,42 @@
       updateStaffPreview();
     }
 
+    function getMissingStaffFieldsDetailed() {
+      const checks = [
+        { label: "Ngày làm việc", elId: "staffReportDate", isEmpty: !document.getElementById('staffReportDate').value.trim() },
+        { label: "Tên Chiến binh", elId: "staffNameSelect", isEmpty: !document.getElementById('staffNameSelect').value.trim() },
+        { label: "Ca làm việc", elId: "st_shift", scrollId: "sectionSTAFF", isEmpty: !document.getElementById('st_shift').value.trim() },
+        { label: "Số đơn Lostsale", elId: "st_lostCount", isEmpty: document.getElementById('st_lostCount').value.trim() === '' },
+        { label: "Sản phẩm Lostsale", elId: "st_lostSp", isEmpty: document.getElementById('st_lostSp').value.trim() === '' },
+        { label: "Tổng doanh thu Lostsale", elId: "st_lostRev", isEmpty: document.getElementById('st_lostRev').value.trim() === '' },
+        { label: "Doanh thu quy đổi ngày", elId: "st_dtNgay", isEmpty: document.getElementById('st_dtNgay').value.trim() === '' },
+        { label: "Mục tiêu quy đổi ngày", elId: "st_mtNgay", isEmpty: document.getElementById('st_mtNgay').value.trim() === '' },
+        { label: "Số lượt hồ sơ trả chậm", elId: "st_traCham", isEmpty: document.getElementById('st_traCham').value.trim() === '' },
+        { label: "Số lượng SP chính", elId: "st_spChinh", isEmpty: document.getElementById('st_spChinh').value.trim() === '' },
+        { label: "Số lượt mời KH quét MXH", elId: "st_likeCount", isEmpty: document.getElementById('st_likeCount').value.trim() === '' },
+        { label: "Nguyên nhân chưa mời KH quét MXH", elId: "st_likeReason", isEmpty: document.getElementById('st_likeReason').value.trim() === '' },
+        { label: "Số lượng gói thay lõi / RO", elId: "st_roPack", isEmpty: document.getElementById('st_roPack').value.trim() === '' },
+        { label: "Số lượng gói VSML / Máy lạnh", elId: "st_vsmlPack", isEmpty: document.getElementById('st_vsmlPack').value.trim() === '' },
+        { label: "Tổng doanh thu Bảo Hiểm", elId: "st_bhRev", isEmpty: document.getElementById('st_bhRev').value.trim() === '' },
+        { label: "Hoàn tất điền link địa chỉ KH (ht / chưa ht)", elId: "btnStLinkHT", isEmpty: !STAFF_LINK_STATUS }
+      ];
+      return checks.filter(c => c.isEmpty);
+    }
+
     function getMissingStaffFields() {
-      const missing = [];
-      if (!document.getElementById('staffReportDate').value.trim()) missing.push("Ngày làm việc");
-      if (!document.getElementById('staffNameSelect').value.trim()) missing.push("Tên nhân viên");
-      if (!document.getElementById('st_shift').value.trim()) missing.push("Ca làm việc");
-      if (document.getElementById('st_lostCount').value.trim() === '') missing.push("Số đơn Lostsale");
-      if (document.getElementById('st_lostSp').value.trim() === '') missing.push("Sản phẩm Lostsale");
-      if (document.getElementById('st_lostRev').value.trim() === '') missing.push("Tổng doanh thu Lostsale");
-      if (document.getElementById('st_dtNgay').value.trim() === '') missing.push("Doanh thu quy đổi ngày");
-      if (document.getElementById('st_mtNgay').value.trim() === '') missing.push("Mục tiêu quy đổi ngày");
-      if (document.getElementById('st_traCham').value.trim() === '') missing.push("Số lượt hồ sơ trả chậm");
-      if (document.getElementById('st_spChinh').value.trim() === '') missing.push("Số lượng SP chính");
-      if (document.getElementById('st_likeCount').value.trim() === '') missing.push("Số lượt mời KH quét MXH");
-      if (document.getElementById('st_likeReason').value.trim() === '') missing.push("Nguyên nhân chưa mời KH quét MXH");
-      if (document.getElementById('st_roPack').value.trim() === '') missing.push("Số lượng gói thay lõi / RO");
-      if (document.getElementById('st_vsmlPack').value.trim() === '') missing.push("Số lượng gói VSML / Máy lạnh");
-      if (document.getElementById('st_bhRev').value.trim() === '') missing.push("Tổng doanh thu Bảo Hiểm");
-      if (!STAFF_LINK_STATUS) missing.push("Hoàn tất điền link địa chỉ KH (ht / chưa ht)");
-      return missing;
+      return getMissingStaffFieldsDetailed().map(c => c.label);
+    }
+
+    function focusAndHighlightElement(elId) {
+      const target = document.getElementById(elId);
+      if (!target) return;
+      const box = target.closest('.sub-box') || target;
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      box.classList.add('ring-2', 'ring-amber-400');
+      setTimeout(() => box.classList.remove('ring-2', 'ring-amber-400'), 2600);
+      if (target.tagName === 'INPUT' || target.tagName === 'SELECT') {
+        try { target.focus({ preventScroll: true }); } catch (e) {}
+      }
     }
 
     function buildStaffMessageText() {
@@ -1088,7 +1110,7 @@
         `* Tổng Doanh thu Bảo Hiểm: ${bhRev}tr`,
         ``,
         `* Hoàn tất điền link địa chỉ KH sau 3 tiếng bán sản phẩm chính: ${linkSt}`,
-        `${name} báo cáo thông tin Leader!`
+        `${name} thông tin Leader!`
       ].join('\n');
     }
 
@@ -1112,14 +1134,18 @@
     }
 
     async function submitStaffDailyForm() {
-      const missing = getMissingStaffFields();
-      if (missing.length > 0) {
-        Swal.fire({
+      const missingItems = getMissingStaffFieldsDetailed();
+      if (missingItems.length > 0) {
+        const firstMissing = missingItems[0];
+        await Swal.fire({
           icon: 'warning',
-          title: 'Không được để trống ô nội dung!',
-          html: `Tất cả các mục đều bắt buộc điền (không có phát sinh thì điền số <b>0</b>).<br><br>Đang trống: <span class="text-amber-300 font-bold">${missing.join(', ')}</span>`,
+          title: 'Cảnh báo: Chưa nhập đủ nội dung!',
+          html: `Tất cả các mục đều bắt buộc điền (không có phát sinh thì điền số <b>0</b>).<br><br>Đang thiếu (${missingItems.length} mục):<br><span class="text-amber-300 font-bold">${missingItems.map(m => m.label).join(', ')}</span>`,
+          confirmButtonText: 'Đi đến mục đang thiếu',
+          confirmButtonColor: '#10b981',
           background: '#192421', color: '#fff'
         });
+        focusAndHighlightElement(firstMissing.elId);
         return;
       }
 
@@ -1144,24 +1170,29 @@
       const lostCountNum = parseInt(lostCountVal, 10) || 0;
       const lostSpQty = calculateLostSpTotalQty(lostSpVal);
       if (lostCountNum !== lostSpQty) {
-        Swal.fire({
+        await Swal.fire({
           icon: 'error',
-          title: 'Số lượng Lostsale chưa khớp!',
+          title: 'Sai quy tắc: Số lượng Lostsale chưa khớp!',
           html: `<b>Số đơn Lostsale</b> đang nhập là <span class="text-amber-300 font-extrabold">${lostCountNum}</span>, nhưng <b>Sản phẩm Lostsale</b> (<i>${lostSpVal}</i>) quy ra tổng số lượng là <span class="text-rose-300 font-extrabold">${lostSpQty}</span>.<br><br>Vui lòng chỉnh lại 2 mục này bằng nhau trước khi gửi!`,
+          confirmButtonText: 'Sửa lại ngay',
+          confirmButtonColor: '#f59e0b',
           background: '#192421', color: '#fff'
         });
+        focusAndHighlightElement('st_lostCount');
         return;
       }
 
       const roCheck = validateSlashRule(roPackVal);
       if (!roCheck.valid) {
-        Swal.fire({ icon: 'error', title: 'Sai quy tắc Gói thay lõi / RO', text: roCheck.msg, background: '#192421', color: '#fff' });
+        await Swal.fire({ icon: 'error', title: 'Sai quy tắc Gói thay lõi / RO', text: roCheck.msg, confirmButtonText: 'Sửa lại ngay', confirmButtonColor: '#f59e0b', background: '#192421', color: '#fff' });
+        focusAndHighlightElement('st_roPack');
         return;
       }
 
       const vsmlCheck = validateSlashRule(vsmlPackVal);
       if (!vsmlCheck.valid) {
-        Swal.fire({ icon: 'error', title: 'Sai quy tắc Gói VSML / Máy lạnh', text: vsmlCheck.msg, background: '#192421', color: '#fff' });
+        await Swal.fire({ icon: 'error', title: 'Sai quy tắc Gói VSML / Máy lạnh', text: vsmlCheck.msg, confirmButtonText: 'Sửa lại ngay', confirmButtonColor: '#f59e0b', background: '#192421', color: '#fff' });
+        focusAndHighlightElement('st_vsmlPack');
         return;
       }
 
@@ -1427,7 +1458,7 @@
         <div class="space-y-1.5 border-b border-[#2b3c37] pb-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-emerald-300">
-              <i class="fa-solid fa-check-double mr-1"></i> Đã nhập thông tin: ${agg.daySubs.length}/${STAFF_LIST.length} nhân viên
+              <i class="fa-solid fa-check-double mr-1"></i> Đã nhập thông tin: ${agg.daySubs.length}/${STAFF_LIST.length} Chiến binh
             </span>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-2 gap-y-1 text-[11px] font-extrabold text-amber-300 bg-[#131c1a] px-2.5 py-1.5 rounded-lg border border-amber-400/30">
@@ -1441,28 +1472,22 @@
 
         ${agg.missingStaff.length > 0 ? `
           <div class="bg-rose-950/70 border border-rose-500/60 rounded-lg px-2.5 py-2 text-xs font-extrabold text-rose-200">
-            <i class="fa-solid fa-user-clock text-rose-400 mr-1"></i> NV chưa nhập thông tin (${agg.missingStaff.length}):
+            <i class="fa-solid fa-user-clock text-rose-400 mr-1"></i> Chiến binh chưa nhập thông tin (${agg.missingStaff.length}):
             <span class="text-amber-300">${agg.missingStaff.join(', ')}</span>
           </div>
         ` : `
           <div class="bg-emerald-950/60 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-emerald-300">
-            <i class="fa-solid fa-circle-check mr-1"></i> Đủ 100% nhân viên đã nhập thông tin cuối ca!
+            <i class="fa-solid fa-circle-check mr-1"></i> Đủ 100% Chiến binh đã nhập thông tin cuối ca!
           </div>
         `}
 
         <div class="space-y-1 max-h-48 overflow-y-auto pr-1">
           ${agg.daySubs.length > 0 ? agg.daySubs.map((s, i) => `
-            <div class="flex items-center justify-between text-[11px] bg-[#192421] px-2.5 py-1.5 rounded-lg border border-[#2b3c37]">
+            <div class="flex items-center justify-between gap-2 text-[11px] bg-[#192421] px-2.5 py-1.5 rounded-lg border border-[#2b3c37]">
               <span class="font-extrabold text-white truncate max-w-[125px]">${i + 1}. ${s.staffName} <span class="text-slate-300 font-normal">(${s.shift})</span></span>
-              <span class="text-slate-200">LS:<b class="text-rose-300">${s.lostCount}</b> • SP:<b class="text-amber-300">${s.spChinh}</b> • RO:<b class="text-teal-300">${normalizePackStr(s.roPack)}</b> • ĐC:<b class="${s.linkDiaChi === 'ht' ? 'text-emerald-300' : 'text-rose-300'}">${s.linkDiaChi}</b></span>
+              <span class="text-slate-200 shrink-0">LS:<b class="text-rose-300">${s.lostCount}</b> • SP chính:<b class="text-amber-300">${s.spChinh}</b> • Mời like:<b class="text-emerald-300">${s.likeCount}</b></span>
             </div>
-          `).join('') : `<p class="text-xs text-slate-300 italic py-2 text-center">Chưa có nhân viên nào nhập thông tin cho ngày này.</p>`}
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#2b3c37] text-[11px] font-extrabold text-amber-300">
-          <span>Tổng LS: ${agg.totalLostCount}</span>
-          <span>Tổng SP chính: ${agg.totalSpChinh}</span>
-          <span>Tổng mời KH like FB/ZL/TT: ${agg.totalLikeCount}</span>
+          `).join('') : `<p class="text-xs text-slate-300 italic py-2 text-center">Chưa có Chiến binh nào nhập thông tin cho ngày này.</p>`}
         </div>
       `;
 
@@ -1565,7 +1590,7 @@
         ` : '';
 
         return `
-          <div class="sub-box border ${isEmpty ? 'border-rose-500/40' : 'border-[#2b3c37]'} rounded-xl p-3.5">
+          <div id="fieldCard_${f.id}" class="sub-box border ${isEmpty ? 'border-rose-500/40' : 'border-[#2b3c37]'} rounded-xl p-3.5">
             <div class="flex items-start justify-between gap-2 mb-2">
               <label class="text-xs sm:text-sm font-extrabold text-white leading-snug">
                 <span class="text-emerald-300 mr-1">${displayStt}.</span>${f.label} <span class="text-rose-400">*</span>
@@ -1642,32 +1667,44 @@
       validateFormState();
     }
 
-    function getMissingFieldsList() {
+    function getMissingFieldsDetailed() {
       const missing = [];
       const sender = document.getElementById('reportSender').value.trim();
       const dateVal = document.getElementById('reportDate').value.trim();
-      if (!sender) missing.push("LEADER ROOM CHÍNH");
-      if (!dateVal) missing.push("Ngày báo cáo");
+      if (!sender) missing.push({ label: "LEADER ROOM CHÍNH", elId: "reportSender" });
+      if (!dateVal) missing.push({ label: "Ngày báo cáo", elId: "reportDate" });
 
       FIELDS.forEach((f, idx) => {
         const val = CURRENT_VALUES[f.id];
         if (val === undefined || String(val).trim() === '') {
-          missing.push(`Mục ${f.stt || (idx + 1)} (${f.label})`);
+          const sttNum = parseInt(f.stt, 10);
+          const isHiddenAggField = (!isNaN(sttNum) && sttNum > 2) || idx >= 2;
+          missing.push({
+            label: `Mục ${f.stt || (idx + 1)} (${f.label})`,
+            elId: isHiddenAggField ? "leaderStaffLiveSummary" : `fieldCard_${f.id}`
+          });
         }
       });
       return missing;
+    }
+
+    function getMissingFieldsList() {
+      return getMissingFieldsDetailed().map(m => m.label);
     }
 
     function validateFormState() {
       const missing = getMissingFieldsList();
       const isComplete = missing.length === 0;
       const btnSubCopy = document.getElementById('btnSubmitAndCopy');
-      if (btnSubCopy) btnSubCopy.disabled = !isComplete;
+      if (btnSubCopy) {
+        btnSubCopy.disabled = false;
+        btnSubCopy.classList.toggle('opacity-80', !isComplete);
+      }
 
       const warnBox = document.getElementById('missingWarningBox');
       if (!isComplete) {
         warnBox.classList.remove('hidden');
-        warnBox.innerHTML = `<i class="fa-solid fa-circle-exclamation text-rose-400 mr-1"></i> Chưa thể gửi báo cáo — Vui lòng điền đủ: <span class="text-amber-300">${missing.join(', ')}</span>.`;
+        warnBox.innerHTML = `<i class="fa-solid fa-circle-exclamation text-rose-400 mr-1"></i> Chưa đủ nội dung — Vui lòng điền đủ: <span class="text-amber-300">${missing.join(', ')}</span>.`;
       } else {
         warnBox.classList.add('hidden');
       }
@@ -1710,9 +1747,17 @@
     }
 
     async function submitDailyReport(shouldCopy) {
-      const missing = getMissingFieldsList();
-      if (missing.length > 0) {
-        Swal.fire({ icon: 'warning', title: 'Thiếu thông tin bắt buộc', text: 'Còn thiếu: ' + missing.join(', '), background: '#192421', color: '#fff' });
+      const missingItems = getMissingFieldsDetailed();
+      if (missingItems.length > 0) {
+        await Swal.fire({
+          icon: 'warning',
+          title: 'Cảnh báo: Chưa đủ nội dung báo cáo!',
+          html: `Vui lòng hoàn tất các mục còn thiếu trước khi lưu & copy:<br><br><span class="text-amber-300 font-bold">${missingItems.map(m => m.label).join('<br>')}</span>`,
+          confirmButtonText: 'Đi đến mục còn thiếu',
+          confirmButtonColor: '#f59e0b',
+          background: '#192421', color: '#fff'
+        });
+        focusAndHighlightElement(missingItems[0].elId);
         return;
       }
 
@@ -1873,7 +1918,7 @@
               </span>
             </div>
           `).join('')
-        : `<p class="text-xs text-slate-400 italic">Chưa có dữ liệu nhân viên.</p>`;
+        : `<p class="text-xs text-slate-400 italic">Chưa có dữ liệu Chiến binh.</p>`;
 
       // Render danh sách phiếu cá nhân cho Admin sửa/xóa nhanh trong tab Thống Kê
       const statsStaffPanel = document.getElementById('statsAdminStaffPanel');
@@ -2139,7 +2184,7 @@
 
     function addNewStaffRow() {
       if (STAFF_LIST.length >= 11) {
-        Swal.fire({ icon: 'warning', title: 'Đã đạt tối đa 11 nhân viên!', background: '#192421', color: '#fff' });
+        Swal.fire({ icon: 'warning', title: 'Đã đạt tối đa 11 Chiến binh!', background: '#192421', color: '#fff' });
         return;
       }
       STAFF_LIST.push("NV Mới");
