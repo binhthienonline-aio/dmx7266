@@ -117,6 +117,17 @@
 
         <div id="staffEntryStatusBadge" class="hidden text-xs font-bold bg-[#131c1a] border border-[#2d403a] rounded-xl px-3 py-2"></div>
 
+        <!-- KHUNG QUẢN TRỊ ADMIN TRỰC TIẾP TẠI TAB CÁ NHÂN -->
+        <div id="adminStaffManagePanel" class="hidden bg-amber-950/35 border border-amber-400/50 rounded-xl p-3 space-y-2">
+          <div class="flex items-center justify-between gap-2 border-b border-amber-400/30 pb-1.5">
+            <span class="text-xs font-extrabold text-amber-300">
+              <i class="fa-solid fa-user-shield mr-1"></i>Admin Quản Lý Phiếu Cá Nhân (<span id="adminStaffDayLabel"></span>)
+            </span>
+            <span id="adminStaffSubCount" class="text-[11px] font-extrabold text-emerald-300"></span>
+          </div>
+          <div id="adminStaffSubmittedList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+        </div>
+
         <!-- Ca làm việc -->
         <div class="sub-box rounded-xl p-3.5 space-y-2">
           <label class="block text-xs sm:text-sm font-extrabold text-white">Ca làm việc *</label>
@@ -209,8 +220,8 @@
                   class="w-full input-box rounded-xl pl-3 pr-14 py-2.5 text-base font-extrabold text-emerald-300">
                 <span class="absolute right-9 text-[11px] font-extrabold text-emerald-300">tr</span>
                 <div class="absolute right-1.5 flex flex-col gap-0.5">
-                  <button type="button" onclick="adjustStaffNum('st_dtNgay', 10)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-up text-xs"></i></button>
-                  <button type="button" onclick="adjustStaffNum('st_dtNgay', -10)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-down text-xs"></i></button>
+                  <button type="button" onclick="adjustStaffNum('st_dtNgay', 1)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-up text-xs"></i></button>
+                  <button type="button" onclick="adjustStaffNum('st_dtNgay', -1)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-down text-xs"></i></button>
                 </div>
               </div>
               <div class="grid grid-cols-4 gap-1 pt-1.5">
@@ -228,8 +239,8 @@
                   class="w-full input-box rounded-xl pl-3 pr-14 py-2.5 text-base font-extrabold text-amber-300">
                 <span class="absolute right-9 text-[11px] font-extrabold text-amber-300">tr</span>
                 <div class="absolute right-1.5 flex flex-col gap-0.5">
-                  <button type="button" onclick="adjustStaffNum('st_mtNgay', 10)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-up text-xs"></i></button>
-                  <button type="button" onclick="adjustStaffNum('st_mtNgay', -10)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-down text-xs"></i></button>
+                  <button type="button" onclick="adjustStaffNum('st_mtNgay', 1)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-up text-xs"></i></button>
+                  <button type="button" onclick="adjustStaffNum('st_mtNgay', -1)" class="spin-btn w-7 h-4 rounded flex items-center justify-center cursor-pointer"><i class="fa-solid fa-caret-down text-xs"></i></button>
                 </div>
               </div>
               <div class="grid grid-cols-4 gap-1 pt-1.5">
@@ -536,10 +547,26 @@
         </div>
       </div>
 
+      <!-- ADMIN QUẢN LÝ PHIẾU CÁ NHÂN TRONG KHOẢNG THỜI GIAN THỐNG KÊ -->
+      <div id="statsAdminStaffPanel" class="hidden panel-card rounded-2xl p-3.5 border border-amber-400/50 space-y-2.5">
+        <div class="flex items-center justify-between gap-2 border-b border-[#2b3c37] pb-2">
+          <h3 class="text-xs font-extrabold uppercase text-amber-300">
+            <i class="fa-solid fa-user-shield mr-1"></i> Admin: Sửa / Xóa Phiếu Cá Nhân Đã Nộp
+          </h3>
+          <span id="statsAdminStaffCount" class="text-[11px] font-extrabold text-emerald-300"></span>
+        </div>
+        <div id="statsAdminStaffList" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+      </div>
+
       <div class="panel-card rounded-2xl p-3.5">
-        <h3 class="text-xs font-extrabold uppercase text-amber-300 mb-3">
-          <i class="fa-solid fa-table-list mr-1"></i> Lịch Sử Báo Cáo Đã Lưu
-        </h3>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <h3 class="text-xs font-extrabold uppercase text-amber-300">
+            <i class="fa-solid fa-table-list mr-1"></i> Lịch Sử Báo Cáo Đã Lưu
+          </h3>
+          <span id="statsAdminLeadHint" class="hidden text-[10px] font-extrabold text-emerald-300 bg-emerald-500/15 px-2 py-0.5 rounded border border-emerald-500/40">
+            <i class="fa-solid fa-shield-halved mr-1"></i>Chế độ Admin: Sửa / Xóa nhanh
+          </span>
+        </div>
         <div id="statsHistoryList" class="space-y-2.5"></div>
       </div>
     </section>
@@ -857,6 +884,7 @@
 
       if (!dateVal || !nameVal) {
         badge.classList.add('hidden');
+        renderAdminStaffDayPanel();
         updateStaffPreview();
         return;
       }
@@ -883,12 +911,17 @@
         setStaffLinkStatus(found.linkDiaChi || '');
 
         badge.classList.remove('hidden');
-        badge.innerHTML = `<span class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Bạn đã gửi báo cáo lúc ${found.updatedAt}.</span> Chỉnh sửa bên dưới và bấm Gửi sẽ tự cập nhật đè bản cũ.`;
+        const safeName = nameVal.replace(/'/g, "\\'");
+        const adminDelBtn = IS_ADMIN
+          ? `<button type="button" onclick="adminDeleteStaffReport('${dateVal}', '${safeName}')" class="mt-2 sm:mt-0 sm:ml-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-[11px] font-extrabold cursor-pointer"><i class="fa-solid fa-trash"></i> Xóa phiếu này (Admin)</button>`
+          : '';
+        badge.innerHTML = `<div class="flex flex-wrap items-center justify-between gap-1"><span><span class="text-emerald-300"><i class="fa-solid fa-circle-check mr-1"></i>Đã gửi báo cáo lúc ${found.updatedAt}.</span> Chỉnh sửa bên dưới và bấm Gửi sẽ tự cập nhật đè bản cũ.</span>${adminDelBtn}</div>`;
       } else {
         resetStaffForm();
         badge.classList.remove('hidden');
         badge.innerHTML = `<span class="text-amber-300"><i class="fa-solid fa-pen mr-1"></i>Chưa có phiếu ngày ${dateVal.split('-').reverse().join('/')} của ${nameVal}.</span> Vui lòng điền đầy đủ bên dưới (không có thì nhập số 0).`;
       }
+      renderAdminStaffDayPanel();
       updateStaffPreview();
     }
 
@@ -1703,13 +1736,75 @@
           `).join('')
         : `<p class="text-xs text-slate-400 italic">Chưa có dữ liệu nhân viên.</p>`;
 
+      // Render danh sách phiếu cá nhân cho Admin sửa/xóa nhanh trong tab Thống Kê
+      const statsStaffPanel = document.getElementById('statsAdminStaffPanel');
+      const statsLeadHint = document.getElementById('statsAdminLeadHint');
+      if (statsLeadHint) statsLeadHint.classList.toggle('hidden', !IS_ADMIN);
+
+      if (statsStaffPanel) {
+        statsStaffPanel.classList.toggle('hidden', !IS_ADMIN);
+        if (IS_ADMIN) {
+          let filteredStaffSubs = [];
+          if (STATS_MODE === 'DAY') {
+            filteredStaffSubs = STAFF_SUBMISSIONS.filter(s => s.date === anchorStr);
+          } else if (STATS_MODE === 'WEEK') {
+            const dayOfWeek = anchorDate.getDay();
+            const diffToMon = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+            const monday = new Date(anchorDate);
+            monday.setDate(anchorDate.getDate() + diffToMon);
+            const sunday = new Date(monday);
+            sunday.setDate(monday.getDate() + 6);
+            const monStr = monday.toISOString().slice(0, 10);
+            const sunStr = sunday.toISOString().slice(0, 10);
+            filteredStaffSubs = STAFF_SUBMISSIONS.filter(s => s.date >= monStr && s.date <= sunStr);
+          } else {
+            const ym = anchorStr.slice(0, 7);
+            filteredStaffSubs = STAFF_SUBMISSIONS.filter(s => s.date.startsWith(ym));
+          }
+
+          document.getElementById('statsAdminStaffCount').textContent = `${filteredStaffSubs.length} phiếu`;
+          document.getElementById('statsAdminStaffList').innerHTML = filteredStaffSubs.length > 0
+            ? filteredStaffSubs.map(s => {
+                const safeName = String(s.staffName).replace(/'/g, "\\'");
+                const vnD = s.date.split('-').reverse().join('/');
+                return `
+                  <div class="sub-box rounded-xl p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <p class="text-xs font-extrabold text-white truncate">${vnD} • <span class="text-emerald-300">${s.staffName}</span> <span class="text-slate-300 font-normal">(${s.shift})</span></p>
+                      <p class="text-[11px] text-slate-300 truncate">DT: <b class="text-amber-300">${s.dtTarget || '0/0'}</b> • SP: <b>${s.spChinh}</b> • LS: <b class="text-rose-300">${s.lostCount}</b> • RO: <b>${normalizePackStr(s.roPack)}</b></p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="adminJumpEditStaff('${s.date}', '${safeName}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-pen-to-square mr-0.5"></i> Sửa
+                      </button>
+                      <button type="button" onclick="adminDeleteStaffReport('${s.date}', '${safeName}')" class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold cursor-pointer">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : `<p class="text-xs text-slate-400 italic text-center py-2">Không có phiếu cá nhân nào trong khoảng thời gian này.</p>`;
+        }
+      }
+
       const histHTML = filtered.map(r => `
         <div class="sub-box rounded-xl p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs font-extrabold text-emerald-300"><i class="fa-regular fa-calendar mr-1"></i>${r.date.split('-').reverse().join('/')} • ${r.sender}</span>
-            <button onclick="navigator.clipboard.writeText(\`${r.roomText.replace(/`/g, '\\`')}\`); Swal.fire({toast:true,position:'bottom',icon:'success',title:'Đã copy!',showConfirmButton:false,timer:1000,background:'#192421',color:'#fff'})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer shrink-0">
-              Copy
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="navigator.clipboard.writeText(\`${r.roomText.replace(/`/g, '\`')}\`); Swal.fire({toast:true,position:'bottom',icon:'success',title:'Đã copy!',showConfirmButton:false,timer:1000,background:'#192421',color:'#fff'})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
+                Copy
+              </button>
+              ${IS_ADMIN ? `
+                <button type="button" onclick="adminJumpEditDailyReport('${r.date}')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
+                  <i class="fa-solid fa-pen-to-square mr-0.5"></i> Sửa
+                </button>
+                <button type="button" onclick="adminDeleteDailyReport('${r.date}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold cursor-pointer">
+                  <i class="fa-solid fa-trash mr-0.5"></i> Xóa
+                </button>
+              ` : ''}
+            </div>
           </div>
           <pre class="text-xs font-semibold text-slate-100 whitespace-pre-wrap font-sans leading-relaxed">${r.roomText}</pre>
         </div>
@@ -1725,6 +1820,8 @@
         document.getElementById('adminBtnLabel').textContent = 'Admin';
         document.getElementById('adminLockedNotice').classList.remove('hidden');
         document.getElementById('adminEditorPanel').classList.add('hidden');
+        loadExistingStaffEntry();
+        renderStatistics();
         return;
       }
 
@@ -1761,7 +1858,9 @@
             document.getElementById('adminLockedNotice').classList.add('hidden');
             document.getElementById('adminEditorPanel').classList.remove('hidden');
             renderAdminEditors();
-            Swal.fire({ icon: 'success', title: 'Đã mở quyền Admin!', timer: 900, showConfirmButton: false, background: '#192421', color: '#fff' });
+            loadExistingStaffEntry();
+            renderStatistics();
+            Swal.fire({ icon: 'success', title: 'Đã mở quyền Admin!', text: 'Đã bật nút Sửa/Xóa nhanh ở tab Cá Nhân & Thống Kê.', timer: 1300, showConfirmButton: false, background: '#192421', color: '#fff' });
           } else {
             Swal.fire({ icon: 'error', title: 'Sai thông tin', text: out.message, background: '#192421', color: '#fff' });
           }
@@ -1980,6 +2079,159 @@
         Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#192421', color: '#fff' });
       }
     }
+
+    // ================= ADMIN SỬA / XÓA NHANH BÊN CÁ NHÂN & THỐNG KÊ =================
+    function renderAdminStaffDayPanel() {
+      const panel = document.getElementById('adminStaffManagePanel');
+      if (!panel) return;
+      panel.classList.toggle('hidden', !IS_ADMIN);
+      if (!IS_ADMIN) return;
+
+      const dateVal = document.getElementById('staffReportDate').value || getTodayISO();
+      const vnDate = dateVal.split('-').reverse().join('/');
+      document.getElementById('adminStaffDayLabel').textContent = vnDate;
+
+      const daySubs = STAFF_SUBMISSIONS.filter(s => s.date === dateVal);
+      document.getElementById('adminStaffSubCount').textContent = `${daySubs.length}/${STAFF_LIST.length} đã nộp`;
+
+      const listEl = document.getElementById('adminStaffSubmittedList');
+      if (daySubs.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-300 italic text-center py-2">Chưa có phiếu cá nhân nào trong ngày ${vnDate}.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = daySubs.map((s, idx) => {
+        const safeName = String(s.staffName).replace(/'/g, "\\'");
+        return `
+          <div class="bg-[#0e1513] border border-[#2b3c37] rounded-lg px-2.5 py-2 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-white truncate">${idx + 1}. ${s.staffName} <span class="text-slate-300 font-normal">(${s.shift})</span></p>
+              <p class="text-[11px] text-slate-300 truncate">DT: <b class="text-amber-300">${s.dtTarget || '0/0'}</b> • SP: <b>${s.spChinh}</b> • LS: <b class="text-rose-300">${s.lostCount}</b></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="adminJumpEditStaff('${dateVal}', '${safeName}')" class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-extrabold cursor-pointer">
+                Sửa
+              </button>
+              <button type="button" onclick="adminDeleteStaffReport('${dateVal}', '${safeName}')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold cursor-pointer">
+                Xóa
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adminJumpEditStaff(dateVal, staffName) {
+      switchTab('STAFF');
+      document.getElementById('staffReportDate').value = dateVal;
+      const sel = document.getElementById('staffNameSelect');
+      if (![...sel.options].some(o => o.value === staffName)) {
+        const opt = document.createElement('option');
+        opt.value = staffName;
+        opt.textContent = staffName;
+        sel.appendChild(opt);
+      }
+      sel.value = staffName;
+      loadExistingStaffEntry();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      Swal.fire({ toast: true, position: 'bottom', icon: 'info', title: `Đang sửa phiếu của ${staffName} (${dateVal.split('-').reverse().join('/')})`, showConfirmButton: false, timer: 1600, background: '#192421', color: '#6ee7b7' });
+    }
+
+    async function adminDeleteStaffReport(dateVal, staffName) {
+      if (!IS_ADMIN) return;
+      const vnDate = dateVal.split('-').reverse().join('/');
+      const confirmRes = await Swal.fire({
+        icon: 'warning',
+        title: `Xóa phiếu của ${staffName}?`,
+        text: `Phiếu cá nhân ngày ${vnDate} của ${staffName} sẽ bị xóa khỏi Google Sheet.`,
+        showCancelButton: true,
+        confirmButtonText: 'Xóa ngay',
+        cancelButtonText: 'Hủy',
+        confirmButtonColor: '#e11d48',
+        background: '#192421', color: '#fff'
+      });
+      if (!confirmRes.isConfirmed) return;
+
+      Swal.fire({ title: 'Đang xóa phiếu cá nhân...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#192421', color: '#fff' });
+      try {
+        const res = await fetch(REPORT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'deleteStaffReport',
+            email: ADMIN_CRED.email,
+            pin: ADMIN_CRED.pin,
+            date: dateVal,
+            staffName: staffName
+          })
+        });
+        const out = await res.json();
+        if (out && out.success) {
+          STAFF_SUBMISSIONS = (out.staffSubmissions || []).map(s => ({
+            ...s,
+            roPack: normalizePackStr(s.roPack),
+            vsmlPack: normalizePackStr(s.vsmlPack)
+          }));
+          loadExistingStaffEntry();
+          loadExistingReportForDate();
+          renderStatistics();
+          Swal.fire({ icon: 'success', title: `Đã xóa phiếu của ${staffName}!`, timer: 1300, showConfirmButton: false, background: '#192421', color: '#fff' });
+        } else {
+          throw new Error(out.message || 'Lỗi xóa phiếu cá nhân');
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#192421', color: '#fff' });
+      }
+    }
+
+    function adminJumpEditDailyReport(dateVal) {
+      document.getElementById('reportDate').value = dateVal;
+      switchTab('LEADER');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      Swal.fire({ toast: true, position: 'bottom', icon: 'info', title: `Đang mở báo cáo ngày ${dateVal.split('-').reverse().join('/')} để sửa`, showConfirmButton: false, timer: 1600, background: '#192421', color: '#fbbf24' });
+    }
+
+    async function adminDeleteDailyReport(dateVal) {
+      if (!IS_ADMIN) return;
+      const vnDate = dateVal.split('-').reverse().join('/');
+      const confirmRes = await Swal.fire({
+        icon: 'warning',
+        title: `Xóa báo cáo ngày ${vnDate}?`,
+        text: 'Dữ liệu tổng hợp của ngày này trên Google Sheet sẽ bị xóa.',
+        showCancelButton: true,
+        confirmButtonText: 'Xóa báo cáo',
+        cancelButtonText: 'Hủy',
+        confirmButtonColor: '#e11d48',
+        background: '#192421', color: '#fff'
+      });
+      if (!confirmRes.isConfirmed) return;
+
+      Swal.fire({ title: 'Đang xóa báo cáo...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#192421', color: '#fff' });
+      try {
+        const res = await fetch(REPORT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'deleteDailyReport',
+            email: ADMIN_CRED.email,
+            pin: ADMIN_CRED.pin,
+            date: dateVal
+          })
+        });
+        const out = await res.json();
+        if (out && out.success) {
+          REPORTS = out.reports || [];
+          loadExistingReportForDate();
+          renderStatistics();
+          Swal.fire({ icon: 'success', title: `Đã xóa báo cáo ngày ${vnDate}!`, timer: 1300, showConfirmButton: false, background: '#192421', color: '#fff' });
+        } else {
+          throw new Error(out.message || 'Lỗi xóa báo cáo');
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#192421', color: '#fff' });
+      }
+    }
+
   </script>
 </body>
 </html>
