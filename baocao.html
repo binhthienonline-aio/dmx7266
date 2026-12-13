@@ -86,7 +86,24 @@
     </div>
   </header>
 
-  <main class="max-w-xl mx-auto px-3 pt-3.5">
+  <main class="max-w-xl mx-auto px-3 pt-3.5 space-y-3">
+
+    <!-- BANNER CÂU NÓI TRUYỀN ĐỘNG LỰC CÁ NHÂN HÓA RANDOM MỖI LẦN VÀO LINK -->
+    <div class="bg-gradient-to-r from-[#172823] via-[#1b2e28] to-[#232619] border border-emerald-500/40 rounded-2xl px-3.5 py-2.5 shadow-md flex items-center justify-between gap-2.5">
+      <div class="flex items-start gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-amber-400/15 border border-amber-400/40 flex items-center justify-center text-amber-300 shrink-0 mt-0.5">
+          <i class="fa-solid fa-fire-flame-curved text-sm"></i>
+        </div>
+        <div class="min-w-0">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-amber-300 mb-0.5">Năng Lượng Chiến Binh 7266</p>
+          <p id="motivationalQuoteText" class="text-xs sm:text-[13px] font-bold text-emerald-100 leading-snug"></p>
+        </div>
+      </div>
+      <button type="button" onclick="renderMotivationalBanner(true)" title="Đổi câu động lực khác"
+        class="w-8 h-8 rounded-xl bg-[#21302c] hover:bg-emerald-400 hover:text-slate-950 border border-[#384f48] text-emerald-300 flex items-center justify-center shrink-0 cursor-pointer transition">
+        <i class="fa-solid fa-shuffle text-xs"></i>
+      </button>
+    </div>
 
     <!-- ==================== TAB 1: CÁ NHÂN NHẬP BÁO CÁO CUỐI CA ==================== -->
     <section id="sectionSTAFF" class="space-y-3.5">
@@ -713,7 +730,86 @@
       return s;
     }
 
+
+    const MOTIVATIONAL_QUOTES = [
+      // 10 CÂU CÁ NHÂN HÓA CHIẾN BINH 7266
+      "Hôm nay {name} chỉ cần làm tốt hơn chính mình ngày hôm qua 1%, doanh số 7266 sẽ bứt phá!",
+      "Mỗi khách hàng bước vào cửa hàng là một cơ hội để {name} trao giá trị và chốt đơn rực rỡ.",
+      "Đừng để khách ra về tay không — sự tận tâm của {name} chính là chìa khóa biến Lostsale thành doanh thu!",
+      "Nụ cười tươi và lời chào ấm áp của {name} mở đầu cho 80% thành công của một đơn hàng.",
+      "Khách hàng không chỉ mua sản phẩm, họ mua sự tin tưởng và nhiệt tình từ {name}.",
+      "Khi {name} phục vụ khách hàng như người thân trong gia đình, mọi lời từ chối đều hóa thành sự tin yêu.",
+      "Mỗi ca làm việc là một trận đánh đẹp — chúc Chiến binh {name} bùng nổ năng lượng và về đích sớm!",
+      "Đừng ngại tư vấn thêm gói bảo hiểm hay vệ sinh bảo dưỡng, vì đó là cách {name} bảo vệ khách hàng trọn vẹn nhất.",
+      "Năng lượng tích cực của {name} lan tỏa tới đồng đội và giữ chân từng vị khách ghé thăm siêu thị.",
+      "Tự tin vào giá trị sản phẩm, tự hào về đội ngũ 7266 — chúc {name} cán đích ngoạn mục hôm nay!",
+
+      // 40 CÂU TỤC NGỮ, THÀNH NGỮ, CA DAO, CÂU NÓI VĨ NHÂN & DOANH NHÂN
+      "Có công mài sắt, có ngày nên kim. — Tục ngữ Việt Nam",
+      "Lửa thử vàng, gian nan thử sức. — Tục ngữ Việt Nam",
+      "Muốn đi nhanh hãy đi một mình, muốn đi xa hãy đi cùng nhau. — Ngạn ngữ Châu Phi",
+      "Một cây làm chẳng nên non, ba cây chụm lại nên hòn núi cao. — Ca dao Việt Nam",
+      "Thuận vợ thuận chồng tát biển Đông cũng cạn; đồng lòng đồng sức việc khó mấy cũng xong. — Ca dao & Tục ngữ Việt Nam",
+      "Chớ thấy sóng cả mà ngã tay chèo. — Tục ngữ Việt Nam",
+      "Thất bại là mẹ thành công. — Tục ngữ",
+      "Nước chảy đá mòn. — Tục ngữ Việt Nam",
+      "Trăm hay không bằng tay quen. — Tục ngữ Việt Nam",
+      "Lời nói chẳng mất tiền mua, lựa lời mà nói cho vừa lòng nhau. — Ca dao Việt Nam",
+      "Vui lòng khách đến, vừa lòng khách đi. — Thành ngữ thương trường Việt Nam",
+      "Buôn có bạn, bán có phường. — Tục ngữ Việt Nam",
+      "Khách hàng là thượng đế; phục vụ khách hàng bằng cả trái tim là con đường ngắn nhất dẫn tới thành công.",
+      "Cách tốt nhất để dự đoán tương lai là tự tay kiến tạo nên nó. — Peter Drucker",
+      "Những khách hàng không hài lòng chính là nguồn học liệu quý giá nhất của bạn. — Bill Gates",
+      "Nếu bạn chỉ làm những gì mình biết, bạn sẽ không bao giờ tiến xa hơn hiện tại. — Bryan Tracy",
+      "Đừng tìm khách hàng cho sản phẩm, hãy tìm sản phẩm phù hợp nhất cho khách hàng. — Seth Godin",
+      "Mọi giao dịch bán hàng đều bắt đầu từ sự đồng cảm và niềm tin chân thành. — Zig Ziglar",
+      "Bạn có thể có mọi thứ mình muốn nếu bạn giúp đủ nhiều người khác đạt được điều họ muốn. — Zig Ziglar",
+      "Chất lượng dịch vụ không phải là một hành động, mà là một thói quen mỗi ngày. — Aristotle",
+      "Thái độ quan trọng hơn trình độ. — John C. Maxwell",
+      "Kỷ luật là cây cầu nối giữa mục tiêu và thành tựu. — Jim Rohn",
+      "Đừng ước mọi việc dễ dàng hơn, hãy ước bản thân mình giỏi giang và bản lĩnh hơn. — Jim Rohn",
+      "Thành công không phải là chìa khóa mở cửa hạnh phúc; hạnh phúc và đam mê với công việc mới là chìa khóa của thành công. — Albert Schweitzer",
+      "Người bi quan phàn nàn về cơn gió, người lạc quan chờ gió đổi chiều, còn người thực tế điều chỉnh lại cánh buồm. — William Arthur Ward",
+      "Cơ hội không tự nhiên xảy ra, chính bạn là người tạo ra chúng. — Chris Grosser",
+      "Hôm nay đầy rẫy khó khăn, ngày mai còn khắc nghiệt hơn, nhưng ngày kia sẽ là ngày tuyệt vời. — Jack Ma",
+      "Nếu bạn không bỏ cuộc, bạn vẫn còn cơ hội. Bỏ cuộc chính là thất bại lớn nhất. — Jack Ma",
+      "Hãy tập trung vào khách hàng, mọi thứ khác sẽ tự khắc theo sau. — Jeff Bezos",
+      "Thương hiệu của bạn là những gì người khác nói về bạn khi bạn không có mặt ở đó. — Jeff Bezos",
+      "Sự khác biệt giữa người thành công và người khác không nằm ở sức mạnh hay kiến thức, mà ở ý chí không bao giờ bỏ cuộc. — Vince Lombardi",
+      "Hành trình vạn dặm bắt đầu từ một bước chân. — Lão Tử",
+      "Biết người biết ta, trăm trận trăm thắng. — Tôn Tử",
+      "Không có áp lực, không có kim cương. — Thomas Carlyle",
+      "Hãy làm những việc bình thường bằng một lòng nhiệt thành phi thường. — Mẹ Teresa",
+      "Sự tận tâm với những chi tiết nhỏ nhất chính là bí quyết tạo nên sự xuất sắc. — Steve Jobs",
+      "Chỉ có một cách để làm nên những điều vĩ đại, đó là yêu công việc bạn đang làm. — Steve Jobs",
+      "Đừng đếm những gì bạn đã làm, hãy làm những gì thực sự có giá trị. — Muhammad Ali",
+      "Năng lượng và sự kiên trì có thể chinh phục mọi thứ. — Benjamin Franklin",
+      "Một nụ cười ấm áp là ngôn ngữ chung của sự tử tế mà mọi khách hàng đều thấu hiểu. — William Arthur Ward"
+    ];
+
+    let CURRENT_QUOTE_INDEX = Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length);
+
+    function renderMotivationalBanner(forceNewRandom = false) {
+      if (forceNewRandom) {
+        if (MOTIVATIONAL_QUOTES.length > 1) {
+          let nextIdx = CURRENT_QUOTE_INDEX;
+          while (nextIdx === CURRENT_QUOTE_INDEX) {
+            nextIdx = Math.floor(Math.random() * MOTIVATIONAL_QUOTES.length);
+          }
+          CURRENT_QUOTE_INDEX = nextIdx;
+        }
+      }
+      const rawName = (document.getElementById('staffNameSelect')?.value || localStorage.getItem('7266_last_staff_name') || '').trim();
+      const displayName = rawName ? rawName : 'Chiến binh 7266';
+      const template = MOTIVATIONAL_QUOTES[CURRENT_QUOTE_INDEX] || MOTIVATIONAL_QUOTES[0];
+      const textEl = document.getElementById('motivationalQuoteText');
+      if (textEl) {
+        textEl.textContent = template.replace(/\{name\}/g, displayName);
+      }
+    }
+
     window.addEventListener('DOMContentLoaded', async () => {
+      renderMotivationalBanner(false);
       const today = getTodayISO();
       document.getElementById('staffReportDate').value = today;
       document.getElementById('reportDate').value = today;
@@ -773,6 +869,7 @@
       if (savedName && STAFF_LIST.includes(savedName)) {
         sel.value = savedName;
       }
+      renderMotivationalBanner(false);
     }
 
     function selectStaffShift(shiftVal) {
@@ -987,6 +1084,8 @@
     function loadExistingStaffEntry() {
       const dateVal = document.getElementById('staffReportDate').value;
       const nameVal = document.getElementById('staffNameSelect').value;
+      if (nameVal) localStorage.setItem('7266_last_staff_name', nameVal);
+      renderMotivationalBanner(false);
       const badge = document.getElementById('staffEntryStatusBadge');
 
       if (!dateVal || !nameVal) {
