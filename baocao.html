@@ -128,16 +128,18 @@
           <div id="adminStaffSubmittedList" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
         </div>
 
-        <!-- Ca làm việc -->
+        <!-- Ca làm việc (Chỉ chọn nút, không nhập tay) -->
         <div class="sub-box rounded-xl p-3.5 space-y-2">
-          <label class="block text-xs sm:text-sm font-extrabold text-white">Ca làm việc *</label>
-          <input type="text" id="st_shift" oninput="updateStaffPreview()" placeholder="Chọn hoặc nhập ca làm việc..."
-            class="w-full input-box rounded-xl px-3.5 py-2.5 text-sm font-bold text-white">
-          <div class="grid grid-cols-4 gap-1.5 pt-1">
-            <button type="button" onclick="setStaffField('st_shift', 'Sáng')" class="chip-btn py-2 rounded-lg text-xs cursor-pointer">Sáng</button>
-            <button type="button" onclick="setStaffField('st_shift', 'Chiều')" class="chip-btn py-2 rounded-lg text-xs cursor-pointer">Chiều</button>
-            <button type="button" onclick="setStaffField('st_shift', 'Ca Gãy')" class="chip-btn py-2 rounded-lg text-xs cursor-pointer">Ca Gãy</button>
-            <button type="button" onclick="setStaffField('st_shift', 'Cả Ngày')" class="chip-btn py-2 rounded-lg text-xs cursor-pointer">Cả Ngày</button>
+          <div class="flex items-center justify-between">
+            <label class="block text-xs sm:text-sm font-extrabold text-white">Ca làm việc *</label>
+            <span class="text-[11px] font-bold text-emerald-300">Bấm chọn ca bên dưới</span>
+          </div>
+          <input type="hidden" id="st_shift" value="">
+          <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+            <button type="button" data-shift="Sáng" onclick="selectStaffShift('Sáng')" class="shift-choice-btn chip-btn py-2.5 rounded-xl text-xs cursor-pointer">Sáng</button>
+            <button type="button" data-shift="Chiều" onclick="selectStaffShift('Chiều')" class="shift-choice-btn chip-btn py-2.5 rounded-xl text-xs cursor-pointer">Chiều</button>
+            <button type="button" data-shift="Ca Gãy" onclick="selectStaffShift('Ca Gãy')" class="shift-choice-btn chip-btn py-2.5 rounded-xl text-xs cursor-pointer">Ca Gãy</button>
+            <button type="button" data-shift="Cả Ngày" onclick="selectStaffShift('Cả Ngày')" class="shift-choice-btn chip-btn py-2.5 rounded-xl text-xs cursor-pointer">Cả Ngày</button>
           </div>
         </div>
 
@@ -189,9 +191,9 @@
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-white mb-1.5">Tổng doanh Thu lostsale (triệu) *</label>
+            <label class="block text-xs font-extrabold text-white mb-1.5">Tổng doanh Thu lostsale (triệu) * <span class="text-[11px] font-normal text-slate-300">(VD: 10.5 hoặc 10,5 = 10tr5)</span></label>
             <div class="relative flex items-center">
-              <input type="number" min="0" step="any" id="st_lostRev" oninput="updateStaffPreview()" placeholder="0"
+              <input type="text" inputmode="decimal" id="st_lostRev" oninput="onRevenueInput('st_lostRev')" onblur="finalizeRevenueInput('st_lostRev')" placeholder="0"
                 class="w-full input-box rounded-xl pl-3.5 pr-16 py-2.5 text-base font-extrabold text-amber-300">
               <span class="absolute right-11 text-xs font-extrabold text-amber-300">tr</span>
               <div class="absolute right-1.5 flex flex-col gap-0.5">
@@ -216,7 +218,7 @@
             <div>
               <label class="block text-xs font-extrabold text-white mb-1.5">Doanh thu quy đổi ngày (tr) *</label>
               <div class="relative flex items-center">
-                <input type="number" min="0" step="any" id="st_dtNgay" oninput="updateStaffPreview()" placeholder="0"
+                <input type="text" inputmode="decimal" id="st_dtNgay" oninput="onRevenueInput('st_dtNgay')" onblur="finalizeRevenueInput('st_dtNgay')" placeholder="0"
                   class="w-full input-box rounded-xl pl-3 pr-14 py-2.5 text-base font-extrabold text-emerald-300">
                 <span class="absolute right-9 text-[11px] font-extrabold text-emerald-300">tr</span>
                 <div class="absolute right-1.5 flex flex-col gap-0.5">
@@ -235,7 +237,7 @@
             <div>
               <label class="block text-xs font-extrabold text-white mb-1.5">Mục tiêu quy đổi ngày (tr) *</label>
               <div class="relative flex items-center">
-                <input type="number" min="0" step="any" id="st_mtNgay" oninput="updateStaffPreview()" placeholder="0"
+                <input type="text" inputmode="decimal" id="st_mtNgay" oninput="onRevenueInput('st_mtNgay')" onblur="finalizeRevenueInput('st_mtNgay')" placeholder="0"
                   class="w-full input-box rounded-xl pl-3 pr-14 py-2.5 text-base font-extrabold text-amber-300">
                 <span class="absolute right-9 text-[11px] font-extrabold text-amber-300">tr</span>
                 <div class="absolute right-1.5 flex flex-col gap-0.5">
@@ -311,10 +313,13 @@
           </div>
 
           <div>
-            <label class="block text-xs font-extrabold text-amber-300 mb-1">🚨 Nguyên nhân chưa mời KH quét Zalo/Face/Tiktok *</label>
-            <p class="text-[11px] text-slate-300 mb-1.5">Bấm nhiều lần vào cùng 1 tab sẽ tự động cộng dồn số lần (VD: 1 KH cũ → 2 KH cũ).</p>
-            <input type="text" id="st_likeReason" oninput="updateStaffPreview()" placeholder="Bấm chọn nhanh lý do..."
-              class="w-full input-box rounded-xl px-3.5 py-2.5 text-sm font-bold text-white">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label class="block text-xs font-extrabold text-amber-300">🚨 Nguyên nhân chưa mời KH quét Zalo/Face/Tiktok *</label>
+              <button type="button" onclick="setStaffField('st_likeReason', '')" class="text-[11px] font-extrabold text-rose-300 hover:text-rose-200 underline cursor-pointer shrink-0">Xóa chọn lại</button>
+            </div>
+            <p class="text-[11px] text-slate-300 mb-1.5">Chỉ chọn bằng nút bên dưới (bấm nhiều lần tự cộng dồn số lượt).</p>
+            <input type="text" id="st_likeReason" readonly placeholder="Bấm chọn nút lý do bên dưới..."
+              class="w-full input-box rounded-xl px-3.5 py-2.5 text-sm font-bold text-amber-200 cursor-not-allowed select-none">
             <div class="flex flex-wrap gap-1.5 pt-2">
               <button type="button" onclick="setStaffField('st_likeReason', 'Đầy đủ 100%')" class="chip-zero px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">Đầy đủ 100%</button>
               <button type="button" onclick="incrementReasonChip('st_likeReason', 'KH cũ')" class="chip-btn px-2.5 py-1.5 rounded-lg text-xs cursor-pointer">+ KH cũ</button>
@@ -335,8 +340,14 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label class="block text-xs font-extrabold text-teal-300 mb-1.5">Số lượng gói thay lõi / RO *</label>
-              <input type="text" id="st_roPack" oninput="updateStaffPreview()" placeholder="VD: 0/1 hoặc 1/2"
-                class="w-full input-box rounded-xl px-3 py-2.5 text-sm font-extrabold text-white">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="incrementPackSide('st_roPack', 'left')" title="Cộng 1 gói (số bên trái)"
+                  class="chip-btn px-2.5 py-2.5 rounded-xl text-xs font-extrabold text-amber-300 shrink-0 cursor-pointer">+1 Gói</button>
+                <input type="text" id="st_roPack" oninput="updateStaffPreview()" placeholder="VD: 0/1"
+                  class="w-full min-w-0 input-box rounded-xl px-2 py-2.5 text-sm font-extrabold text-white text-center">
+                <button type="button" onclick="incrementPackSide('st_roPack', 'right')" title="Cộng 1 máy RO (số bên phải)"
+                  class="chip-btn px-2.5 py-2.5 rounded-xl text-xs font-extrabold text-teal-300 shrink-0 cursor-pointer">+1 RO</button>
+              </div>
               <div class="grid grid-cols-3 gap-1 pt-1.5">
                 <button type="button" onclick="setStaffField('st_roPack', '0/0')" class="chip-zero py-1 rounded text-xs cursor-pointer">0/0</button>
                 <button type="button" onclick="setStaffField('st_roPack', '0/1')" class="chip-btn py-1 rounded text-xs cursor-pointer">0/1</button>
@@ -349,8 +360,14 @@
 
             <div>
               <label class="block text-xs font-extrabold text-emerald-300 mb-1.5">Số lượng gói VSML / Máy lạnh *</label>
-              <input type="text" id="st_vsmlPack" oninput="updateStaffPreview()" placeholder="VD: 0/1 hoặc 1/2"
-                class="w-full input-box rounded-xl px-3 py-2.5 text-sm font-extrabold text-white">
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="incrementPackSide('st_vsmlPack', 'left')" title="Cộng 1 gói VSML (số bên trái)"
+                  class="chip-btn px-2.5 py-2.5 rounded-xl text-xs font-extrabold text-amber-300 shrink-0 cursor-pointer">+1 Gói</button>
+                <input type="text" id="st_vsmlPack" oninput="updateStaffPreview()" placeholder="VD: 0/1"
+                  class="w-full min-w-0 input-box rounded-xl px-2 py-2.5 text-sm font-extrabold text-white text-center">
+                <button type="button" onclick="incrementPackSide('st_vsmlPack', 'right')" title="Cộng 1 Máy lạnh (số bên phải)"
+                  class="chip-btn px-2.5 py-2.5 rounded-xl text-xs font-extrabold text-emerald-300 shrink-0 cursor-pointer">+1 ML</button>
+              </div>
               <div class="grid grid-cols-3 gap-1 pt-1.5">
                 <button type="button" onclick="setStaffField('st_vsmlPack', '0/0')" class="chip-zero py-1 rounded text-xs cursor-pointer">0/0</button>
                 <button type="button" onclick="setStaffField('st_vsmlPack', '0/1')" class="chip-btn py-1 rounded text-xs cursor-pointer">0/1</button>
@@ -365,7 +382,7 @@
           <div>
             <label class="block text-xs font-extrabold text-white mb-1.5">Tổng Doanh thu Bảo Hiểm (triệu) *</label>
             <div class="relative flex items-center">
-              <input type="number" min="0" step="any" id="st_bhRev" oninput="updateStaffPreview()" placeholder="0"
+              <input type="text" inputmode="decimal" id="st_bhRev" oninput="onRevenueInput('st_bhRev')" onblur="finalizeRevenueInput('st_bhRev')" placeholder="0"
                 class="w-full input-box rounded-xl pl-3.5 pr-16 py-2.5 text-base font-extrabold text-emerald-300">
               <span class="absolute right-11 text-xs font-extrabold text-emerald-300">tr</span>
               <div class="absolute right-1.5 flex flex-col gap-0.5">
@@ -394,13 +411,10 @@
           </div>
         </div>
 
-        <!-- NÚT THAO TÁC NẰM TRÊN KHUNG XEM TRƯỚC -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-          <button type="button" onclick="submitStaffDailyForm()" class="sm:col-span-2 py-3.5 px-3 rounded-xl text-xs sm:text-sm btn-emerald shadow-xl flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-cloud-arrow-up"></i> GỬI BÁO CÁO CÁ NHÂN
-          </button>
-          <button type="button" onclick="copyStaffTextOnly()" class="py-3.5 px-3 rounded-xl bg-[#243430] hover:bg-emerald-400 border border-emerald-500/50 text-emerald-300 hover:text-slate-950 text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer">
-            <i class="fa-regular fa-copy"></i> Copy tin nhắn
+        <!-- NÚT THAO TÁC GOM CHUNG: GỬI BÁO CÁO & COPY TIN NHẮN -->
+        <div>
+          <button type="button" onclick="submitStaffDailyForm()" class="w-full py-3.5 px-4 rounded-xl text-xs sm:text-sm btn-emerald shadow-xl flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-paper-plane"></i> GỬI BÁO CÁO & COPY TIN NHẮN
           </button>
         </div>
 
@@ -463,13 +477,10 @@
 
         <div id="missingWarningBox" class="hidden bg-rose-950/80 border border-rose-500/80 rounded-xl px-3.5 py-2.5 text-xs font-bold text-rose-200 leading-relaxed"></div>
 
-        <!-- 2 NÚT LƯU NẰM TRÊN CHỖ COPY TIN NHẮN -->
-        <div class="space-y-2.5 pt-1">
+        <!-- NÚT LƯU & COPY NẰM TRÊN CHỖ COPY TIN NHẮN -->
+        <div class="pt-1">
           <button type="button" id="btnSubmitAndCopy" onclick="submitDailyReport(true)" disabled class="w-full py-3.5 rounded-xl text-sm sm:text-base btn-amber shadow-lg flex items-center justify-center gap-2 cursor-pointer">
             <i class="fa-solid fa-paper-plane"></i> LƯU SHEET & COPY BÁO CÁO ROOM
-          </button>
-          <button type="button" id="btnSubmitOnly" onclick="submitDailyReport(false)" disabled class="w-full py-3 rounded-xl text-xs sm:text-sm btn-emerald shadow flex items-center justify-center gap-2 cursor-pointer">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Chỉ Lưu Vào Google Sheet
           </button>
         </div>
 
@@ -759,16 +770,104 @@
       }
     }
 
+    function selectStaffShift(shiftVal) {
+      document.getElementById('st_shift').value = shiftVal;
+      document.querySelectorAll('.shift-choice-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-shift') === shiftVal;
+        btn.className = isMatch
+          ? "shift-choice-btn chip-btn chip-active py-2.5 rounded-xl text-xs cursor-pointer shadow"
+          : "shift-choice-btn chip-btn py-2.5 rounded-xl text-xs cursor-pointer";
+      });
+      updateStaffPreview();
+    }
+
+    function normalizeDecimalRevenue(rawVal, isFinal = false) {
+      let s = String(rawVal ?? '').trim().replace(/,/g, '.');
+      if (!s) return '';
+      s = s.replace(/[^0-9.]/g, '');
+      const parts = s.split('.');
+      if (parts.length > 2) {
+        s = parts[0] + '.' + parts.slice(1).join('');
+      }
+      if (s.startsWith('.')) s = '0' + s;
+      if (isFinal) {
+        if (s.endsWith('.')) s = s.slice(0, -1);
+        const num = parseFloat(s);
+        if (!isNaN(num)) {
+          s = String(Math.max(0, Math.round(num * 1000) / 1000));
+        }
+      }
+      return s;
+    }
+
+    function onRevenueInput(id) {
+      const el = document.getElementById(id);
+      const cleaned = normalizeDecimalRevenue(el.value, false);
+      if (el.value !== cleaned) el.value = cleaned;
+      updateStaffPreview();
+    }
+
+    function finalizeRevenueInput(id) {
+      const el = document.getElementById(id);
+      el.value = normalizeDecimalRevenue(el.value, true);
+      updateStaffPreview();
+    }
+
+    function calculateLostSpTotalQty(rawLostSp) {
+      const s = String(rawLostSp || '').trim();
+      if (!s || s === '0') return 0;
+      let total = 0;
+      s.split(/[,;/\+]+/).forEach(part => {
+        const clean = part.trim();
+        if (!clean || clean === '0') return;
+        const m = clean.match(/^(\d+)\s+(.+)$/);
+        if (m) {
+          total += parseInt(m[1], 10) || 0;
+        } else {
+          total += 1;
+        }
+      });
+      return total;
+    }
+
+    function incrementPackSide(id, side) {
+      const el = document.getElementById(id);
+      const cur = String(el.value || '').trim();
+      const m = cur.match(/^(\d+)\s*\/\s*(\d+)$/);
+      let left = m ? (parseInt(m[1], 10) || 0) : 0;
+      let right = m ? (parseInt(m[2], 10) || 0) : 0;
+
+      if (side === 'left') {
+        left += 1;
+        if (left > right) right = left; // Giữ quy tắc số trước <= số sau
+      } else {
+        right += 1;
+      }
+      el.value = `${left}/${right}`;
+      updateStaffPreview();
+    }
+
     function setStaffField(id, val) {
       document.getElementById(id).value = val;
+      if (id === 'st_lostSp' && val === '0') {
+        document.getElementById('st_lostCount').value = '0';
+      }
+      if (id === 'st_lostCount' && val === '0') {
+        document.getElementById('st_lostSp').value = '0';
+      }
       updateStaffPreview();
     }
 
     function adjustStaffNum(id, delta) {
       const el = document.getElementById(id);
-      const cur = parseFloat(el.value);
+      const normalized = normalizeDecimalRevenue(el.value, true);
+      const cur = parseFloat(normalized);
       const base = isNaN(cur) ? 0 : cur;
-      el.value = String(Math.max(0, Math.round((base + delta) * 100) / 100));
+      const nextVal = String(Math.max(0, Math.round((base + delta) * 100) / 100));
+      el.value = nextVal;
+      if (id === 'st_lostCount' && nextVal === '0') {
+        document.getElementById('st_lostSp').value = '0';
+      }
       updateStaffPreview();
     }
 
@@ -777,6 +876,7 @@
       let cur = String(el.value || '').trim();
       if (!cur || cur === '0') {
         el.value = `1 ${spLabel}`;
+        document.getElementById('st_lostCount').value = '1';
         updateStaffPreview();
         return;
       }
@@ -800,6 +900,7 @@
         updated.push(`1 ${spLabel}`);
       }
       el.value = updated.join(', ');
+      document.getElementById('st_lostCount').value = String(calculateLostSpTotalQty(el.value));
       updateStaffPreview();
     }
 
@@ -861,9 +962,10 @@
     }
 
     function resetStaffForm() {
-      ['st_shift', 'st_lostCount', 'st_lostSp', 'st_lostRev', 'st_dtNgay', 'st_mtNgay', 'st_traCham', 'st_spChinh', 'st_likeCount', 'st_likeReason', 'st_roPack', 'st_vsmlPack', 'st_bhRev'].forEach(id => {
+      ['st_lostCount', 'st_lostSp', 'st_lostRev', 'st_dtNgay', 'st_mtNgay', 'st_traCham', 'st_spChinh', 'st_likeCount', 'st_likeReason', 'st_roPack', 'st_vsmlPack', 'st_bhRev'].forEach(id => {
         document.getElementById(id).value = '';
       });
+      selectStaffShift('');
       setStaffLinkStatus('');
       updateStaffPreview();
     }
@@ -891,7 +993,7 @@
 
       const found = STAFF_SUBMISSIONS.find(s => s.date === dateVal && s.staffName.toLowerCase() === nameVal.toLowerCase());
       if (found) {
-        document.getElementById('st_shift').value = found.shift || '';
+        selectStaffShift(found.shift || '');
         document.getElementById('st_lostCount').value = found.lostCount;
         document.getElementById('st_lostSp').value = found.lostSp || '';
         document.getElementById('st_lostRev').value = found.lostRev;
@@ -951,9 +1053,10 @@
       const shift = document.getElementById('st_shift').value.trim() || '...';
       const lostCount = document.getElementById('st_lostCount').value.trim() !== '' ? document.getElementById('st_lostCount').value.trim() : '...';
       const lostSp = document.getElementById('st_lostSp').value.trim() || '...';
-      const lostRev = document.getElementById('st_lostRev').value.trim() !== '' ? document.getElementById('st_lostRev').value.trim() : '...';
-      const dtNgay = document.getElementById('st_dtNgay').value.trim();
-      const mtNgay = document.getElementById('st_mtNgay').value.trim();
+      const lostRevRaw = normalizeDecimalRevenue(document.getElementById('st_lostRev').value, true);
+      const lostRev = lostRevRaw !== '' ? lostRevRaw : '...';
+      const dtNgay = normalizeDecimalRevenue(document.getElementById('st_dtNgay').value, true);
+      const mtNgay = normalizeDecimalRevenue(document.getElementById('st_mtNgay').value, true);
       const dtTarget = (dtNgay !== '' || mtNgay !== '') ? `${dtNgay || '0'}tr/${mtNgay || '0'}tr` : '...';
       const traCham = document.getElementById('st_traCham').value.trim() !== '' ? document.getElementById('st_traCham').value.trim() : '...';
       const spChinh = document.getElementById('st_spChinh').value.trim() !== '' ? document.getElementById('st_spChinh').value.trim() : '...';
@@ -961,7 +1064,8 @@
       const likeReason = document.getElementById('st_likeReason').value.trim() || '...';
       const roPack = document.getElementById('st_roPack').value.trim() || '...';
       const vsmlPack = document.getElementById('st_vsmlPack').value.trim() || '...';
-      const bhRev = document.getElementById('st_bhRev').value.trim() !== '' ? document.getElementById('st_bhRev').value.trim() : '...';
+      const bhRevRaw = normalizeDecimalRevenue(document.getElementById('st_bhRev').value, true);
+      const bhRev = bhRevRaw !== '' ? bhRevRaw : '...';
       const linkSt = STAFF_LINK_STATUS || '...';
 
       return [
@@ -983,7 +1087,8 @@
         `* Số lượng gói VSML / Máy lạnh: ${vsmlPack}`,
         `* Tổng Doanh thu Bảo Hiểm: ${bhRev}tr`,
         ``,
-        `* Hoàn tất điền link địa chỉ KH sau 3 tiếng bán sản phẩm chính: ${linkSt}`
+        `* Hoàn tất điền link địa chỉ KH sau 3 tiếng bán sản phẩm chính: ${linkSt}`,
+        `${name} báo cáo thông tin Leader!`
       ].join('\n');
     }
 
@@ -1018,21 +1123,35 @@
         return;
       }
 
+      ['st_lostRev', 'st_dtNgay', 'st_mtNgay', 'st_bhRev'].forEach(finalizeRevenueInput);
+
       const dateVal = document.getElementById('staffReportDate').value.trim();
       const staffName = document.getElementById('staffNameSelect').value.trim();
       const shift = document.getElementById('st_shift').value.trim();
       const lostCountVal = document.getElementById('st_lostCount').value.trim();
       const lostSpVal = document.getElementById('st_lostSp').value.trim();
-      const lostRevVal = document.getElementById('st_lostRev').value.trim();
-      const dtNgayVal = document.getElementById('st_dtNgay').value.trim();
-      const mtNgayVal = document.getElementById('st_mtNgay').value.trim();
+      const lostRevVal = normalizeDecimalRevenue(document.getElementById('st_lostRev').value, true);
+      const dtNgayVal = normalizeDecimalRevenue(document.getElementById('st_dtNgay').value, true);
+      const mtNgayVal = normalizeDecimalRevenue(document.getElementById('st_mtNgay').value, true);
       const traChamVal = document.getElementById('st_traCham').value.trim();
       const spChinhVal = document.getElementById('st_spChinh').value.trim();
       const likeCountVal = document.getElementById('st_likeCount').value.trim();
       const likeReasonVal = document.getElementById('st_likeReason').value.trim();
       const roPackVal = document.getElementById('st_roPack').value.trim();
       const vsmlPackVal = document.getElementById('st_vsmlPack').value.trim();
-      const bhRevVal = document.getElementById('st_bhRev').value.trim();
+      const bhRevVal = normalizeDecimalRevenue(document.getElementById('st_bhRev').value, true);
+
+      const lostCountNum = parseInt(lostCountVal, 10) || 0;
+      const lostSpQty = calculateLostSpTotalQty(lostSpVal);
+      if (lostCountNum !== lostSpQty) {
+        Swal.fire({
+          icon: 'error',
+          title: 'Số lượng Lostsale chưa khớp!',
+          html: `<b>Số đơn Lostsale</b> đang nhập là <span class="text-amber-300 font-extrabold">${lostCountNum}</span>, nhưng <b>Sản phẩm Lostsale</b> (<i>${lostSpVal}</i>) quy ra tổng số lượng là <span class="text-rose-300 font-extrabold">${lostSpQty}</span>.<br><br>Vui lòng chỉnh lại 2 mục này bằng nhau trước khi gửi!`,
+          background: '#192421', color: '#fff'
+        });
+        return;
+      }
 
       const roCheck = validateSlashRule(roPackVal);
       if (!roCheck.valid) {
@@ -1305,21 +1424,29 @@
 
       const liveBox = document.getElementById('leaderStaffLiveSummary');
       liveBox.innerHTML = `
-        <div class="flex items-center justify-between border-b border-[#2b3c37] pb-1.5 gap-2">
-          <span class="text-xs font-extrabold text-emerald-300">
-            <i class="fa-solid fa-check-double mr-1"></i> Đã nộp: ${agg.daySubs.length}/${STAFF_LIST.length} nhân viên
-          </span>
-          <span class="text-[11px] font-bold text-amber-300">TC: ${agg.totalTraCham} | BH: ${agg.totalBH}tr</span>
+        <div class="space-y-1.5 border-b border-[#2b3c37] pb-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-emerald-300">
+              <i class="fa-solid fa-check-double mr-1"></i> Đã nhập thông tin: ${agg.daySubs.length}/${STAFF_LIST.length} nhân viên
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-2 gap-y-1 text-[11px] font-extrabold text-amber-300 bg-[#131c1a] px-2.5 py-1.5 rounded-lg border border-amber-400/30">
+            <span>Tổng LS: ${agg.totalLostCount}</span>
+            <span>Tổng SP chính: ${agg.totalSpChinh}</span>
+            <span>Tổng mời KH like FB/ZL/TT: ${agg.totalLikeCount}</span>
+            <span>Tổng gói thay lõi: ${agg.roPackStr}</span>
+            <span>Tổng gói VSML: ${agg.vsmlPackStr}</span>
+          </div>
         </div>
 
         ${agg.missingStaff.length > 0 ? `
           <div class="bg-rose-950/70 border border-rose-500/60 rounded-lg px-2.5 py-2 text-xs font-extrabold text-rose-200">
-            <i class="fa-solid fa-user-clock text-rose-400 mr-1"></i> NV chưa nhập báo cáo (${agg.missingStaff.length}):
+            <i class="fa-solid fa-user-clock text-rose-400 mr-1"></i> NV chưa nhập thông tin (${agg.missingStaff.length}):
             <span class="text-amber-300">${agg.missingStaff.join(', ')}</span>
           </div>
         ` : `
           <div class="bg-emerald-950/60 border border-emerald-500/50 rounded-lg px-2.5 py-1.5 text-xs font-extrabold text-emerald-300">
-            <i class="fa-solid fa-circle-check mr-1"></i> Đủ 100% nhân viên đã tự nhập cuối ca!
+            <i class="fa-solid fa-circle-check mr-1"></i> Đủ 100% nhân viên đã nhập thông tin cuối ca!
           </div>
         `}
 
@@ -1329,7 +1456,13 @@
               <span class="font-extrabold text-white truncate max-w-[125px]">${i + 1}. ${s.staffName} <span class="text-slate-300 font-normal">(${s.shift})</span></span>
               <span class="text-slate-200">LS:<b class="text-rose-300">${s.lostCount}</b> • SP:<b class="text-amber-300">${s.spChinh}</b> • RO:<b class="text-teal-300">${normalizePackStr(s.roPack)}</b> • ĐC:<b class="${s.linkDiaChi === 'ht' ? 'text-emerald-300' : 'text-rose-300'}">${s.linkDiaChi}</b></span>
             </div>
-          `).join('') : `<p class="text-xs text-slate-300 italic py-2 text-center">Chưa có nhân viên nào gửi phiếu cho ngày này.</p>`}
+          `).join('') : `<p class="text-xs text-slate-300 italic py-2 text-center">Chưa có nhân viên nào nhập thông tin cho ngày này.</p>`}
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-[#2b3c37] text-[11px] font-extrabold text-amber-300">
+          <span>Tổng LS: ${agg.totalLostCount}</span>
+          <span>Tổng SP chính: ${agg.totalSpChinh}</span>
+          <span>Tổng mời KH like FB/ZL/TT: ${agg.totalLikeCount}</span>
         </div>
       `;
 
@@ -1373,7 +1506,13 @@
 
     function renderDynamicInputs() {
       const container = document.getElementById('dynamicFieldsContainer');
-      container.innerHTML = FIELDS.map((f, index) => {
+      // Ẩn mục số 3 đến số 10 trên Tab Lead Tổng cho gọn (số liệu 3->10 đã tự động cộng từ phiếu Cá Nhân)
+      const visibleLeaderFields = FIELDS.filter((f, idx) => {
+        const sttNum = parseInt(f.stt, 10);
+        if (!isNaN(sttNum)) return sttNum <= 2;
+        return idx < 2;
+      });
+      container.innerHTML = visibleLeaderFields.map((f, index) => {
         const val = CURRENT_VALUES[f.id] !== undefined ? CURRENT_VALUES[f.id] : '';
         const isEmpty = String(val).trim() === '';
         const borderClass = isEmpty ? 'border-rose-500/60' : 'border-[#324640]';
@@ -1522,8 +1661,8 @@
     function validateFormState() {
       const missing = getMissingFieldsList();
       const isComplete = missing.length === 0;
-      document.getElementById('btnSubmitAndCopy').disabled = !isComplete;
-      document.getElementById('btnSubmitOnly').disabled = !isComplete;
+      const btnSubCopy = document.getElementById('btnSubmitAndCopy');
+      if (btnSubCopy) btnSubCopy.disabled = !isComplete;
 
       const warnBox = document.getElementById('missingWarningBox');
       if (!isComplete) {
