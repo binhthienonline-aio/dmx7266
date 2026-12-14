@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>7266 WORKSPACE HUB | Ngôi Nhà Chung</title>
+  <title>7266 WORKSPACE HUB | Trung Tâm Điều Hành</title>
   <link rel="icon" type="image/png" href="./icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,45 +16,53 @@
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #060911;
+      background-color: #050810;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08), transparent 32%),
+        radial-gradient(circle at 85% 10%, rgba(14, 165, 233, 0.08), transparent 35%);
       color: #f8fafc;
     }
     .glass-panel {
-      background: rgba(15, 23, 42, 0.85);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.6);
+      background: rgba(13, 20, 36, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
     }
     .text-gold-gradient {
-      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
     .btn-gold {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
       color: #090d16;
       font-weight: 800;
     }
-    .compact-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      transition: all 0.2s ease;
+    .btn-gold:hover { filter: brightness(1.06); }
+    .work-card {
+      background: linear-gradient(160deg, rgba(17, 25, 44, 0.96), rgba(10, 15, 28, 0.94));
+      border: 1px solid rgba(51, 65, 85, 0.72);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .compact-card:hover { border-color: rgba(56, 189, 248, 0.55); }
-    .compact-admin-card {
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.09), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      transition: all 0.2s ease;
+    .work-card:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      box-shadow: 0 10px 26px -10px rgba(2, 132, 199, 0.28);
     }
-    .compact-manager-card {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      transition: all 0.2s ease;
+    .work-card-admin {
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.11), rgba(12, 18, 32, 0.96));
+      border: 1px solid rgba(245, 158, 11, 0.38);
     }
-    .compact-deadline-card {
-      background: linear-gradient(145deg, rgba(244, 63, 94, 0.14), rgba(15, 23, 42, 0.96));
-      border: 1px solid rgba(244, 63, 94, 0.45);
-      transition: all 0.2s ease;
+    .work-card-admin:hover { border-color: rgba(251, 191, 36, 0.75); }
+    .work-card-manager {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.09), rgba(12, 18, 32, 0.96));
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
+    .work-card-manager:hover { border-color: rgba(52, 211, 153, 0.7); }
+    .work-card-deadline {
+      background: linear-gradient(160deg, rgba(244, 63, 94, 0.16), rgba(17, 16, 30, 0.97));
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      box-shadow: 0 8px 24px -12px rgba(244, 63, 94, 0.45);
+    }
+    .work-card-deadline:hover { border-color: rgba(251, 113, 133, 0.85); }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .sortable-ghost {
@@ -65,7 +73,7 @@
     .sortable-drag {
       opacity: 0.98 !important;
       transform: scale(1.02) rotate(1deg);
-      box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.75), 0 0 0 2px #fbbf24 !important;
+      box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.8), 0 0 0 2px #fbbf24 !important;
       z-index: 9999 !important;
     }
     .drag-handle { touch-action: none; }
@@ -79,36 +87,38 @@
     .bell-ringing { animation: ringBell 1.5s infinite ease-in-out; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500 selection:text-slate-900 pb-10">
+<body class="antialiased selection:bg-amber-500 selection:text-slate-900 pb-12">
 
-  <!-- THANH HEADER 1 DÒNG -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+  <!-- THANH HEADER -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shadow-amber-500/20 text-slate-950 text-sm">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 text-sm">
           <i class="fa-solid fa-crown"></i>
         </div>
         <div class="truncate">
-          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 WORKSPACE HUB</h1>
-          <p class="text-[11px] text-slate-400 truncate">Không Gian Tài Nguyên & Hỗ Trợ Công Việc</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 WORKSPACE HUB</h1>
+            <span id="roleBadgeHeader" class="hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700">NHÂN VIÊN</span>
+          </div>
+          <p class="text-[11px] text-slate-400 truncate">Trung Tâm Điều Hành & Tài Nguyên Siêu Thị 7266</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button id="btnRefreshData" onclick="syncServerData(true)" title="Làm mới dữ liệu từ Google Sheet" class="w-8 h-8 rounded-xl bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center justify-center transition cursor-pointer">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="btnRefreshData" onclick="syncServerData(true)" title="Đồng bộ dữ liệu mới nhất" class="w-8 h-8 rounded-xl bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-300 flex items-center justify-center transition cursor-pointer">
           <i id="refreshIcon" class="fa-solid fa-arrows-rotate text-xs text-sky-400"></i>
         </button>
 
-        <!-- Nút Quản lý danh sách hẹn giờ -->
-        <button id="btnNotifyCenter" onclick="openNotifyManagerModal()" title="Danh sách lịch nhắc việc đã hẹn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer relative">
+        <button id="btnNotifyCenter" onclick="openNotifyManagerModal()" title="Danh sách lịch nhắc việc & Deadline" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer relative">
           <i class="fa-solid fa-bell text-amber-400"></i>
           <span class="hidden sm:inline">Lịch nhắc</span>
           <span id="activeNotifyBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">0</span>
         </button>
 
-        <button id="btnOpenAddModal" onclick="openFormModal()" class="hidden btn-gold px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow cursor-pointer">
+        <button id="btnOpenAddModal" onclick="openFormModal()" class="hidden btn-gold px-3 sm:px-4 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-md cursor-pointer">
           <i class="fa-solid fa-plus"></i>
-          <span>Thêm</span>
+          <span>Thêm Link</span>
         </button>
 
         <button id="btnAuthAction" onclick="handleAuthClick()" class="px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
@@ -120,10 +130,10 @@
   </header>
 
   <!-- NỘI DUNG CHÍNH -->
-  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5">
+  <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5">
 
-    <!-- BANNER CÂU TRUYỀN ĐỘNG LỰC TẬP THỂ 7266 (36 CÂU) -->
-    <div onclick="nextQuote()" title="Chạm để đổi câu truyền cảm hứng khác" class="mb-4 bg-gradient-to-r from-sky-500/15 via-slate-900 to-amber-500/15 border border-amber-500/35 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer hover:border-amber-400/70 transition">
+    <!-- BANNER ĐỘNG LỰC -->
+    <div onclick="nextQuote()" title="Chạm để đổi câu truyền cảm hứng khác" class="mb-4 bg-gradient-to-r from-sky-500/12 via-slate-900/95 to-amber-500/12 border border-amber-500/30 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer hover:border-amber-400/60 transition">
       <div class="flex items-center gap-2.5 min-w-0">
         <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 text-xs">
           <i class="fa-solid fa-fire"></i>
@@ -133,59 +143,115 @@
       <i class="fa-solid fa-shuffle text-xs text-slate-400 shrink-0"></i>
     </div>
 
-    <!-- Thanh Tìm Kiếm & Tab Danh Mục -->
-    <div class="glass-panel rounded-2xl p-2.5 sm:p-3.5 mb-5 space-y-2.5">
-      <div class="relative">
-        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-        <input type="text" id="searchInput" onkeyup="filterLinks()" placeholder="Tìm nhanh biểu mẫu, link công việc..." 
-          class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-500 transition">
+    <!-- THANH 4 CHỈ SỐ TỔNG QUAN TRỰC QUAN (BẤM ĐỂ LỌC NHANH) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-4">
+      <button onclick="quickFilterMode('ALL')" id="kpiCardAll" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-sky-400/60 transition cursor-pointer flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase text-slate-400">Tổng Tài Nguyên</p>
+          <p id="kpiTotalCount" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">0</p>
+        </div>
+        <div class="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-400 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+      </button>
+
+      <button onclick="quickFilterMode('DEADLINE_ONLY')" id="kpiCardDeadline" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-rose-400/60 transition cursor-pointer flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase text-rose-300">Việc Có Deadline</p>
+          <p id="kpiDeadlineCount" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-0.5">0</p>
+        </div>
+        <div class="w-8 h-8 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-stopwatch"></i>
+        </div>
+      </button>
+
+      <button onclick="quickFilterMode('MANAGER_ONLY')" id="kpiCardManager" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-emerald-400/60 transition cursor-pointer flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase text-emerald-300">Khu Vực Quản Lý</p>
+          <p id="kpiManagerCount" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0</p>
+        </div>
+        <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+      </button>
+
+      <button onclick="openNotifyManagerModal()" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-amber-400/60 transition cursor-pointer flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-bold uppercase text-amber-300">Chuông Nhắc Việc</p>
+          <p id="kpiNotifyCount" class="text-lg sm:text-xl font-extrabold text-amber-400 mt-0.5">0</p>
+        </div>
+        <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-bell"></i>
+        </div>
+      </button>
+    </div>
+
+    <!-- THANH TÌM KIẾM & DANH MỤC HIỂN THỊ ĐẦY ĐỦ -->
+    <div class="glass-panel rounded-2xl p-3 sm:p-4 mb-6 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="searchInput" onkeyup="filterLinks()" placeholder="Tìm nhanh tên link, biểu mẫu, ghi chú công việc..." 
+            class="w-full bg-slate-900/95 border border-slate-700/80 rounded-xl pl-9 pr-8 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-500 transition">
+          <button id="btnClearSearch" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs cursor-pointer">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
       </div>
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5" id="categoryFilterBar"></div>
+
+      <!-- Các nút Danh mục tự xuống dòng trên PC để hiện 100% không bị cắt chữ -->
+      <div class="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pt-0.5" id="categoryFilterBar"></div>
     </div>
 
     <!-- KHU VỰC 3 (CHỈ ADMIN) -->
-    <section id="adminVaultSection" class="hidden mb-7">
-      <div class="flex items-center justify-between mb-2.5 px-1">
+    <section id="adminVaultSection" class="hidden mb-8">
+      <div class="flex items-center justify-between mb-3 px-1">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-amber-400 text-sm"></i>
+          <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
           <h2 class="text-xs sm:text-sm font-extrabold text-amber-400 uppercase tracking-wider">Quản Lý Câu Trả Lời Google Biểu Mẫu (Chỉ Admin)</h2>
-          <span class="drag-hint-badge hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300/80 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
-            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả để sắp xếp
+          <span class="drag-hint-badge hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300/85 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-full">
+            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả sắp xếp
           </span>
         </div>
-        <span id="adminCountBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
+        <span id="adminCountBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
       </div>
-      <div id="adminLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      <div id="adminLinksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- KHU VỰC 2 (QUẢN LÝ & ADMIN) -->
-    <section id="managerVaultSection" class="hidden mb-7">
-      <div class="flex items-center justify-between mb-2.5 px-1">
+    <section id="managerVaultSection" class="hidden mb-8">
+      <div class="flex items-center justify-between mb-3 px-1">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-user-tie text-emerald-400 text-sm"></i>
+          <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-user-tie"></i>
+          </span>
           <h2 class="text-xs sm:text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Khu Vực Quản Lý (Công Việc Chung Tỉnh & Vùng)</h2>
-          <span class="drag-hint-badge hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300/80 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
-            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả để sắp xếp
+          <span class="drag-hint-badge hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300/85 bg-amber-500/10 border border-amber-500/25 px-2 py-0.5 rounded-full">
+            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả sắp xếp
           </span>
         </div>
-        <span id="managerCountBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0</span>
+        <span id="managerCountBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0</span>
       </div>
-      <div id="managerLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      <div id="managerLinksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
     </section>
 
     <!-- KHU VỰC 1 (CÔNG KHAI) -->
     <section id="publicWorkspaceSection">
-      <div class="flex items-center justify-between mb-2.5 px-1">
+      <div class="flex items-center justify-between mb-3 px-1">
         <div class="flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-sky-400 text-sm"></i>
+          <span class="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-layer-group"></i>
+          </span>
           <h2 class="text-xs sm:text-sm font-extrabold text-slate-200 uppercase tracking-wider">Không Gian Làm Việc Chung</h2>
           <span class="drag-hint-badge hidden items-center gap-1 text-[10px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full">
-            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả để sắp xếp
+            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả sắp xếp
           </span>
         </div>
-        <span id="publicCountBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">0</span>
+        <span id="publicCountBadge" class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">0</span>
       </div>
-      <div id="publicLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+      <div id="publicLinksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
         <div class="col-span-full text-center py-10 text-slate-400 text-xs">
           <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1.5"></i> Đang đồng bộ danh sách link...
         </div>
@@ -194,7 +260,7 @@
 
   </main>
 
-  <!-- MODAL HẸN GIỜ THÔNG BÁO (NOTIFY) CHO TỪNG CÔNG VIỆC -->
+  <!-- MODAL HẸN GIỜ THÔNG BÁO NHANH CHO TỪNG THẺ -->
   <div id="notifyModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="glass-panel border-t sm:border border-amber-500/40 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -230,6 +296,7 @@
           <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1.5">Chọn nhanh khung giờ vàng:</label>
           <div class="flex flex-wrap gap-1.5">
             <button type="button" onclick="quickSetTime('11:30')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer">11:30 (Giữa ca)</button>
+            <button type="button" onclick="quickSetTime('15:00')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer">15:00 (Đầu chiều)</button>
             <button type="button" onclick="quickSetTime('17:30')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 border border-amber-500/40 cursor-pointer">17:30 (Trước 18h)</button>
             <button type="button" onclick="quickSetTime('21:00')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer">21:00 (Cuối ca)</button>
           </div>
@@ -268,7 +335,7 @@
   <div id="notifyManagerModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="glass-panel border-t sm:border border-amber-500/40 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-        <h3 class="text-base font-extrabold text-gold-gradient"><i class="fa-solid fa-clock mr-1.5"></i>Lịch Nhắc Việc Đang Bật</h3>
+        <h3 class="text-base font-extrabold text-gold-gradient"><i class="fa-solid fa-clock mr-1.5"></i>Lịch Nhắc Việc & Deadline</h3>
         <button onclick="closeNotifyManagerModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -277,11 +344,16 @@
     </div>
   </div>
 
-  <!-- MODAL THÊM / SỬA LINK -->
+  <!-- MODAL THÊM / SỬA LINK (TÍCH HỢP CHỌN NHANH DANH MỤC & CÀI DEADLINE GIỜ + THÔNG BÁO) -->
   <div id="linkFormModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-panel border-t sm:border border-amber-500/30 rounded-t-3xl sm:rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+    <div class="glass-panel border-t sm:border border-amber-500/35 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-gold-gradient">Thêm Liên Kết Mới</h3>
+        <div class="flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs">
+            <i class="fa-solid fa-link"></i>
+          </span>
+          <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-gold-gradient">Thêm Liên Kết Mới</h3>
+        </div>
         <button onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
           <i class="fa-solid fa-xmark"></i>
         </button>
@@ -301,16 +373,17 @@
           </p>
         </div>
 
+        <!-- DANH MỤC ĐỒNG BỘ GIAO DIỆN TỐI (KHÔNG DÙNG DATALIST TRẮNG) -->
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Danh mục / Nhóm việc *</label>
-          <input type="text" id="itemDanhMuc" list="existingCategoriesList" required placeholder="Chọn có sẵn hoặc gõ danh mục mới..."
+          <input type="text" id="itemDanhMuc" required autocomplete="off" placeholder="Bấm chọn nhanh bên dưới hoặc gõ tên danh mục mới..."
             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-          <datalist id="existingCategoriesList"></datalist>
+          <div id="categoryQuickPicks" class="flex flex-wrap gap-1.5 mt-2"></div>
         </div>
 
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Tiêu đề hiển thị *</label>
-          <input type="text" id="itemTieuDe" required placeholder="VD: Link báo cáo tuần Vùng"
+          <input type="text" id="itemTieuDe" required placeholder="VD: Kiểm kê vùng ngày 14/12"
             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
         </div>
 
@@ -320,16 +393,54 @@
             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
         </div>
 
+        <!-- KHỐI CÀI DEADLINE GIỜ & THÔNG BÁO ĐỒNG BỘ GOOGLE SHEET -->
+        <div class="bg-slate-900/90 border border-rose-500/30 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold uppercase text-rose-300 flex items-center gap-1.5">
+              <i class="fa-solid fa-stopwatch text-rose-400"></i> Cài Deadline Giờ & Tự Động Thông Báo
+            </span>
+            <button type="button" onclick="clearFormDeadline()" class="text-[10px] font-semibold text-slate-400 hover:text-rose-300 cursor-pointer">
+              Xóa giờ hạn
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">Giờ hạn chót</label>
+              <input type="time" id="itemDeadlineTime" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-amber-300 focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">Tần suất / Ngày</label>
+              <select id="itemDeadlineMode" onchange="toggleFormDeadlineDate()" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none">
+                <option value="ONCE">Theo ngày cụ thể</option>
+                <option value="DAILY">Lặp hằng ngày</option>
+              </select>
+            </div>
+            <div id="formDeadlineDateWrap">
+              <label class="block text-[10px] font-bold text-slate-400 mb-1">Ngày hạn chót</label>
+              <input type="date" id="itemDeadlineDate" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-amber-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <span class="text-[10px] text-slate-400 mr-1">Chọn nhanh:</span>
+            <button type="button" onclick="setFormQuickDeadline('11:30')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 border border-slate-700 cursor-pointer">11:30</button>
+            <button type="button" onclick="setFormQuickDeadline('15:00')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 border border-slate-700 cursor-pointer">15:00</button>
+            <button type="button" onclick="setFormQuickDeadline('17:30')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-rose-500/20 text-[10px] font-bold text-amber-300 border border-amber-500/40 cursor-pointer">17:30</button>
+            <button type="button" onclick="setFormQuickDeadline('21:00')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[10px] font-bold text-slate-200 border border-slate-700 cursor-pointer">21:00</button>
+          </div>
+        </div>
+
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Ghi chú giải thích ngắn gọn</label>
-          <textarea id="itemGhiChu" rows="2" placeholder="Hướng dẫn cách điền hoặc thời hạn hoàn tất..."
+          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Ghi chú hướng dẫn công việc</label>
+          <textarea id="itemGhiChu" rows="2" placeholder="VD: Hoàn tất nhập xong báo cáo ĐCNB trước 17h30..."
             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
         </div>
 
         <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
           <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Hủy</button>
           <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg cursor-pointer">
-            <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu Lại
+            <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu & Đồng Bộ
           </button>
         </div>
       </form>
@@ -337,10 +448,8 @@
   </div>
 
   <script>
-    // LINK API GOOGLE APPS SCRIPT CHÍNH THỨC CỦA SIÊU THỊ 7266
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwQaT0sf6CfCMFGwOQP0W060-pjsLww5i52O6NPRnzhuf-gENzlDoRTWI1GAPDC_cLYWw/exec";
 
-    // 36 CÂU TRUYỀN ĐỘNG LỰC CHUYÊN BIỆT CHO TẬP THỂ 7266
     const MOTIVATION_QUOTES = [
       "“Tập thể 7266 – Nơi không có người bình thường, chỉ có những chiến binh đang đánh thức phiên bản rực rỡ nhất của chính mình!”",
       "“Tại 7266, chúng ta không chỉ bán điện máy – chúng ta mang tiện nghi và niềm vui đến từng mái ấm Hòa Hiệp!”",
@@ -382,6 +491,7 @@
 
     let ALL_LINKS = [];
     let CURRENT_CATEGORY = 'ALL';
+    let QUICK_FILTER = 'ALL'; // ALL | DEADLINE_ONLY | MANAGER_ONLY
     let AUTH_STATE = {
       role: 'PUBLIC',
       email: localStorage.getItem('7266_auth_email') || '',
@@ -398,6 +508,93 @@
     let adminSortable = null;
     let currentQuoteIdx = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
     let isAlertOpen = false;
+
+    // GIẢI MÃ & MÃ HÓA DEADLINE TRONG GHI CHÚ ĐỂ ĐỒNG BỘ QUA GOOGLE SHEET
+    function parseDeadlineFromGhiChu(rawGhiChu) {
+      const text = String(rawGhiChu || '').trim();
+      const match = text.match(/^⏰\s*(\d{2}:\d{2})\s*\((Hằng ngày|\d{2}\/\d{2}\/\d{4})\)(?:\s*•\s*(.*))?$/);
+      if (!match) {
+        return { hasDeadline: false, time: '', mode: 'ONCE', dateIso: '', dateDisplay: '', cleanNote: text };
+      }
+      const time = match[1];
+      const dateToken = match[2];
+      const cleanNote = (match[3] || '').trim();
+      if (dateToken === 'Hằng ngày') {
+        return { hasDeadline: true, time, mode: 'DAILY', dateIso: '', dateDisplay: 'Hằng ngày', cleanNote };
+      }
+      const parts = dateToken.split('/');
+      const dateIso = parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : '';
+      return { hasDeadline: true, time, mode: 'ONCE', dateIso, dateDisplay: dateToken, cleanNote };
+    }
+
+    function buildGhiChuWithDeadline(timeVal, modeVal, dateIsoVal, plainNote) {
+      const note = String(plainNote || '').trim();
+      if (!timeVal) return note;
+      let dateLabel = 'Hằng ngày';
+      if (modeVal !== 'DAILY' && dateIsoVal) {
+        dateLabel = dateIsoVal.split('-').reverse().join('/');
+      }
+      return note ? `⏰ ${timeVal} (${dateLabel}) • ${note}` : `⏰ ${timeVal} (${dateLabel})`;
+    }
+
+    function syncServerDeadlinesToNotifyMap() {
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      let changed = false;
+
+      ALL_LINKS.forEach(item => {
+        const dl = parseDeadlineFromGhiChu(item.ghiChu);
+        if (dl.hasDeadline) {
+          const targetDate = dl.mode === 'DAILY' ? todayIso : (dl.dateIso || todayIso);
+          const existing = NOTIFY_MAP[item.id];
+          if (!existing || existing.fromServer) {
+            NOTIFY_MAP[item.id] = {
+              id: item.id,
+              title: item.tieuDe,
+              url: item.url,
+              date: targetDate,
+              time: dl.time,
+              repeat: dl.mode,
+              note: dl.cleanNote,
+              lastTriggeredKey: existing ? existing.lastTriggeredKey : '',
+              fromServer: true
+            };
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) {
+        localStorage.setItem('7266_notify_schedules', JSON.stringify(NOTIFY_MAP));
+      }
+      updateNotifyHeaderBadge();
+    }
+
+    function getDeadlineCountdownText(dl) {
+      if (!dl.hasDeadline) return '';
+      const now = new Date();
+      const [hh, mm] = dl.time.split(':').map(Number);
+      let target = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+
+      if (dl.mode === 'ONCE' && dl.dateIso) {
+        const [y, m, d] = dl.dateIso.split('-').map(Number);
+        target = new Date(y, m - 1, d, hh, mm, 0);
+      }
+
+      const diffMins = Math.round((target - now) / 60000);
+      if (dl.mode === 'DAILY') {
+        if (diffMins > 60) return `Còn ${Math.floor(diffMins / 60)}g${diffMins % 60 > 0 ? (diffMins % 60) + 'p' : ''}`;
+        if (diffMins > 0) return `Còn ${diffMins} phút`;
+        if (diffMins >= -30) return `Đang đến hạn`;
+        return `Hằng ngày`;
+      } else {
+        if (diffMins > 1440) return `${dl.dateDisplay}`;
+        if (diffMins > 60) return `Còn ${Math.floor(diffMins / 60)}g${diffMins % 60 > 0 ? (diffMins % 60) + 'p' : ''}`;
+        if (diffMins > 0) return `Gấp • Còn ${diffMins}p`;
+        if (diffMins >= -60) return `Đang đến hạn`;
+        return `Quá hạn (${dl.dateDisplay})`;
+      }
+    }
 
     function showRandomQuote() {
       const el = document.getElementById('dailyQuoteText');
@@ -443,6 +640,8 @@
     function updateNotifyHeaderBadge() {
       const count = Object.keys(NOTIFY_MAP).length;
       const badge = document.getElementById('activeNotifyBadge');
+      const kpiNotify = document.getElementById('kpiNotifyCount');
+      if (kpiNotify) kpiNotify.textContent = count;
       if (count > 0) {
         badge.textContent = count;
         badge.classList.remove('hidden');
@@ -456,20 +655,17 @@
       if (!item) return;
 
       requestBrowserNotificationPermission();
-
+      const dl = parseDeadlineFromGhiChu(item.ghiChu);
       const existing = NOTIFY_MAP[linkId];
       const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const defaultDate = `${yyyy}-${mm}-${dd}`;
+      const defaultDate = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
       document.getElementById('notifyLinkId').value = item.id;
       document.getElementById('notifyLinkTitle').textContent = item.tieuDe;
-      document.getElementById('notifyDate').value = existing ? existing.date : defaultDate;
-      document.getElementById('notifyTime').value = existing ? existing.time : '17:30';
-      document.getElementById('notifyRepeat').value = existing ? existing.repeat : 'ONCE';
-      document.getElementById('notifyNote').value = existing ? (existing.note || '') : (item.ghiChu || '');
+      document.getElementById('notifyDate').value = existing ? existing.date : (dl.dateIso || defaultDate);
+      document.getElementById('notifyTime').value = existing ? existing.time : (dl.time || '17:30');
+      document.getElementById('notifyRepeat').value = existing ? existing.repeat : (dl.mode || 'ONCE');
+      document.getElementById('notifyNote').value = existing ? (existing.note || '') : dl.cleanNote;
 
       const btnRemove = document.getElementById('btnRemoveNotify');
       if (existing) btnRemove.classList.remove('hidden');
@@ -500,7 +696,8 @@
         time: timeVal,
         repeat: repeatVal,
         note: noteVal,
-        lastTriggeredKey: ''
+        lastTriggeredKey: '',
+        fromServer: false
       };
 
       persistNotifyMap();
@@ -549,7 +746,7 @@
       const list = Object.values(NOTIFY_MAP);
       const container = document.getElementById('notifyManagerList');
       if (list.length === 0) {
-        container.innerHTML = `<p class="text-center py-6 text-xs text-slate-400">Chưa có lịch nhắc việc nào. Bấm nút <span class="text-amber-400 font-bold">Notify</span> trên thẻ công việc để đặt giờ nhé!</p>`;
+        container.innerHTML = `<p class="text-center py-6 text-xs text-slate-400">Chưa có lịch nhắc việc nào. Bấm <span class="text-amber-400 font-bold">+ Thêm Link</span> hoặc nút <span class="text-amber-400 font-bold">Hẹn giờ</span> trên thẻ công việc để đặt giờ nhé!</p>`;
         return;
       }
       container.innerHTML = list.map(n => {
@@ -575,14 +772,8 @@
       if (isAlertOpen) return;
 
       const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const todayStr = `${yyyy}-${mm}-${dd}`;
-
-      const hh = String(now.getHours()).padStart(2, '0');
-      const min = String(now.getMinutes()).padStart(2, '0');
-      const currentTimeStr = `${hh}:${min}`;
+      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const currentTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
       const triggerKey = `${todayStr}_${currentTimeStr}`;
 
       const ids = Object.keys(NOTIFY_MAP);
@@ -611,7 +802,7 @@
 
       if ('Notification' in window && Notification.permission === 'granted') {
         try {
-          const sysNotif = new Notification(`⏰ ĐẾN GIỜ HOÀN TẤT: ${n.title}`, {
+          const sysNotif = new Notification(`⏰ ĐẾN GIỜ DEADLINE: ${n.title}`, {
             body: n.note || "Đã đến giờ hẹn! Bấm để mở link hoàn tất công việc ngay.",
             tag: n.id
           });
@@ -620,10 +811,10 @@
       }
 
       Swal.fire({
-        title: '<span class="text-amber-400 font-extrabold text-lg"><i class="fa-solid fa-bell bell-ringing mr-2"></i>NHẮC HOÀN TẤT CÔNG VIỆC!</span>',
+        title: '<span class="text-amber-400 font-extrabold text-lg"><i class="fa-solid fa-bell bell-ringing mr-2"></i>NHẮC DEADLINE CÔNG VIỆC!</span>',
         html: `
           <div class="text-left bg-slate-900 border border-amber-500/40 rounded-xl p-3.5 mt-2 space-y-1.5">
-            <p class="text-xs font-bold uppercase text-sky-400">Hạng mục đến hạn (${n.time}):</p>
+            <p class="text-xs font-bold uppercase text-rose-400">Hạng mục đến hạn (${n.time}):</p>
             <p class="text-base font-extrabold text-white leading-snug">${n.title}</p>
             ${n.note ? `<p class="text-xs text-amber-200 pt-1"><i class="fa-solid fa-circle-info mr-1"></i>${n.note}</p>` : ''}
           </div>
@@ -663,7 +854,6 @@
       });
     }
 
-    // KẾT NỐI API SIÊU TỐC (GET CHO TẢI CÔNG KHAI + POST CHO QUẢN TRỊ)
     async function callGasApi(payload) {
       if (payload.action === "getPublic") {
         const resGet = await fetch(GAS_API_URL + "?action=getPublic&t=" + Date.now());
@@ -689,12 +879,15 @@
           if (res && res.success) {
             ALL_LINKS = res.data || [];
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            syncServerDeadlinesToNotifyMap();
             setUserRole(res.role, res.email, AUTH_STATE.pin);
           } else {
             clearSavedAuth();
             const pubRes = await callGasApi({ action: "getPublic" });
             ALL_LINKS = pubRes.data || [];
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            syncServerDeadlinesToNotifyMap();
+            updateKpiStats();
             renderCategoryPills();
             filterLinks();
           }
@@ -702,6 +895,8 @@
           const pubRes = await callGasApi({ action: "getPublic" });
           ALL_LINKS = pubRes.data || [];
           localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+          syncServerDeadlinesToNotifyMap();
+          updateKpiStats();
           renderCategoryPills();
           filterLinks();
         }
@@ -714,7 +909,7 @@
           document.getElementById('publicLinksGrid').innerHTML = `
             <div class="col-span-full text-center py-8 px-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs space-y-2">
               <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Không thể tải dữ liệu từ máy chủ Google!</p>
-              <p class="text-[11px] text-slate-400">Vui lòng kiểm tra lại kết nối mạng và bấm nút làm mới ở góc trên.</p>
+              <p class="text-[11px] text-slate-400">Vui lòng kiểm tra kết nối mạng và bấm nút làm mới ở góc trên.</p>
             </div>
           `;
         }
@@ -727,11 +922,14 @@
       showRandomQuote();
       updateNotifyHeaderBadge();
       setInterval(checkScheduledNotifications, 5000);
+      setInterval(filterLinks, 60000); // Cập nhật đếm ngược mỗi phút
 
       const cachedLocal = localStorage.getItem('7266_cached_links');
       if (cachedLocal) {
         try {
           ALL_LINKS = JSON.parse(cachedLocal);
+          syncServerDeadlinesToNotifyMap();
+          updateKpiStats();
           renderCategoryPills();
           filterLinks();
         } catch (e) {}
@@ -740,6 +938,28 @@
       await syncServerData(false);
     });
 
+    function updateKpiStats() {
+      const total = ALL_LINKS.length;
+      const deadlineCount = ALL_LINKS.filter(i => {
+        const isCatDl = String(i.danhMuc || '').toUpperCase().includes('DEADLINE');
+        const dl = parseDeadlineFromGhiChu(i.ghiChu);
+        return isCatDl || dl.hasDeadline;
+      }).length;
+      const managerCount = ALL_LINKS.filter(i => i.phanLoai === 'MANAGER').length;
+
+      document.getElementById('kpiTotalCount').textContent = total;
+      document.getElementById('kpiDeadlineCount').textContent = deadlineCount;
+      document.getElementById('kpiManagerCount').textContent = managerCount;
+      updateNotifyHeaderBadge();
+    }
+
+    function quickFilterMode(mode) {
+      QUICK_FILTER = mode;
+      CURRENT_CATEGORY = 'ALL';
+      renderCategoryPills();
+      filterLinks();
+    }
+
     function setUserRole(role, email, pin) {
       AUTH_STATE.role = role || 'PUBLIC';
       AUTH_STATE.email = email || '';
@@ -747,28 +967,37 @@
 
       const btnAdd = document.getElementById('btnOpenAddModal');
       const authBtnText = document.getElementById('authBtnText');
+      const roleBadgeHeader = document.getElementById('roleBadgeHeader');
       const adminSection = document.getElementById('adminVaultSection');
       const managerSection = document.getElementById('managerVaultSection');
 
       if (role === 'ADMIN') {
         btnAdd.classList.remove('hidden');
         authBtnText.innerHTML = `<span class="text-amber-400">Thoát Admin</span>`;
+        roleBadgeHeader.textContent = 'ADMIN 7266';
+        roleBadgeHeader.className = 'hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40';
         adminSection.classList.remove('hidden');
         managerSection.classList.remove('hidden');
       } else if (role === 'MANAGER') {
         btnAdd.classList.remove('hidden');
         authBtnText.innerHTML = `<span class="text-emerald-400">Thoát QL</span>`;
+        roleBadgeHeader.textContent = 'QUẢN LÝ';
+        roleBadgeHeader.className = 'hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
         adminSection.classList.add('hidden');
         managerSection.classList.remove('hidden');
       } else {
         btnAdd.classList.add('hidden');
         authBtnText.textContent = 'Đăng nhập';
+        roleBadgeHeader.textContent = 'NHÂN VIÊN';
+        roleBadgeHeader.className = 'hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
         adminSection.classList.add('hidden');
         managerSection.classList.add('hidden');
         ALL_LINKS = ALL_LINKS.filter(i => i.phanLoai === 'PUBLIC');
       }
 
       CURRENT_CATEGORY = 'ALL';
+      QUICK_FILTER = 'ALL';
+      updateKpiStats();
       renderCategoryPills();
       filterLinks();
     }
@@ -836,6 +1065,7 @@
             localStorage.setItem('7266_auth_pin', pin.trim());
             ALL_LINKS = res.data || [];
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            syncServerDeadlinesToNotifyMap();
             const welcomeTitle = res.role === 'ADMIN' ? 'Chào mừng Ông Chủ (Admin)!' : 'Đã mở quyền Quản Lý!';
             Swal.fire({ icon: 'success', title: welcomeTitle, timer: 950, showConfirmButton: false, background: '#0f172a', color: '#fff' });
             setUserRole(res.role, email.trim(), pin.trim());
@@ -854,33 +1084,38 @@
       const categories = ['ALL', ...Object.keys(counts)];
       const bar = document.getElementById('categoryFilterBar');
       bar.innerHTML = categories.map(cat => {
-        const isActive = cat === CURRENT_CATEGORY;
+        const isActive = cat === CURRENT_CATEGORY && QUICK_FILTER === 'ALL';
         const countNum = cat === 'ALL' ? ALL_LINKS.length : counts[cat];
         const label = cat === 'ALL' ? `Tất cả (${countNum})` : `${cat} (${countNum})`;
         const cls = isActive 
-          ? 'bg-amber-500 text-slate-950 font-bold shadow-sm' 
-          : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 font-medium border border-slate-700/60';
+          ? 'bg-amber-500 text-slate-950 font-extrabold shadow-sm' 
+          : 'bg-slate-800/95 text-slate-300 hover:bg-slate-700 font-semibold border border-slate-700/70';
         return `<button onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs whitespace-nowrap transition cursor-pointer ${cls}">${label}</button>`;
       }).join('');
-
-      // Cập nhật danh sách gợi ý danh mục trong Form Thêm/Sửa
-      const datalist = document.getElementById('existingCategoriesList');
-      if (datalist) {
-        datalist.innerHTML = Object.keys(counts).map(c => `<option value="${c.replace(/"/g, '&quot;')}">`).join('');
-      }
     }
 
     function setCategoryFilter(cat) {
+      QUICK_FILTER = 'ALL';
       CURRENT_CATEGORY = cat;
       renderCategoryPills();
       filterLinks();
     }
 
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterLinks();
+    }
+
     function filterLinks() {
-      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+      const inputEl = document.getElementById('searchInput');
+      const keyword = inputEl.value.toLowerCase().trim();
+      const clearBtn = document.getElementById('btnClearSearch');
+      if (keyword) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
       const isAdmin = AUTH_STATE.role === 'ADMIN';
       const isManagerOrAdmin = AUTH_STATE.role === 'ADMIN' || AUTH_STATE.role === 'MANAGER';
-      const canDrag = isAdmin && CURRENT_CATEGORY === 'ALL' && keyword === '';
+      const canDrag = isAdmin && CURRENT_CATEGORY === 'ALL' && QUICK_FILTER === 'ALL' && keyword === '';
 
       document.querySelectorAll('.drag-hint-badge').forEach(el => {
         if (canDrag) { el.classList.remove('hidden'); el.classList.add('inline-flex'); }
@@ -888,6 +1123,12 @@
       });
 
       const filtered = ALL_LINKS.filter(item => {
+        const dl = parseDeadlineFromGhiChu(item.ghiChu);
+        const isDead = String(item.danhMuc || '').toUpperCase().includes('DEADLINE') || dl.hasDeadline;
+
+        if (QUICK_FILTER === 'DEADLINE_ONLY' && !isDead) return false;
+        if (QUICK_FILTER === 'MANAGER_ONLY' && item.phanLoai !== 'MANAGER') return false;
+
         const matchCat = CURRENT_CATEGORY === 'ALL' || item.danhMuc === CURRENT_CATEGORY;
         const matchKey = !keyword || 
           item.tieuDe.toLowerCase().includes(keyword) || 
@@ -897,11 +1138,10 @@
       });
 
       const publicItems = filtered.filter(i => i.phanLoai === 'PUBLIC');
-      // Tự động đẩy mục DEADLINE lên đầu khu vực Quản lý
       const managerItems = filtered.filter(i => i.phanLoai === 'MANAGER').sort((a, b) => {
-        const aDead = String(a.danhMuc || '').toUpperCase().includes('DEADLINE') ? 0 : 1;
-        const bDead = String(b.danhMuc || '').toUpperCase().includes('DEADLINE') ? 0 : 1;
-        return aDead - bDead;
+        const aDl = parseDeadlineFromGhiChu(a.ghiChu).hasDeadline || String(a.danhMuc || '').toUpperCase().includes('DEADLINE') ? 0 : 1;
+        const bDl = parseDeadlineFromGhiChu(b.ghiChu).hasDeadline || String(b.danhMuc || '').toUpperCase().includes('DEADLINE') ? 0 : 1;
+        return aDl - bDl;
       });
       const adminItems = filtered.filter(i => i.phanLoai === 'ADMIN');
 
@@ -910,19 +1150,19 @@
       document.getElementById('adminCountBadge').textContent = `${adminItems.length} link`;
 
       document.getElementById('publicLinksGrid').innerHTML = publicItems.length 
-        ? publicItems.map(item => createCompactCardHTML(item, 'PUBLIC', canDrag)).join('')
+        ? publicItems.map(item => createWorkCardHTML(item, 'PUBLIC', canDrag)).join('')
         : `<div class="col-span-full text-center py-8 text-slate-500 text-xs">Chưa có liên kết nào trong mục này.</div>`;
 
       if (isManagerOrAdmin) {
         document.getElementById('managerLinksGrid').innerHTML = managerItems.length 
-          ? managerItems.map(item => createCompactCardHTML(item, 'MANAGER', canDrag)).join('')
-          : `<div class="col-span-full text-center py-6 text-emerald-400/70 text-xs border border-dashed border-emerald-500/25 rounded-xl">Chưa có link trong Khu vực Quản lý. Bấm "+ Thêm" ở góc trên để thêm mới.</div>`;
+          ? managerItems.map(item => createWorkCardHTML(item, 'MANAGER', canDrag)).join('')
+          : `<div class="col-span-full text-center py-6 text-emerald-400/70 text-xs border border-dashed border-emerald-500/25 rounded-xl">Chưa có link trong Khu vực Quản lý. Bấm "+ Thêm Link" ở góc trên để thêm mới.</div>`;
       }
 
       if (isAdmin) {
         document.getElementById('adminLinksGrid').innerHTML = adminItems.length 
-          ? adminItems.map(item => createCompactCardHTML(item, 'ADMIN', canDrag)).join('')
-          : `<div class="col-span-full text-center py-6 text-amber-500/70 text-xs border border-dashed border-amber-500/25 rounded-xl">Chưa có link quản lý câu trả lời Biểu mẫu. Bấm "+ Thêm" ở góc trên để tạo.</div>`;
+          ? adminItems.map(item => createWorkCardHTML(item, 'ADMIN', canDrag)).join('')
+          : `<div class="col-span-full text-center py-6 text-amber-500/70 text-xs border border-dashed border-amber-500/25 rounded-xl">Chưa có link quản lý câu trả lời Biểu mẫu. Bấm "+ Thêm Link" ở góc trên để tạo.</div>`;
       }
 
       initDragAndDrop(canDrag);
@@ -979,76 +1219,84 @@
       }
     }
 
-    function createCompactCardHTML(item, sectionType, canDrag) {
-      let cardClass = 'compact-card';
-      let tagClass = 'text-sky-400 bg-sky-500/15 border-sky-500/30';
+    function createWorkCardHTML(item, sectionType, canDrag) {
+      const dl = parseDeadlineFromGhiChu(item.ghiChu);
+      const isDeadline = String(item.danhMuc || '').toUpperCase().includes('DEADLINE') || dl.hasDeadline;
+
+      let cardClass = 'work-card';
+      let tagClass = 'text-sky-300 bg-sky-500/15 border-sky-500/30';
       let openBtnClass = 'bg-sky-500 hover:bg-sky-400 text-slate-950';
 
-      const isDeadline = String(item.danhMuc || '').toUpperCase().includes('DEADLINE');
-
       if (sectionType === 'ADMIN') {
-        cardClass = 'compact-admin-card';
-        tagClass = 'text-amber-400 bg-amber-500/15 border-amber-500/30';
+        cardClass = 'work-card-admin';
+        tagClass = 'text-amber-300 bg-amber-500/15 border-amber-500/35';
         openBtnClass = 'btn-gold';
+      } else if (isDeadline) {
+        cardClass = 'work-card-deadline';
+        tagClass = 'text-rose-200 bg-rose-500/25 border-rose-500/45';
+        openBtnClass = 'bg-rose-500 hover:bg-rose-400 text-white';
       } else if (sectionType === 'MANAGER') {
-        if (isDeadline) {
-          cardClass = 'compact-deadline-card';
-          tagClass = 'text-rose-300 bg-rose-500/20 border-rose-500/40';
-          openBtnClass = 'bg-rose-500 hover:bg-rose-400 text-white';
-        } else {
-          cardClass = 'compact-manager-card';
-          tagClass = 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30';
-          openBtnClass = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950';
-        }
+        cardClass = 'work-card-manager';
+        tagClass = 'text-emerald-300 bg-emerald-500/15 border-emerald-500/35';
+        openBtnClass = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950';
       }
 
       const scheduled = NOTIFY_MAP[item.id];
+      const displayTime = scheduled ? scheduled.time : (dl.hasDeadline ? dl.time : '');
+      const countdownTxt = dl.hasDeadline ? getDeadlineCountdownText(dl) : '';
+
+      const deadlineBadgeHTML = displayTime ? `
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">
+          <i class="fa-solid fa-clock text-[9px] text-amber-400"></i>
+          <span>${displayTime}${countdownTxt ? ` • ${countdownTxt}` : ''}</span>
+        </span>
+      ` : '';
+
       const notifyBtnClass = scheduled
-        ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold'
-        : 'bg-slate-800 hover:bg-slate-700 border-slate-700/70 text-slate-300 font-medium';
-      const notifyBtnLabel = scheduled ? `${scheduled.time}` : 'Notify';
+        ? 'bg-amber-500/20 border-amber-400/70 text-amber-300 font-bold'
+        : 'bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-slate-300 font-medium';
 
       const dragHandleHTML = canDrag ? `
-        <div title="Nắm kéo để đổi vị trí" class="drag-handle w-6 h-10 shrink-0 rounded-lg bg-slate-800/80 hover:bg-amber-500/20 text-slate-400 hover:text-amber-400 border border-slate-700/70 flex items-center justify-center cursor-grab active:cursor-grabbing transition">
-          <i class="fa-solid fa-grip-vertical text-xs"></i>
+        <div title="Nắm kéo để đổi vị trí" class="drag-handle w-6 h-6 shrink-0 rounded-md bg-slate-800/90 hover:bg-amber-500/20 text-slate-400 hover:text-amber-400 border border-slate-700/80 flex items-center justify-center cursor-grab active:cursor-grabbing transition">
+          <i class="fa-solid fa-grip-vertical text-[10px]"></i>
         </div>
       ` : '';
       
       const adminTools = (AUTH_STATE.role === 'ADMIN') ? `
-        <div class="flex items-center gap-1 ml-auto">
-          <button onclick='editItem(${JSON.stringify(item).replace(/'/g, "&#39;")})' title="Sửa" class="w-6 h-6 rounded-md bg-slate-800/90 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition cursor-pointer">
+        <div class="flex items-center gap-1 ml-auto shrink-0">
+          <button onclick='editItem(${JSON.stringify(item).replace(/'/g, "&#39;")})' title="Sửa link & cài Deadline" class="w-6 h-6 rounded-md bg-slate-800/95 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition cursor-pointer">
             <i class="fa-solid fa-pen text-[10px]"></i>
           </button>
-          <button onclick="deleteItem('${item.id}')" title="Xóa" class="w-6 h-6 rounded-md bg-slate-800/90 hover:bg-rose-500 hover:text-white text-slate-300 flex items-center justify-center transition cursor-pointer">
+          <button onclick="deleteItem('${item.id}')" title="Xóa" class="w-6 h-6 rounded-md bg-slate-800/95 hover:bg-rose-500 hover:text-white text-slate-300 flex items-center justify-center transition cursor-pointer">
             <i class="fa-solid fa-trash text-[10px]"></i>
           </button>
         </div>
       ` : '';
 
       return `
-        <div data-id="${item.id}" class="${cardClass} rounded-xl p-3 flex items-center justify-between gap-2.5">
-          ${dragHandleHTML}
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide border ${tagClass} truncate max-w-[180px]">${item.danhMuc}</span>
+        <div data-id="${item.id}" class="${cardClass} rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-1.5 mb-2 flex-wrap">
+              ${dragHandleHTML}
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide border ${tagClass} truncate max-w-[150px]">${item.danhMuc}</span>
+              ${deadlineBadgeHTML}
               ${adminTools}
             </div>
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-bold text-white hover:text-amber-300 transition leading-snug line-clamp-2">${item.tieuDe}</a>
-            ${item.ghiChu ? `<p class="text-[11px] text-slate-400 mt-1 leading-tight line-clamp-2"><i class="fa-solid fa-circle-info text-amber-400/80 mr-1 text-[10px]"></i>${item.ghiChu}</p>` : ''}
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-extrabold text-white hover:text-amber-300 transition leading-snug line-clamp-2">${item.tieuDe}</a>
+            ${dl.cleanNote ? `<p class="text-[11px] text-slate-300/85 mt-1.5 leading-relaxed line-clamp-2"><i class="fa-solid fa-circle-info text-amber-400/85 mr-1 text-[10px]"></i>${dl.cleanNote}</p>` : ''}
           </div>
-          <div class="flex flex-col items-end gap-1.5 shrink-0">
-            <div class="flex items-center gap-1.5">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-bold ${openBtnClass} shadow flex items-center gap-1 whitespace-nowrap">
-                <span>Mở</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="copyLink('${item.url}')" title="Sao chép link" class="px-2.5 py-2 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/70 flex items-center justify-center cursor-pointer">
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-            <button onclick="openNotifyModal('${item.id}')" title="Hẹn ngày giờ nhắc việc" class="w-full px-2.5 py-1 rounded-lg text-[11px] border ${notifyBtnClass} flex items-center justify-center gap-1 cursor-pointer transition">
+
+          <div class="flex items-center gap-1.5 pt-2.5 border-t border-slate-800/80">
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-extrabold ${openBtnClass} shadow flex items-center justify-center gap-1.5 transition">
+              <span>Mở liên kết</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+            <button onclick="openNotifyModal('${item.id}')" title="Hẹn giờ nhắc việc" class="px-2.5 py-1.5 rounded-xl text-[11px] border ${notifyBtnClass} flex items-center justify-center gap-1 cursor-pointer transition shrink-0">
               <i class="fa-solid fa-bell text-[10px] ${scheduled ? 'text-amber-400' : ''}"></i>
-              <span>${notifyBtnLabel}</span>
+              <span>${scheduled ? scheduled.time : 'Hẹn giờ'}</span>
+            </button>
+            <button onclick="copyLink('${item.url}')" title="Sao chép đường dẫn" class="w-8 h-8 rounded-xl text-xs bg-slate-800/95 hover:bg-slate-700 text-slate-300 border border-slate-700/80 flex items-center justify-center cursor-pointer shrink-0">
+              <i class="fa-regular fa-copy"></i>
             </button>
           </div>
         </div>
@@ -1057,7 +1305,52 @@
 
     function copyLink(url) {
       navigator.clipboard.writeText(url);
-      Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã sao chép link!', showConfirmButton: false, timer: 1200, background: '#0f172a', color: '#fff' });
+      Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã sao chép đường dẫn!', showConfirmButton: false, timer: 1200, background: '#0f172a', color: '#fff' });
+    }
+
+    function renderFormCategoryPicks(selectedCat = '') {
+      const cats = [...new Set(ALL_LINKS.map(i => i.danhMuc).filter(Boolean))];
+      const container = document.getElementById('categoryQuickPicks');
+      if (!container) return;
+      if (cats.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+      container.innerHTML = cats.map(c => {
+        const isSelected = c === selectedCat;
+        const cls = isSelected
+          ? 'bg-amber-500 text-slate-950 font-extrabold border-amber-400'
+          : 'bg-slate-800/95 hover:bg-slate-700 text-slate-200 border-slate-700';
+        return `<button type="button" onclick="pickFormCategory('${c.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] border transition cursor-pointer ${cls}">${c}</button>`;
+      }).join('');
+    }
+
+    function pickFormCategory(cat) {
+      document.getElementById('itemDanhMuc').value = cat;
+      renderFormCategoryPicks(cat);
+    }
+
+    function toggleFormDeadlineDate() {
+      const mode = document.getElementById('itemDeadlineMode').value;
+      const dateWrap = document.getElementById('formDeadlineDateWrap');
+      if (mode === 'DAILY') dateWrap.classList.add('opacity-40', 'pointer-events-none');
+      else dateWrap.classList.remove('opacity-40', 'pointer-events-none');
+    }
+
+    function setFormQuickDeadline(timeStr) {
+      document.getElementById('itemDeadlineTime').value = timeStr;
+      const dateEl = document.getElementById('itemDeadlineDate');
+      if (!dateEl.value) {
+        const now = new Date();
+        dateEl.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      }
+    }
+
+    function clearFormDeadline() {
+      document.getElementById('itemDeadlineTime').value = '';
+      document.getElementById('itemDeadlineDate').value = '';
+      document.getElementById('itemDeadlineMode').value = 'ONCE';
+      toggleFormDeadlineDate();
     }
 
     function openFormModal(item = null) {
@@ -1066,7 +1359,7 @@
 
       document.getElementById('linkForm').reset();
       document.getElementById('itemId').value = item ? item.id : '';
-      document.getElementById('modalTitle').textContent = item ? 'Cập Nhật Liên Kết' : 'Thêm Liên Kết Mới';
+      document.getElementById('modalTitle').textContent = item ? 'Cập Nhật Liên Kết & Deadline' : 'Thêm Liên Kết Mới';
 
       const selectRole = document.getElementById('itemPhanLoai');
       const managerHint = document.getElementById('managerRoleHint');
@@ -1080,12 +1373,28 @@
         managerHint.classList.add('hidden');
         selectRole.value = item ? item.phanLoai : 'PUBLIC';
       }
+
+      const now = new Date();
+      const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      document.getElementById('itemDeadlineDate').value = todayIso;
+      document.getElementById('itemDeadlineMode').value = 'ONCE';
+      toggleFormDeadlineDate();
       
       if (item) {
         document.getElementById('itemDanhMuc').value = item.danhMuc;
         document.getElementById('itemTieuDe').value = item.tieuDe;
         document.getElementById('itemUrl').value = item.url;
-        document.getElementById('itemGhiChu').value = item.ghiChu;
+        const dl = parseDeadlineFromGhiChu(item.ghiChu);
+        document.getElementById('itemGhiChu').value = dl.cleanNote;
+        if (dl.hasDeadline) {
+          document.getElementById('itemDeadlineTime').value = dl.time;
+          document.getElementById('itemDeadlineMode').value = dl.mode;
+          if (dl.dateIso) document.getElementById('itemDeadlineDate').value = dl.dateIso;
+          toggleFormDeadlineDate();
+        }
+        renderFormCategoryPicks(item.danhMuc);
+      } else {
+        renderFormCategoryPicks('');
       }
       document.getElementById('linkFormModal').classList.remove('hidden');
     }
@@ -1095,26 +1404,37 @@
 
     async function submitLinkForm(e) {
       e.preventDefault();
+      const dlTime = document.getElementById('itemDeadlineTime').value;
+      const dlMode = document.getElementById('itemDeadlineMode').value;
+      const dlDate = document.getElementById('itemDeadlineDate').value;
+      const plainNote = document.getElementById('itemGhiChu').value.trim();
+
+      const combinedGhiChu = buildGhiChuWithDeadline(dlTime, dlMode, dlDate, plainNote);
+
       const payload = {
         id: document.getElementById('itemId').value,
         phanLoai: AUTH_STATE.role === 'MANAGER' ? 'MANAGER' : document.getElementById('itemPhanLoai').value,
         danhMuc: document.getElementById('itemDanhMuc').value.trim(),
         tieuDe: document.getElementById('itemTieuDe').value.trim(),
         url: document.getElementById('itemUrl').value.trim(),
-        ghiChu: document.getElementById('itemGhiChu').value.trim()
+        ghiChu: combinedGhiChu
       };
 
-      Swal.fire({ title: 'Đang lưu...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+      if (dlTime) requestBrowserNotificationPermission();
+
+      Swal.fire({ title: 'Đang lưu & đồng bộ...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
       try {
         const res = await callGasApi({ action: "save", email: AUTH_STATE.email, pin: AUTH_STATE.pin, item: payload });
         closeFormModal();
         if (res && res.data) {
           ALL_LINKS = res.data;
           localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+          syncServerDeadlinesToNotifyMap();
         }
+        updateKpiStats();
         renderCategoryPills();
         filterLinks();
-        Swal.fire({ icon: 'success', title: 'Đã lưu!', timer: 900, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+        Swal.fire({ icon: 'success', title: dlTime ? `Đã lưu & đặt nhắc ${dlTime}!` : 'Đã lưu!', timer: 1000, showConfirmButton: false, background: '#0f172a', color: '#fff' });
       } catch (err) {
         Swal.fire({ icon: 'error', title: 'Lỗi lưu dữ liệu', text: err.message, background: '#0f172a', color: '#fff' });
       }
@@ -1135,6 +1455,11 @@
             ALL_LINKS = out.data;
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
           }
+          if (NOTIFY_MAP[id]) {
+            delete NOTIFY_MAP[id];
+            localStorage.setItem('7266_notify_schedules', JSON.stringify(NOTIFY_MAP));
+          }
+          updateKpiStats();
           renderCategoryPills();
           filterLinks();
           Swal.fire({ icon: 'success', title: 'Đã xóa!', timer: 800, showConfirmButton: false, background: '#0f172a', color: '#fff' });
