@@ -1,0 +1,17 @@
+{
+  "name": "7266 WORKSPACE HUB",
+  "short_name": "7266 Hub",
+  "description": "Không Gian Tài Nguyên & Điều Hành Công Việc Điện Máy XANH 7266",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#090e1a",
+  "theme_color": "#090e1a",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
