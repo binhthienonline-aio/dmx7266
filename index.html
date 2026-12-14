@@ -1,1120 +1,1763 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>7266 WORKSPACE HUB | Ngôi Nhà Chung</title>
-  <link rel="icon" type="image/png" href="./icon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon.png">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="7266 HUB">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.2/Sortable.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>7266 WORKSPACE - Tài Nguyên & Hỗ Trợ Công Việc</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+    :root {
+      --bg-main: #090e1a;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --bg-input: #0d1424;
+      --border-subtle: rgba(148, 163, 184, 0.14);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --sky: #0ea5e9;
+      --sky-soft: rgba(14, 165, 233, 0.14);
+      --purple: #ec4899;
+      --purple-soft: rgba(236, 72, 153, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: #060911;
-      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top center, #131d36 0%, var(--bg-main) 55%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 64px;
+      line-height: 1.45;
     }
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.85);
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* TOP HEADER */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(17, 24, 39, 0.86);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(51, 65, 85, 0.6);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
     }
-    .text-gold-gradient {
-      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
-    .btn-gold {
-      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-      color: #090d16;
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090e1a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
     }
-    .compact-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.8));
-      border: 1px solid rgba(51, 65, 85, 0.7);
-      transition: all 0.2s ease;
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fbbf24;
     }
-    .compact-card:hover { border-color: rgba(56, 189, 248, 0.55); }
-    .compact-admin-card {
-      background: linear-gradient(145deg, rgba(245, 158, 11, 0.09), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      transition: all 0.2s ease;
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
     }
-    .compact-manager-card {
-      background: linear-gradient(145deg, rgba(16, 185, 129, 0.08), rgba(15, 23, 42, 0.95));
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      transition: all 0.2s ease;
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .sortable-ghost {
-      opacity: 0.35;
-      border: 2px dashed #fbbf24 !important;
-      background: rgba(251, 191, 36, 0.08) !important;
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
-    .sortable-drag {
-      opacity: 0.98 !important;
-      transform: scale(1.02) rotate(1deg);
-      box-shadow: 0 18px 35px -8px rgba(0, 0, 0, 0.75), 0 0 0 2px #fbbf24 !important;
-      z-index: 9999 !important;
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-dark {
+      background: #1e293b;
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.2);
     }
-    .drag-handle { touch-action: none; }
-    @keyframes ringBell {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(18deg); }
-      40% { transform: rotate(-16deg); }
-      60% { transform: rotate(12deg); }
-      80% { transform: rotate(-10deg); }
+    .btn-dark:hover { background: #273549; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      color: #090e1a;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
     }
-    .bell-ringing { animation: ringBell 1.5s infinite ease-in-out; }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #042f2e;
+    }
+
+    .btn-sky {
+      background: var(--sky);
+      color: #082f49;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .badge-count {
+      background: var(--danger);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    /* QUOTE BANNER */
+    .quote-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(16, 185, 129, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      cursor: pointer;
+    }
+    .quote-text {
+      font-size: 13px;
+      font-style: italic;
+      color: #fde68a;
+      font-weight: 500;
+    }
+
+    /* NOTIFICATION PERMISSION BAR */
+    .notif-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.16));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .notif-banner.show { display: flex; }
+
+    /* SEARCH & CATEGORY FILTER */
+    .filter-box {
+      background: rgba(17, 24, 39, 0.72);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .cat-pills::-webkit-scrollbar { display: none; }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #1e293b;
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+    .pill.active {
+      background: var(--gold);
+      color: #090e1a;
+      border-color: var(--gold);
+    }
+
+    /* SECTION HEADERS */
+    .section-wrap {
+      margin-bottom: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .section-hint {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      font-weight: 600;
+    }
+
+    .section-count {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    /* ROLE FILTER TABS FOR SHARED WORKSPACE */
+    .role-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .role-tab {
+      flex: 1;
+      min-width: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      background: #1e293b;
+      color: var(--text-secondary);
+      transition: all 0.16s;
+    }
+    .role-tab[data-role="ALL_FILTER"].active { background: #334155; color: #fff; border-color: #64748b; }
+    .role-tab[data-role="ALL"].active { background: var(--emerald-soft); color: #34d399; border-color: var(--emerald); }
+    .role-tab[data-role="ĐMX"].active { background: var(--sky-soft); color: #38bdf8; border-color: var(--sky); }
+    .role-tab[data-role="LEAD"].active { background: var(--gold-soft); color: #fbbf24; border-color: var(--gold); }
+    .role-tab[data-role="PGs"].active { background: var(--purple-soft); color: #f472b6; border-color: var(--purple); }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .container { padding: 12px; }
+    }
+
+    .link-card {
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left-width: 4px;
+      border-radius: 13px;
+      padding: 12px 14px;
+      transition: transform 0.16s, background 0.16s, box-shadow 0.16s;
+    }
+
+    .link-card:hover {
+      background: var(--bg-card-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+    }
+
+    /* Role & Section Left Border Colors */
+    .link-card.zone-admin { border-left-color: var(--gold); }
+    .link-card.zone-manager { border-left-color: var(--emerald); }
+    .link-card.role-ALL { border-left-color: #10b981; }
+    .link-card.role-DMX { border-left-color: #0ea5e9; }
+    .link-card.role-LEAD { border-left-color: #f59e0b; }
+    .link-card.role-PGS { border-left-color: #ec4899; }
+
+    /* Urgent Deadline Highlight */
+    .link-card.has-deadline {
+      border-color: rgba(239, 68, 68, 0.45);
+      border-left: 5px solid #ef4444;
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.24), var(--bg-card));
+    }
+    .link-card.has-deadline.overdue {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.4), 0 8px 22px rgba(239, 68, 68, 0.2);
+    }
+
+    .card-left {
+      display: flex;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .drag-handle {
+      color: var(--text-muted);
+      cursor: grab;
+      padding-top: 2px;
+      user-select: none;
+      font-size: 14px;
+    }
+
+    .card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cat-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+    }
+    .zone-admin .cat-tag { background: var(--gold-soft); color: #fbbf24; }
+    .zone-manager .cat-tag { background: var(--emerald-soft); color: #34d399; }
+
+    /* Distinct Role Badges */
+    .role-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+    .role-badge.ALL { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .role-badge.DMX { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.4); }
+    .role-badge.LEAD { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+    .role-badge.PGS { background: rgba(236, 72, 153, 0.22); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.45); }
+
+    .deadline-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+    .deadline-badge.overdue {
+      background: #ef4444;
+      color: #fff;
+      animation: pulseBadge 1.6s infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .card-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      word-break: break-word;
+    }
+
+    .card-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .card-top-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: #1e293b;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .icon-btn:hover { color: #fff; background: #334155; }
+    .icon-btn.pinned { color: #fbbf24; border-color: rgba(245, 158, 11, 0.4); }
+
+    .open-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .zone-admin .open-btn { background: var(--gold); color: #090e1a; }
+    .zone-manager .open-btn { background: var(--emerald); color: #042f2e; }
+    .zone-public .open-btn { background: var(--sky); color: #082f49; }
+
+    .notify-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #1e293b;
+      color: var(--text-secondary);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      cursor: pointer;
+    }
+    .notify-chip.active {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    /* MODALS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #111827;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fbbf24;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .form-control:focus { border-color: var(--gold); }
+
+    .role-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .role-option {
+      padding: 9px 6px;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #0b1120;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .role-option.selected[data-val="ALL"] { background: var(--emerald-soft); color: #34d399; border-color: var(--emerald); }
+    .role-option.selected[data-val="ĐMX"] { background: var(--sky-soft); color: #38bdf8; border-color: var(--sky); }
+    .role-option.selected[data-val="LEAD"] { background: var(--gold-soft); color: #fbbf24; border-color: var(--gold); }
+    .role-option.selected[data-val="PGs"] { background: var(--purple-soft); color: #f472b6; border-color: var(--purple); }
+
+    .deadline-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .preset-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+      background: #1e293b;
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      cursor: pointer;
+    }
+    .preset-chip:hover { border-color: var(--danger); color: #fca5a5; }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease;
+      z-index: 2000;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500 selection:text-slate-900 pb-10">
-
-  <!-- THANH HEADER 1 DÒNG -->
-  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80">
-    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-md shadow-amber-500/20 text-slate-950 text-sm">
-          <i class="fa-solid fa-crown"></i>
-        </div>
-        <div class="truncate">
-          <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 WORKSPACE HUB</h1>
-          <p class="text-[11px] text-slate-400 truncate">Không Gian Tài Nguyên & Hỗ Trợ Công Việc</p>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <span id="syncIndicator" class="hidden text-[11px] text-amber-400 items-center gap-1 mr-1">
-          <i class="fa-solid fa-circle-notch fa-spin"></i>
-        </span>
-
-        <!-- Nút Quản lý danh sách hẹn giờ -->
-        <button id="btnNotifyCenter" onclick="openNotifyManagerModal()" title="Danh sách lịch nhắc việc đã hẹn" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer relative">
-          <i class="fa-solid fa-bell text-amber-400"></i>
-          <span class="hidden sm:inline">Lịch nhắc</span>
-          <span id="activeNotifyBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">0</span>
-        </button>
-
-        <button id="btnOpenAddModal" onclick="openFormModal()" class="hidden btn-gold px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow cursor-pointer">
-          <i class="fa-solid fa-plus"></i>
-          <span>Thêm</span>
-        </button>
-
-        <button id="btnAuthAction" onclick="handleAuthClick()" class="px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/95 hover:bg-slate-700 border border-slate-700 text-slate-200 flex items-center gap-1.5 transition cursor-pointer">
-          <i class="fa-solid fa-key text-amber-400"></i>
-          <span id="authBtnText">Đăng nhập</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- NỘI DUNG CHÍNH -->
-  <main class="max-w-5xl mx-auto px-3 sm:px-6 pt-3.5 sm:pt-5">
-
-    <!-- BANNER CÂU TRUYỀN ĐỘNG LỰC TẬP THỂ 7266 (36 CÂU) -->
-    <div onclick="nextQuote()" title="Chạm để đổi câu truyền cảm hứng khác" class="mb-4 bg-gradient-to-r from-sky-500/15 via-slate-900 to-amber-500/15 border border-amber-500/35 rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5 cursor-pointer hover:border-amber-400/70 transition">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center shrink-0 text-xs">
-          <i class="fa-solid fa-fire"></i>
-        </span>
-        <p id="dailyQuoteText" class="text-xs sm:text-[13px] font-bold text-amber-100 leading-snug italic"></p>
-      </div>
-      <i class="fa-solid fa-shuffle text-xs text-slate-400 shrink-0"></i>
-    </div>
-
-    <!-- Thanh Tìm Kiếm & Tab Danh Mục -->
-    <div class="glass-panel rounded-2xl p-2.5 sm:p-3.5 mb-5 space-y-2.5">
-      <div class="relative">
-        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-        <input type="text" id="searchInput" onkeyup="filterLinks()" placeholder="Tìm nhanh biểu mẫu, link công việc..." 
-          class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-500 transition">
-      </div>
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5" id="categoryFilterBar"></div>
-    </div>
-
-    <!-- KHU VỰC 3 (CHỈ ADMIN) -->
-    <section id="adminVaultSection" class="hidden mb-7">
-      <div class="flex items-center justify-between mb-2.5 px-1">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-shield-halved text-amber-400 text-sm"></i>
-          <h2 class="text-xs sm:text-sm font-extrabold text-amber-400 uppercase tracking-wider">Quản Lý Câu Trả Lời Google Biểu Mẫu (Chỉ Admin)</h2>
-          <span class="drag-hint-badge hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300/80 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
-            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả để sắp xếp
-          </span>
-        </div>
-        <span id="adminCountBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">0</span>
-      </div>
-      <div id="adminLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
-    </section>
-
-    <!-- KHU VỰC 2 (QUẢN LÝ & ADMIN) -->
-    <section id="managerVaultSection" class="hidden mb-7">
-      <div class="flex items-center justify-between mb-2.5 px-1">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-user-tie text-emerald-400 text-sm"></i>
-          <h2 class="text-xs sm:text-sm font-extrabold text-emerald-400 uppercase tracking-wider">Khu Vực Quản Lý (Công Việc Chung Tỉnh & Vùng)</h2>
-          <span class="drag-hint-badge hidden sm:inline-flex items-center gap-1 text-[10px] font-semibold text-amber-300/80 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
-            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả để sắp xếp
-          </span>
-        </div>
-        <span id="managerCountBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">0</span>
-      </div>
-      <div id="managerLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
-    </section>
-
-    <!-- KHU VỰC 1 (CÔNG KHAI) -->
-    <section id="publicWorkspaceSection">
-      <div class="flex items-center justify-between mb-2.5 px-1">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-layer-group text-sky-400 text-sm"></i>
-          <h2 class="text-xs sm:text-sm font-extrabold text-slate-200 uppercase tracking-wider">Không Gian Làm Việc Chung</h2>
-          <span class="drag-hint-badge hidden items-center gap-1 text-[10px] font-semibold text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full">
-            <i class="fa-solid fa-up-down-left-right"></i> Kéo thả để sắp xếp
-          </span>
-        </div>
-        <span id="publicCountBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-800 text-slate-300 border border-slate-700">0</span>
-      </div>
-      <div id="publicLinksGrid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-        <div class="col-span-full text-center py-10 text-slate-400 text-xs">
-          <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1.5"></i> Đang đồng bộ danh sách link...
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL HẸN GIỜ THÔNG BÁO (NOTIFY) CHO TỪNG CÔNG VIỆC -->
-  <div id="notifyModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-panel border-t sm:border border-amber-500/40 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-        <div class="flex items-center gap-2">
-          <i class="fa-solid fa-bell text-amber-400"></i>
-          <h3 class="text-base font-extrabold text-gold-gradient">Đặt Lịch Nhắc Công Việc</h3>
-        </div>
-        <button onclick="closeNotifyModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <form id="notifyForm" onsubmit="saveNotifySchedule(event)" class="space-y-3.5">
-        <input type="hidden" id="notifyLinkId">
-
-        <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3">
-          <p class="text-[10px] font-bold uppercase text-sky-400 mb-0.5">Công việc cần nhắc:</p>
-          <p id="notifyLinkTitle" class="text-sm font-bold text-white leading-snug"></p>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Ngày nhắc *</label>
-            <input type="date" id="notifyDate" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Giờ nhắc *</label>
-            <input type="time" id="notifyTime" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-amber-300 font-bold focus:border-amber-500 focus:outline-none">
-          </div>
-        </div>
-
+<body>
+  <div class="container">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">👑</div>
         <div>
-          <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1.5">Chọn nhanh khung giờ vàng:</label>
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="quickSetTime('11:30')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer">11:30 (Giữa ca)</button>
-            <button type="button" onclick="quickSetTime('17:30')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-amber-300 border border-amber-500/40 cursor-pointer">17:30 (Trước 18h)</button>
-            <button type="button" onclick="quickSetTime('21:00')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-slate-200 border border-slate-700 cursor-pointer">21:00 (Cuối ca)</button>
+          <div class="brand-title">7266 WORKSPACE HUB</div>
+          <div class="brand-sub">Không Gian Tài Nguyên &amp; Điều Hành Thông Minh</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-dark" onclick="openReminderModal()">
+          🔔 Lịch nhắc <span class="badge-count" id="reminderCount">0</span>
+        </button>
+        <button class="btn btn-gold" id="btnAddLink" onclick="openLinkModal()">
+          ➕ Thêm
+        </button>
+        <button class="btn btn-dark" id="btnAuth" onclick="toggleAdminAuth()">
+          🔑 Admin
+        </button>
+      </div>
+    </header>
+
+    <!-- CHROME WEB NOTIFICATION STATUS BANNER -->
+    <div class="notif-banner" id="notifBanner">
+      <div>
+        <strong>📲 Nhận thông báo nhắc việc trên Chrome (Điện thoại &amp; Laptop):</strong>
+        <span style="color:#cbd5e1;">Bật quyền thông báo để không trễ giờ chốt số &amp; Deadline.</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-sky" onclick="requestChromeNotifications()">🔔 Bật thông báo ngay</button>
+        <button class="btn btn-dark" onclick="dismissNotifBanner()">Để sau</button>
+      </div>
+    </div>
+
+    <!-- MOTIVATIONAL QUOTE BANNER -->
+    <div class="quote-bar" onclick="nextQuote()" title="Chạm để đổi câu truyền cảm hứng">
+      <div class="quote-text" id="quoteDisplay">“Người bán hàng giỏi nói về tính năng sản phẩm; chiến binh bán hàng 7266 giúp khách nhìn thấy cuộc sống tiện nghi hơn sau khi mua!”</div>
+      <span style="font-size:14px; color:#fbbf24;">🔀</span>
+    </div>
+
+    <!-- SEARCH & CATEGORY PILLS -->
+    <div class="filter-box">
+      <div class="search-row">
+        <input type="text" class="search-input" id="searchInput" placeholder="🔍 Tìm nhanh biểu mẫu, link công việc, nhóm (ALL, ĐMX, LEAD, PGs)..." oninput="renderAll()" />
+        <button class="btn btn-dark" onclick="loadLinks(true)" title="Làm mới dữ liệu">🔄</button>
+      </div>
+      <div class="cat-pills" id="categoryPills"></div>
+    </div>
+
+    <!-- SECTION 1: ADMIN ONLY -->
+    <section class="section-wrap hidden" id="secAdmin">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-title" style="color:#fbbf24;">🛡️ QUẢN LÝ BIỂU MẪU &amp; HỆ THỐNG (CHỈ ADMIN)</span>
+          <span class="section-hint">✨ Kéo thả để sắp xếp</span>
+        </div>
+        <span class="section-count" id="countAdmin" style="background:var(--gold-soft); color:#fbbf24;">0 link</span>
+      </div>
+      <div class="cards-grid" id="gridAdmin"></div>
+    </section>
+
+    <!-- SECTION 2: 2 QUẢN LÝ (AUTO-SORT DEADLINES TO TOP) -->
+    <section class="section-wrap hidden" id="secManager">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-title" style="color:#34d399;">👔 KHU VỰC QUẢN LÝ (2 QUẢN LÝ — VIỆC DEADLINE TỰ ĐỘNG XẾP LÊN ĐẦU)</span>
+          <span class="section-hint">🔥 Ưu tiên việc gấp</span>
+        </div>
+        <span class="section-count" id="countManager" style="background:var(--emerald-soft); color:#34d399;">0 link</span>
+      </div>
+      <div class="cards-grid" id="gridManager"></div>
+    </section>
+
+    <!-- SECTION 3: KHÔNG GIAN LÀM VIỆC CHUNG (ALL / ĐMX / LEAD / PGs) -->
+    <section class="section-wrap" id="secPublic">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="section-title" style="color:#38bdf8;">🌐 KHÔNG GIAN LÀM VIỆC CHUNG</span>
+          <span class="section-hint">Phân tách rõ nhóm nhân viên</span>
+        </div>
+        <span class="section-count" id="countPublic" style="background:var(--sky-soft); color:#38bdf8;">0 link</span>
+      </div>
+
+      <!-- ROLE DIFFERENTIATION TABS -->
+      <div class="role-tabs" id="roleTabs">
+        <button class="role-tab active" data-role="ALL_FILTER" onclick="setRoleFilter('ALL_FILTER')">📋 Tất cả (<span id="rcAllTotal">0</span>)</button>
+        <button class="role-tab" data-role="ALL" onclick="setRoleFilter('ALL')">🌐 ALL (<span id="rcALL">0</span>)</button>
+        <button class="role-tab" data-role="ĐMX" onclick="setRoleFilter('ĐMX')">🔵 ĐMX (<span id="rcDMX">0</span>)</button>
+        <button class="role-tab" data-role="LEAD" onclick="setRoleFilter('LEAD')">👑 LEAD (<span id="rcLEAD">0</span>)</button>
+        <button class="role-tab" data-role="PGs" onclick="setRoleFilter('PGs')">🌸 PGs (<span id="rcPGS">0</span>)</button>
+      </div>
+
+      <div class="cards-grid" id="gridPublic"></div>
+    </section>
+  </div>
+
+  <!-- MODAL: THÊM / SỬA LIÊN KẾT -->
+  <div class="modal-backdrop" id="linkModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="linkModalTitle">Thêm Liên Kết Mới</div>
+        <button class="icon-btn" onclick="closeLinkModal()">✕</button>
+      </div>
+
+      <input type="hidden" id="editLinkId" />
+
+      <div class="form-group">
+        <label class="form-label">Phân Vùng Hiển Thị *</label>
+        <select class="form-control" id="inpZone" onchange="onZoneChange()">
+          <option value="PUBLIC">🌐 Không gian làm việc chung (Tất cả nhân viên cùng xem)</option>
+          <option value="MANAGER">👔 Khu vực Quản Lý (2 Quản Lý — Hỗ trợ Deadline gấp)</option>
+          <option value="ADMIN">🛡️ Chỉ Admin (Quản lý câu trả lời &amp; hệ thống)</option>
+        </select>
+      </div>
+
+      <!-- NHÓM NHÂN VIÊN (CHỈ HIỆN KHI CHỌN KHÔNG GIAN LÀM VIỆC CHUNG) -->
+      <div class="form-group" id="groupRoleBox">
+        <label class="form-label">Nhóm Nhân Viên Áp Dụng (Tạo nhận diện rõ ràng) *</label>
+        <div class="role-selector-grid">
+          <div class="role-option selected" data-val="ALL" onclick="selectRoleOption('ALL')">🌐 ALL</div>
+          <div class="role-option" data-val="ĐMX" onclick="selectRoleOption('ĐMX')">🔵 ĐMX</div>
+          <div class="role-option" data-val="LEAD" onclick="selectRoleOption('LEAD')">👑 LEAD</div>
+          <div class="role-option" data-val="PGs" onclick="selectRoleOption('PGs')">🌸 PGs</div>
+        </div>
+      </div>
+
+      <!-- DANH MỤC DROPDOWN + NÚT THÊM MỚI TRÊN CÙNG -->
+      <div class="form-group">
+        <label class="form-label">Danh Mục / Nhóm Việc *</label>
+        <select class="form-control" id="selCategory" onchange="onCategorySelectChange()">
+          <!-- Populated dynamically with "+ Thêm mới" at the very top -->
+        </select>
+        <input type="text" class="form-control hidden" id="inpNewCategory" style="margin-top:8px;" placeholder="✍️ Nhập tên Danh mục / Nhóm việc mới (VD: BÁO CÁO TUẦN)..." />
+      </div>
+
+      <!-- CỘT DEADLINE CHO VIỆC GẤP (TỰ ĐỘNG ĐẨY LÊN ĐẦU KHU QUẢN LÝ) -->
+      <div class="form-group" id="groupDeadlineBox">
+        <label class="form-label">⏳ Deadline Việc Gấp (Tự động xếp lên đầu khu Quản Lý &amp; nhắc lịch)</label>
+        <div style="display:flex; gap:8px;">
+          <input type="datetime-local" class="form-control" id="inpDeadline" />
+          <button type="button" class="btn btn-dark" onclick="document.getElementById('inpDeadline').value=''">Xóa</button>
+        </div>
+        <div class="deadline-presets">
+          <span class="preset-chip" onclick="setDeadlinePreset(0, 17, 30)">🔥 Hôm nay 17:30</span>
+          <span class="preset-chip" onclick="setDeadlinePreset(0, 20, 0)">🌙 Hôm nay 20:00</span>
+          <span class="preset-chip" onclick="setDeadlinePreset(1, 10, 0)">☀️ Mai 10:00</span>
+          <span class="preset-chip" onclick="setDeadlinePreset(1, 17, 0)">📅 Mai 17:00</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tiêu Đề Hiển Thị *</label>
+        <input type="text" class="form-control" id="inpTitle" placeholder="VD: BÁO CÁO KIỂM KÊ VÙNG NGÀY 15/12" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Đường Dẫn (URL) *</label>
+        <input type="url" class="form-control" id="inpUrl" placeholder="https://docs.google.com/..." />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Ghi Chú Giải Thích Ngắn Gọn (Hỗ trợ copy mật khẩu nhanh)</label>
+        <textarea class="form-control" id="inpNote" rows="2" placeholder="Hướng dẫn cách điền, mật khẩu hoặc lưu ý..."></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" onclick="closeLinkModal()">Hủy</button>
+        <button class="btn btn-gold" id="btnSaveLink" onclick="saveLink()">💾 Lưu Lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LỊCH NHẮC THÔNG BÁO CHROME (ĐIỆN THOẠI & LAPTOP) -->
+  <div class="modal-backdrop" id="reminderModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">🔔 Lịch Nhắc Thông Minh (Chrome Mobile &amp; Laptop)</div>
+        <button class="icon-btn" onclick="closeReminderModal()">✕</button>
+      </div>
+
+      <div style="background:#0b1120; border:1px solid rgba(56,189,248,0.28); border-radius:12px; padding:12px; margin-bottom:14px; font-size:12.5px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span>Trạng thái thông báo Chrome: <strong id="notifPermStatus" style="color:#38bdf8;">Đang kiểm tra...</strong></span>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sky" style="padding:5px 10px; font-size:12px;" onclick="requestChromeNotifications()">Cấp quyền</button>
+            <button class="btn btn-dark" style="padding:5px 10px; font-size:12px;" onclick="sendTestNotification()">🔔 Thử chuông</button>
           </div>
         </div>
+        <div style="color:#94a3b8; font-size:11.5px; margin-top:6px;">
+          💡 Mẹo điện thoại: Mở link bằng <strong>Chrome</strong> → bấm <strong>⋮ → Thêm vào màn hình chính (Cài đặt ứng dụng)</strong> để nhận thông báo nổi ngay cả khi tắt màn hình.
+        </div>
+      </div>
 
+      <div class="form-group">
+        <label class="form-label">Tên Công Việc Cần Nhắc</label>
+        <input type="text" class="form-control" id="remTitle" placeholder="VD: Nhắc team điền Đếm Số & Truyền Thông" />
+      </div>
+
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;" class="form-group">
         <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Chế độ lặp lại</label>
-          <select id="notifyRepeat" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-            <option value="ONCE">🔔 Nhắc 1 lần đúng ngày giờ đã chọn</option>
-            <option value="DAILY">🔁 Lặp lại hằng ngày vào giờ này</option>
+          <label class="form-label">Giờ Nhắc *</label>
+          <input type="time" class="form-control" id="remTime" value="17:30" />
+        </div>
+        <div>
+          <label class="form-label">Chu Kỳ Lặp</label>
+          <select class="form-control" id="remRepeat">
+            <option value="daily">🔁 Hằng ngày</option>
+            <option value="once">1️⃣ Một lần (Hôm nay)</option>
           </select>
         </div>
-
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Lời nhắc hiển thị (Tùy chọn)</label>
-          <input type="text" id="notifyNote" placeholder="VD: Nhớ hoàn tất số liệu trước 18h00..."
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-800">
-          <button type="button" id="btnRemoveNotify" onclick="removeCurrentNotify()" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/40 hover:bg-rose-500 hover:text-white cursor-pointer">
-            <i class="fa-solid fa-bell-slash mr-1"></i> Tắt nhắc
-          </button>
-          <div class="flex items-center gap-2 ml-auto">
-            <button type="button" onclick="closeNotifyModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Hủy</button>
-            <button type="submit" class="btn-gold px-4 py-2 rounded-xl text-xs shadow-lg cursor-pointer">
-              <i class="fa-solid fa-check mr-1"></i> Lưu Hẹn Giờ
-            </button>
-          </div>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- MODAL DANH SÁCH TẤT CẢ LỊCH NHẮC ĐANG BẬT -->
-  <div id="notifyManagerModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-panel border-t sm:border border-amber-500/40 rounded-t-3xl sm:rounded-2xl w-full max-w-md p-5 shadow-2xl max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-3">
-        <h3 class="text-base font-extrabold text-gold-gradient"><i class="fa-solid fa-clock mr-1.5"></i>Lịch Nhắc Việc Đang Bật</h3>
-        <button onclick="closeNotifyManagerModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div id="notifyManagerList" class="space-y-2"></div>
-    </div>
-  </div>
-
-  <!-- MODAL THÊM / SỬA LINK -->
-  <div id="linkFormModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="glass-panel border-t sm:border border-amber-500/30 rounded-t-3xl sm:rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
-        <h3 id="modalTitle" class="text-base sm:text-lg font-extrabold text-gold-gradient">Thêm Liên Kết Mới</h3>
-        <button onclick="closeFormModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
       </div>
 
-      <form id="linkForm" onsubmit="submitLinkForm(event)" class="space-y-3.5">
-        <input type="hidden" id="itemId">
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-amber-400 mb-1">Phân vùng hiển thị *</label>
-          <select id="itemPhanLoai" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none disabled:opacity-75 disabled:cursor-not-allowed">
-            <option value="PUBLIC">👥 Không gian làm việc chung (Tất cả nhân viên cùng xem)</option>
-            <option value="MANAGER">👔 Khu vực Quản lý (Link công việc chung của Tỉnh & Vùng)</option>
-            <option value="ADMIN">🔒 Chỉ 1 mình Admin thấy (Quản lý câu trả lời Biểu mẫu)</option>
-          </select>
-          <p id="managerRoleHint" class="hidden text-[11px] text-emerald-400 mt-1">
-            <i class="fa-solid fa-lock mr-1"></i>Tài khoản Quản lý chỉ được thêm link vào thư mục Quản lý.
-          </p>
-        </div>
+      <div class="form-group">
+        <label class="form-label">Link Mở Nhanh Khi Bấm Thông Báo (Tùy chọn)</label>
+        <select class="form-control" id="remLinkUrl">
+          <option value="">-- Mở trang 7266 Workspace Hub --</option>
+        </select>
+      </div>
 
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Danh mục / Nhóm việc *</label>
-          <input type="text" id="itemDanhMuc" required placeholder="VD: Báo cáo ngày, Truyền thông, Công việc Vùng..."
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-        </div>
+      <button class="btn btn-gold" style="width:100%; margin-bottom:16px;" onclick="addReminder()">➕ Thêm Lịch Nhắc</button>
 
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Tiêu đề hiển thị *</label>
-          <input type="text" id="itemTieuDe" required placeholder="VD: Link báo cáo tuần Vùng"
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Đường dẫn (URL) *</label>
-          <input type="url" id="itemUrl" required placeholder="https://docs.google.com/..."
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
-        </div>
-
-        <div>
-          <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Ghi chú giải thích ngắn gọn</label>
-          <textarea id="itemGhiChu" rows="2" placeholder="Hướng dẫn cách điền hoặc thời hạn hoàn tất..."
-            class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none"></textarea>
-        </div>
-
-        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
-          <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Hủy</button>
-          <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow-lg cursor-pointer">
-            <i class="fa-solid fa-floppy-disk mr-1"></i> Lưu Lại
-          </button>
-        </div>
-      </form>
+      <div class="form-label">Danh Sách Lịch Nhắc Đang Bật</div>
+      <div id="reminderList" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
   </div>
+
+  <div class="toast" id="toast"></div>
 
   <script>
-    // ĐÃ SỬA CHUẨN LINK
-    const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwQaT0sf6CfCMFGwOQP0W060-pjsLww5i52O6NPRnzhuf-gENzlDoRTWI1GAPDC_cLYWw/exec";
+    // =========================================================================
+    // CẤU HÌNH KẾT NỐI GOOGLE APPS SCRIPT (BACKEND ĐÃ HOẠT ĐỘNG)
+    // =========================================================================
+    const GAS_URL = "https://script.google.com/macros/s/AKfycby2oqv1AVZP5eWVl6h5LSuaaMPFYN88Mip1otwedgUXV4Oerho56jIlx2qMP_-yGyAa/exec";
+    // Dự phòng URL Workspace Hub gốc nếu cần
+    const HUB_GAS_URL = "https://script.google.com/macros/s/AKfycbzhwWr3W15Bf-x7euAr3AP64ccrCaRftNYhFCeQmHN1i_eKOuLyVVqOyi9YHzNfXxg5Ug/exec";
+    const API_ENDPOINT = HUB_GAS_URL;
 
-    // 36 CÂU TRUYỀN ĐỘNG LỰC CHUYÊN BIỆT CHO TẬP THỂ 7266
-    const MOTIVATION_QUOTES = [
-      "“Tập thể 7266 – Nơi không có người bình thường, chỉ có những chiến binh đang đánh thức phiên bản rực rỡ nhất của chính mình!”",
-      "“Tại 7266, chúng ta không chỉ bán điện máy – chúng ta mang tiện nghi và niềm vui đến từng mái ấm Hòa Hiệp!”",
-      "“Một người đi nhanh, cả team 7266 cùng đi xa – Đồng lòng bứt phá, dẫn đầu mọi bảng xếp hạng!”",
-      "“Sức mạnh của 7266 không nằm ở may mắn, mà nằm ở tinh thần kỷ luật, máu lửa và không bao giờ bỏ cuộc của từng thành viên!”",
-      "“Mỗi ca làm việc tại 7266 là một cơ hội để bạn khẳng định giá trị bản thân và nâng tầm thu nhập!”",
-      "“Cửa hàng 7266 sáng đèn mỗi ngày nhờ nhiệt huyết của bạn – Hãy làm việc sao cho khi nhìn lại, chính bạn cũng phải tự hào!”",
-      "“Đồng đội 7266: Sẵn sàng hỗ trợ nhau từng khách hàng, cùng nhau chia sẻ kinh nghiệm, cùng nhau cán đích rực rỡ!”",
-      "“Đừng chỉ đi làm để hết giờ – Hãy cháy hết mình tại 7266 để biến từng giờ đứng quầy thành tài sản và bản lĩnh!”",
-      "“Tập thể 7266: Tốc độ trong hành động – Chuẩn xác trong từng con số – Tận tâm trong từng nụ cười!”",
-      "“Thị trường có thể cạnh tranh, nhưng tinh thần máu lửa của anh em 7266 là thứ không đối thủ nào sao chép được!”",
-      "“Khách hàng bước vào 7266 không phải để xem hàng, họ đến để tìm một người tư vấn đáng tin cậy – Hãy là người đó!”",
-      "“Đón khách bằng ánh mắt rạng rỡ, tư vấn bằng sự chân thành – Khách hàng sẽ nhớ mãi cái tên 7266!”",
-      "“Đừng bán thứ mình có, hãy lắng nghe và trao cho khách giải pháp tốt nhất như đang chọn đồ cho chính người thân trong nhà!”",
-      "“Một lời chào ấm áp lúc khách bước vào có sức mạnh hơn trăm lời quảng cáo!”",
-      "“Khách hàng có thể quên giá tiền hôm nay, nhưng họ sẽ không bao giờ quên cách anh em 7266 đã phục vụ họ tận tâm thế nào!”",
-      "“Sự hài lòng của khách hàng hôm nay chính là nguồn khách giới thiệu bền vững nhất cho 7266 ngày mai!”",
-      "“Phục vụ vượt mong đợi: Chăm chút từ lúc khách gửi xe, tư vấn tại quầy đến khi giao lắp tận nhà!”",
-      "“Khi bạn đặt lợi ích của khách hàng lên trước, doanh số và hoa hồng tự khắc sẽ tìm đến bạn!”",
-      "“Mỗi vị khách ghé qua 7266 đều mang theo một câu chuyện – Hãy lắng nghe bằng trái tim để chạm tới niềm tin!”",
-      "“Đẳng cấp của người bán hàng 7266 nằm ở nụ cười niềm nở ngay cả với vị khách khó tính nhất!”",
-      "“Không có khách hàng nào ‘chỉ đi xem chơi’, chỉ có người bán hàng chưa khơi gợi đúng nhu cầu của họ!”",
-      "“Mỗi lời từ chối của khách hàng là một tín hiệu cho thấy họ cần bạn giải thích rõ hơn – Đừng vội bỏ cuộc!”",
-      "“Chốt đơn không phải là ép khách mua, mà là giúp khách tự tin đưa ra quyết định đúng đắn nhất cho gia đình!”",
-      "“Tích tiểu thành đại: Chắt chiu từng chiếc SIM, từng gói VAS, từng đơn trả chậm – Cuối tháng thu nhập sẽ khiến bạn bất ngờ!”",
+    const ADMIN_PASSCODE = "726699";
+    const MANAGER_PASSCODE = "7266";
+
+    const QUOTES = [
       "“Người bán hàng giỏi nói về tính năng sản phẩm; chiến binh bán hàng 7266 giúp khách nhìn thấy cuộc sống tiện nghi hơn sau khi mua!”",
-      "“Đừng để khách ra về tay không khi trong siêu thị 7266 luôn có giải pháp phù hợp với túi tiền của họ!”",
-      "“Năng lượng của người tư vấn quyết định tốc độ chốt đơn – Bạn càng tự tin, khách hàng càng tin tưởng!”",
-      "“Bán hàng là trò chơi của sự chủ động: Chủ động chào hỏi, chủ động mời trải nghiệm, chủ động đề xuất giải pháp trọn gói!”",
-      "“Giới hạn duy nhất ngăn cản bạn bứt phá chính là suy nghĩ ‘mình chỉ làm được tới đây thôi’!”",
-      "“Bên trong mỗi thành viên 7266 đều ẩn chứa một năng lực phi thường – Chỉ cần bạn dám bước ra khỏi vùng an toàn!”",
-      "“Bạn mạnh mẽ hơn bạn nghĩ, thông minh hơn bạn tin và có khả năng tạo ra những kỷ lục mà chính bạn chưa từng ngờ tới!”",
-      "“Đừng so sánh mình với ai khác, hãy so sánh bạn của hôm nay với chính bạn của ngày hôm qua – Mỗi ngày giỏi hơn 1%!”",
-      "“Khó khăn không sinh ra để đánh gục bạn, mà để rèn giũa bạn trở thành phiên bản bản lĩnh và sắc bén hơn!”",
-      "“Kỷ luật bản thân hôm nay chính là đôi cánh đưa thu nhập và sự nghiệp của bạn bay cao trong tương lai!”",
-      "“Người thành công không phải người chưa từng vấp ngã, mà là người đứng dậy nhanh nhất và học được bài học sau mỗi lần chưa chốt được đơn!”",
-      "“Hãy tin vào tiềm năng vô hạn của chính mình: Khi tâm trí bạn quyết tâm, cả vũ trụ và cơ hội sẽ mở đường cho bạn!”"
+      "“Khách hàng không mua sản phẩm, họ mua sự tận tâm và giải pháp tốt nhất từ bạn.”",
+      "“Có công mài sắt, có ngày nên kim – Chốt từng đơn nhỏ, tạo nên kỳ tích tháng!”",
+      "“Một nụ cười chào đón ở cửa bằng vạn lời quảng cáo.”",
+      "“Thái độ quyết định 80% thành công của một ca bán hàng!”",
+      "“Đừng đợi cơ hội đến, hãy chủ động hỏi thăm và tư vấn cho từng khách bước vào siêu thị.”",
+      "“Kỷ luật hôm nay là doanh thu và thưởng Tết rực rỡ ngày mai!”"
     ];
 
-    let ALL_LINKS = [];
-    let CURRENT_CATEGORY = 'ALL';
-    let AUTH_STATE = {
-      role: 'PUBLIC',
-      email: localStorage.getItem('7266_auth_email') || '',
-      pin: localStorage.getItem('7266_auth_pin') || ''
-    };
+    // Dữ liệu mẫu khởi tạo tức thì (trước khi đồng bộ xong từ Google Sheet)
+    let allLinks = [];
+    let currentRole = localStorage.getItem("dmx7266_auth_role") || "STAFF"; // ADMIN | MANAGER | STAFF
+    let selectedCategoryFilter = "ALL";
+    let selectedPublicRoleFilter = "ALL_FILTER";
+    let selectedModalRole = "ALL";
+    let pinnedIds = JSON.parse(localStorage.getItem("dmx7266_pinned") || "[]");
+    let customOrder = JSON.parse(localStorage.getItem("dmx7266_order") || "{}");
+    let reminders = JSON.parse(localStorage.getItem("dmx7266_reminders") || "[]");
+    let firedAlerts = JSON.parse(localStorage.getItem("dmx7266_fired") || "{}");
+    let quoteIdx = Math.floor(Math.random() * QUOTES.length);
 
-    let NOTIFY_MAP = {};
-    try {
-      NOTIFY_MAP = JSON.parse(localStorage.getItem('7266_notify_schedules') || '{}');
-    } catch (e) { NOTIFY_MAP = {}; }
-
-    let publicSortable = null;
-    let managerSortable = null;
-    let adminSortable = null;
-    let currentQuoteIdx = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
-    let isAlertOpen = false;
-
-    function showRandomQuote() {
-      const el = document.getElementById('dailyQuoteText');
-      if (el) el.textContent = MOTIVATION_QUOTES[currentQuoteIdx];
-    }
-
-    function nextQuote() {
-      currentQuoteIdx = (currentQuoteIdx + 1) % MOTIVATION_QUOTES.length;
-      showRandomQuote();
-    }
-
-    function playBellSound() {
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const notes = [587.33, 880, 1174.66];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
-          gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.14);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.14 + 0.65);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.14);
-          osc.stop(ctx.currentTime + idx * 0.14 + 0.7);
-        });
-      } catch (e) {}
-    }
-
-    function requestBrowserNotificationPermission() {
-      if ('Notification' in window && Notification.permission === 'default') {
-        Notification.requestPermission();
-      }
-    }
-
-    function persistNotifyMap() {
-      localStorage.setItem('7266_notify_schedules', JSON.stringify(NOTIFY_MAP));
-      updateNotifyHeaderBadge();
-      filterLinks();
-    }
-
-    function updateNotifyHeaderBadge() {
-      const count = Object.keys(NOTIFY_MAP).length;
-      const badge = document.getElementById('activeNotifyBadge');
-      if (count > 0) {
-        badge.textContent = count;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
-    }
-
-    function openNotifyModal(linkId) {
-      const item = ALL_LINKS.find(x => String(x.id) === String(linkId));
-      if (!item) return;
-
-      requestBrowserNotificationPermission();
-
-      const existing = NOTIFY_MAP[linkId];
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const defaultDate = `${yyyy}-${mm}-${dd}`;
-
-      document.getElementById('notifyLinkId').value = item.id;
-      document.getElementById('notifyLinkTitle').textContent = item.tieuDe;
-      document.getElementById('notifyDate').value = existing ? existing.date : defaultDate;
-      document.getElementById('notifyTime').value = existing ? existing.time : '17:30';
-      document.getElementById('notifyRepeat').value = existing ? existing.repeat : 'ONCE';
-      document.getElementById('notifyNote').value = existing ? (existing.note || '') : (item.ghiChu || '');
-
-      const btnRemove = document.getElementById('btnRemoveNotify');
-      if (existing) btnRemove.classList.remove('hidden');
-      else btnRemove.classList.add('hidden');
-
-      document.getElementById('notifyModal').classList.remove('hidden');
-    }
-
-    function closeNotifyModal() { document.getElementById('notifyModal').classList.add('hidden'); }
-    function quickSetTime(timeStr) { document.getElementById('notifyTime').value = timeStr; }
-
-    function saveNotifySchedule(e) {
-      e.preventDefault();
-      const linkId = document.getElementById('notifyLinkId').value;
-      const item = ALL_LINKS.find(x => String(x.id) === String(linkId));
-      if (!item) return;
-
-      const dateVal = document.getElementById('notifyDate').value;
-      const timeVal = document.getElementById('notifyTime').value;
-      const repeatVal = document.getElementById('notifyRepeat').value;
-      const noteVal = document.getElementById('notifyNote').value.trim();
-
-      NOTIFY_MAP[linkId] = {
-        id: linkId,
-        title: item.tieuDe,
-        url: item.url,
-        date: dateVal,
-        time: timeVal,
-        repeat: repeatVal,
-        note: noteVal,
-        lastTriggeredKey: ''
+    // =========================================================================
+    // 1. PARSE METADATA THÔNG MINH (DEADLINE + NHÓM NHÂN VIÊN ALL / ĐMX / LEAD / PGs)
+    // =========================================================================
+    function extractDeadlineFromNote(note) {
+      if (!note) return { cleanNote: "", deadline: "" };
+      const match = note.match(/\[DL:([^\]]+)\]/);
+      if (!match) return { cleanNote: note.trim(), deadline: "" };
+      return {
+        cleanNote: note.replace(match[0], "").trim(),
+        deadline: match[1].trim()
       };
-
-      persistNotifyMap();
-      closeNotifyModal();
-
-      const repeatText = repeatVal === 'DAILY' ? 'hằng ngày' : `ngày ${dateVal.split('-').reverse().join('/')}`;
-      Swal.fire({
-        toast: true, position: 'bottom-end', icon: 'success',
-        title: `Đã hẹn nhắc lúc ${timeVal} (${repeatText})`,
-        showConfirmButton: false, timer: 2000,
-        background: '#0f172a', color: '#fbbf24'
-      });
     }
 
-    function removeCurrentNotify() {
-      const linkId = document.getElementById('notifyLinkId').value;
-      if (NOTIFY_MAP[linkId]) {
-        delete NOTIFY_MAP[linkId];
-        persistNotifyMap();
-      }
-      closeNotifyModal();
-      Swal.fire({
-        toast: true, position: 'bottom-end', icon: 'info',
-        title: 'Đã tắt thông báo cho công việc này',
-        showConfirmButton: false, timer: 1400,
-        background: '#0f172a', color: '#fff'
-      });
+    function detectStaffRole(title, note) {
+      const combined = `${title || ""} ${note || ""}`.toUpperCase();
+      if (combined.includes("[ROLE:PGS]") || /^PGS\b/.test(title.trim().toUpperCase()) || title.toUpperCase().includes("PGS -")) return "PGs";
+      if (combined.includes("[ROLE:LEAD]") || /^LEAD\b/.test(title.trim().toUpperCase())) return "LEAD";
+      if (combined.includes("[ROLE:ĐMX]") || combined.includes("[ROLE:DMX]") || /^ĐMX\b/.test(title.trim().toUpperCase()) || title.toUpperCase().includes("ĐMX -")) return "ĐMX";
+      return "ALL";
     }
 
-    function deleteNotifyById(linkId) {
-      if (NOTIFY_MAP[linkId]) {
-        delete NOTIFY_MAP[linkId];
-        persistNotifyMap();
-        renderNotifyManagerList();
-      }
+    function stripRoleTag(note) {
+      if (!note) return "";
+      return note.replace(/\[ROLE:[^\]]+\]/gi, "").trim();
     }
 
-    function openNotifyManagerModal() {
-      renderNotifyManagerList();
-      document.getElementById('notifyManagerModal').classList.remove('hidden');
-    }
-
-    function closeNotifyManagerModal() { document.getElementById('notifyManagerModal').classList.add('hidden'); }
-
-    function renderNotifyManagerList() {
-      const list = Object.values(NOTIFY_MAP);
-      const container = document.getElementById('notifyManagerList');
-      if (list.length === 0) {
-        container.innerHTML = `<p class="text-center py-6 text-xs text-slate-400">Chưa có lịch nhắc việc nào. Bấm nút <span class="text-amber-400 font-bold">Notify</span> trên thẻ công việc để đặt giờ nhé!</p>`;
-        return;
-      }
-      container.innerHTML = list.map(n => {
-        const dateFormatted = n.date ? n.date.split('-').reverse().join('/') : '';
-        const modeTxt = n.repeat === 'DAILY' ? `Lặp hằng ngày` : `Ngày ${dateFormatted}`;
-        return `
-          <div class="bg-slate-900 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-bold text-white truncate">${n.title}</p>
-              <p class="text-[11px] text-amber-400 font-bold mt-0.5"><i class="fa-solid fa-bell mr-1"></i>${n.time} • ${modeTxt}</p>
-              ${n.note ? `<p class="text-[10px] text-slate-400 truncate mt-0.5">${n.note}</p>` : ''}
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="closeNotifyManagerModal(); openNotifyModal('${n.id}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs text-slate-200 cursor-pointer"><i class="fa-solid fa-pen"></i></button>
-              <button onclick="deleteNotifyById('${n.id}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-rose-500 text-xs text-rose-400 hover:text-white cursor-pointer"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function checkScheduledNotifications() {
-      if (isAlertOpen) return;
-
+    function formatDeadlineStatus(dlStr) {
+      if (!dlStr) return null;
+      const dt = new Date(dlStr.replace(" ", "T"));
+      if (isNaN(dt.getTime())) return null;
       const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      const todayStr = `${yyyy}-${mm}-${dd}`;
+      const diffMs = dt.getTime() - now.getTime();
+      const dd = String(dt.getDate()).padStart(2, "0");
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const hh = String(dt.getHours()).padStart(2, "0");
+      const min = String(dt.getMinutes()).padStart(2, "0");
+      const labelTime = `${dd}/${mm} ${hh}:${min}`;
 
-      const hh = String(now.getHours()).padStart(2, '0');
-      const min = String(now.getMinutes()).padStart(2, '0');
-      const currentTimeStr = `${hh}:${min}`;
-      const triggerKey = `${todayStr}_${currentTimeStr}`;
-
-      const ids = Object.keys(NOTIFY_MAP);
-      for (let i = 0; i < ids.length; i++) {
-        const n = NOTIFY_MAP[ids[i]];
-        if (!n || n.lastTriggeredKey === triggerKey) continue;
-
-        const isTimeMatch = n.time === currentTimeStr;
-        const isDateMatch = n.repeat === 'DAILY' ? (todayStr >= n.date) : (n.date === todayStr);
-
-        if (isTimeMatch && isDateMatch) {
-          n.lastTriggeredKey = triggerKey;
-          if (n.repeat === 'ONCE') {
-            delete NOTIFY_MAP[ids[i]];
-          }
-          persistNotifyMap();
-          triggerAlarmPopup(n);
-          break;
-        }
+      if (diffMs < 0) {
+        const minsLate = Math.floor(Math.abs(diffMs) / 60000);
+        const h = Math.floor(minsLate / 60);
+        const m = minsLate % 60;
+        return {
+          isOverdue: true,
+          timestamp: dt.getTime(),
+          text: `⚠️ TRỄ HẠN (${labelTime}${h > 0 ? ` • ${h}h${m}p` : ` • ${m}p`})`
+        };
+      } else {
+        const minsLeft = Math.floor(diffMs / 60000);
+        const h = Math.floor(minsLeft / 60);
+        const m = minsLeft % 60;
+        const leftText = h >= 24 ? `Còn ${Math.floor(h / 24)} ngày` : (h > 0 ? `Còn ${h}h ${m}p` : `Còn ${m} phút`);
+        return {
+          isOverdue: false,
+          timestamp: dt.getTime(),
+          text: `⏳ ${labelTime} (${leftText})`
+        };
       }
     }
 
-    function triggerAlarmPopup(n) {
-      isAlertOpen = true;
-      playBellSound();
+    // =========================================================================
+    // 2. TẢI & ĐỒNG BỘ DỮ LIỆU TỪ GOOGLE APPS SCRIPT
+    // =========================================================================
+    async function loadLinks(showNotice = false) {
+      try {
+        const cached = localStorage.getItem("dmx7266_links_cache");
+        if (cached && allLinks.length === 0) {
+          allLinks = JSON.parse(cached);
+          renderAll();
+        }
 
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          const sysNotif = new Notification(`⏰ ĐẾN GIỜ HOÀN TẤT: ${n.title}`, {
-            body: n.note || "Đã đến giờ hẹn! Bấm để mở link hoàn tất công việc ngay.",
-            tag: n.id
+        const res = await fetch(`${API_ENDPOINT}?action=getLinks&t=${Date.now()}`);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : (data.links || data.data || []);
+        if (items.length > 0) {
+          allLinks = items.map(item => {
+            const parsedDl = extractDeadlineFromNote(item.GhiChu || "");
+            const role = detectStaffRole(item.TieuDe || "", parsedDl.cleanNote);
+            const cleanNote = stripRoleTag(parsedDl.cleanNote);
+            return {
+              ...item,
+              cleanNote,
+              deadline: item.Deadline || parsedDl.deadline,
+              staffRole: role
+            };
           });
-          sysNotif.onclick = () => { window.focus(); window.open(n.url, '_blank'); };
-        } catch (e) {}
-      }
-
-      Swal.fire({
-        title: '<span class="text-amber-400 font-extrabold text-lg"><i class="fa-solid fa-bell bell-ringing mr-2"></i>NHẮC HOÀN TẤT CÔNG VIỆC!</span>',
-        html: `
-          <div class="text-left bg-slate-900 border border-amber-500/40 rounded-xl p-3.5 mt-2 space-y-1.5">
-            <p class="text-xs font-bold uppercase text-sky-400">Hạng mục đến hạn (${n.time}):</p>
-            <p class="text-base font-extrabold text-white leading-snug">${n.title}</p>
-            ${n.note ? `<p class="text-xs text-amber-200 pt-1"><i class="fa-solid fa-circle-info mr-1"></i>${n.note}</p>` : ''}
-          </div>
-        `,
-        showCancelButton: true,
-        showDenyButton: true,
-        confirmButtonText: '<i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Mở làm ngay',
-        denyButtonText: 'Nhắc lại sau 5p',
-        cancelButtonText: 'Đã xong',
-        confirmButtonColor: '#f59e0b',
-        denyButtonColor: '#0284c7',
-        cancelButtonColor: '#334155',
-        background: '#0f172a',
-        color: '#f8fafc',
-        allowOutsideClick: false
-      }).then(result => {
-        isAlertOpen = false;
-        if (result.isConfirmed) {
-          window.open(n.url, '_blank', 'noopener,noreferrer');
-        } else if (result.isDenied) {
-          const snoozeDate = new Date(Date.now() + 5 * 60000);
-          const sY = snoozeDate.getFullYear();
-          const sM = String(snoozeDate.getMonth() + 1).padStart(2, '0');
-          const sD = String(snoozeDate.getDate()).padStart(2, '0');
-          const sH = String(snoozeDate.getHours()).padStart(2, '0');
-          const sMin = String(snoozeDate.getMinutes()).padStart(2, '0');
-          NOTIFY_MAP[n.id] = {
-            ...n,
-            date: `${sY}-${sM}-${sD}`,
-            time: `${sH}:${sMin}`,
-            repeat: 'ONCE',
-            lastTriggeredKey: ''
-          };
-          persistNotifyMap();
-          Swal.fire({ toast: true, position: 'bottom-end', icon: 'info', title: `Sẽ nhắc lại lúc ${sH}:${sMin}`, showConfirmButton: false, timer: 1500, background: '#0f172a', color: '#fff' });
-        }
-      });
-    }
-
-    // KẾT NỐI API SIÊU TỐC (GET CHO TẢI CÔNG KHAI + POST CHO QUẢN TRỊ)
-    async function callGasApi(payload) {
-      if (payload.action === "getPublic") {
-        const resGet = await fetch(GAS_API_URL + "?action=getPublic&t=" + Date.now());
-        if (!resGet.ok) throw new Error("Lỗi kết nối máy chủ (" + resGet.status + ")");
-        return await resGet.json();
-      }
-      const response = await fetch(GAS_API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      if (!response.ok) throw new Error("Lỗi kết nối máy chủ (" + response.status + ")");
-      return await response.json();
-    }
-
-    window.addEventListener('DOMContentLoaded', async () => {
-      showRandomQuote();
-      updateNotifyHeaderBadge();
-      setInterval(checkScheduledNotifications, 5000);
-
-      const cachedLocal = localStorage.getItem('7266_cached_links');
-      if (cachedLocal) {
-        try {
-          ALL_LINKS = JSON.parse(cachedLocal);
-          renderCategoryPills();
-          filterLinks();
-        } catch (e) {}
-      }
-
-      const syncEl = document.getElementById('syncIndicator');
-      syncEl.classList.remove('hidden');
-      syncEl.classList.add('flex');
-
-      try {
-        if (AUTH_STATE.email && AUTH_STATE.pin) {
-          const res = await callGasApi({ action: "login", email: AUTH_STATE.email, pin: AUTH_STATE.pin });
-          if (res && res.success) {
-            ALL_LINKS = res.data || [];
-            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-            setUserRole(res.role, res.email, AUTH_STATE.pin);
-          } else {
-            clearSavedAuth();
-            const pubRes = await callGasApi({ action: "getPublic" });
-            ALL_LINKS = pubRes.data || [];
-            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-            renderCategoryPills();
-            filterLinks();
-          }
-        } else {
-          const pubRes = await callGasApi({ action: "getPublic" });
-          ALL_LINKS = pubRes.data || [];
-          localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-          renderCategoryPills();
-          filterLinks();
+          localStorage.setItem("dmx7266_links_cache", JSON.stringify(allLinks));
+          renderAll();
+          if (showNotice) showToast("✅ Đã đồng bộ dữ liệu mới nhất!");
         }
       } catch (err) {
-        console.error(err);
-        if (ALL_LINKS.length === 0) {
-          document.getElementById('publicLinksGrid').innerHTML = `
-            <div class="col-span-full text-center py-8 px-4 bg-rose-500/10 border border-rose-500/30 rounded-xl text-rose-300 text-xs space-y-2">
-              <p class="font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Không thể tải dữ liệu từ máy chủ Google!</p>
-              <p class="text-[11px] text-slate-400">Vui lòng kiểm tra lại cấu hình Triển khai Apps Script ("Người có quyền truy cập: Bất kỳ ai") và tải lại trang.</p>
-            </div>
-          `;
-        }
-      } finally {
-        syncEl.classList.add('hidden');
-        syncEl.classList.remove('flex');
+        console.warn("Sử dụng dữ liệu bộ nhớ đệm:", err);
+        if (showNotice) showToast("⚠️ Đang dùng dữ liệu lưu tạm trên máy");
       }
-    });
-
-    function setUserRole(role, email, pin) {
-      AUTH_STATE.role = role || 'PUBLIC';
-      AUTH_STATE.email = email || '';
-      if (pin) AUTH_STATE.pin = pin;
-
-      const btnAdd = document.getElementById('btnOpenAddModal');
-      const authBtnText = document.getElementById('authBtnText');
-      const adminSection = document.getElementById('adminVaultSection');
-      const managerSection = document.getElementById('managerVaultSection');
-
-      if (role === 'ADMIN') {
-        btnAdd.classList.remove('hidden');
-        authBtnText.innerHTML = `<span class="text-amber-400">Thoát Admin</span>`;
-        adminSection.classList.remove('hidden');
-        managerSection.classList.remove('hidden');
-      } else if (role === 'MANAGER') {
-        btnAdd.classList.remove('hidden');
-        authBtnText.innerHTML = `<span class="text-emerald-400">Thoát QL</span>`;
-        adminSection.classList.add('hidden');
-        managerSection.classList.remove('hidden');
-      } else {
-        btnAdd.classList.add('hidden');
-        authBtnText.textContent = 'Đăng nhập';
-        adminSection.classList.add('hidden');
-        managerSection.classList.add('hidden');
-        ALL_LINKS = ALL_LINKS.filter(i => i.phanLoai === 'PUBLIC');
-      }
-
-      CURRENT_CATEGORY = 'ALL';
-      renderCategoryPills();
-      filterLinks();
     }
 
-    function clearSavedAuth() {
-      localStorage.removeItem('7266_auth_email');
-      localStorage.removeItem('7266_auth_pin');
-      AUTH_STATE = { role: 'PUBLIC', email: '', pin: '' };
-    }
+    // =========================================================================
+    // 3. RENDER GIAO DIỆN CHÍNH & TỰ ĐỘNG ĐẨY DEADLINE LÊN ĐẦU KHU QUẢN LÝ
+    // =========================================================================
+    function renderAll() {
+      updateAuthUI();
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
 
-    async function handleAuthClick() {
-      if (AUTH_STATE.role !== 'PUBLIC') {
-        const roleLabel = AUTH_STATE.role === 'ADMIN' ? 'Admin' : 'Quản lý';
-        const confirmLogout = await Swal.fire({
-          title: `Đăng xuất ${roleLabel}?`,
-          text: 'Ẩn các khu vực nội bộ và khóa chỉnh sửa.',
-          icon: 'question',
-          showCancelButton: true,
-          confirmButtonColor: '#f59e0b',
-          cancelButtonColor: '#334155',
-          confirmButtonText: 'Đăng xuất',
-          cancelButtonText: 'Hủy',
-          background: '#0f172a',
-          color: '#f8fafc'
-        });
-        if (confirmLogout.isConfirmed) {
-          clearSavedAuth();
-          setUserRole('PUBLIC', '', '');
-          localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-        }
-        return;
-      }
-
-      const { value: formValues } = await Swal.fire({
-        title: '<span class="text-amber-400 font-bold text-base">Đăng Nhập Quản Lý / Admin</span>',
-        html: `
-          <p class="text-xs text-slate-400 mb-3">Nhập tài khoản Quản lý hoặc tài khoản Admin.</p>
-          <input id="swal-email" type="email" autocomplete="off" class="swal2-input !bg-slate-800 !text-white !border-slate-700 !text-sm !w-full !mx-0" placeholder="Gmail đăng nhập...">
-          <input id="swal-pin" type="password" class="swal2-input !bg-slate-800 !text-white !border-slate-700 !text-sm !w-full !mx-0 !mt-3" placeholder="Mã PIN bảo mật...">
-        `,
-        focusConfirm: false,
-        showCancelButton: true,
-        confirmButtonText: 'Đăng Nhập',
-        cancelButtonText: 'Đóng',
-        confirmButtonColor: '#f59e0b',
-        cancelButtonColor: '#334155',
-        background: '#0f172a',
-        color: '#f8fafc',
-        didOpen: () => {
-          const emailInput = document.getElementById('swal-email');
-          const pinInput = document.getElementById('swal-pin');
-          emailInput.focus();
-          pinInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') Swal.clickConfirm(); });
-        },
-        preConfirm: () => [document.getElementById('swal-email').value, document.getElementById('swal-pin').value]
+      // Build dynamic Category Pills
+      const catCounts = {};
+      allLinks.forEach(item => {
+        if (!canViewZone(item.PhanLoai)) return;
+        const cat = (item.DanhMuc || "KHÁC").toUpperCase().trim();
+        catCounts[cat] = (catCounts[cat] || 0) + 1;
       });
 
-      if (formValues) {
-        const [email, pin] = formValues;
-        Swal.fire({ title: 'Đang xác thực...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
-        try {
-          const res = await callGasApi({ action: "login", email: email, pin: pin });
-          if (res && res.success) {
-            localStorage.setItem('7266_auth_email', email.trim());
-            localStorage.setItem('7266_auth_pin', pin.trim());
-            ALL_LINKS = res.data || [];
-            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-            const welcomeTitle = res.role === 'ADMIN' ? 'Chào mừng Ông Chủ (Admin)!' : 'Đã mở quyền Quản Lý!';
-            Swal.fire({ icon: 'success', title: welcomeTitle, timer: 950, showConfirmButton: false, background: '#0f172a', color: '#fff' });
-            setUserRole(res.role, email.trim(), pin.trim());
-          } else {
-            Swal.fire({ icon: 'error', title: 'Từ chối truy cập', text: res ? res.message : 'Lỗi xác thực!', background: '#0f172a', color: '#fff' });
-          }
-        } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: err.message, background: '#0f172a', color: '#fff' });
-        }
-      }
-    }
-
-    function renderCategoryPills() {
-      const counts = {};
-      ALL_LINKS.forEach(item => { if (item.danhMuc) counts[item.danhMuc] = (counts[item.danhMuc] || 0) + 1; });
-      const categories = ['ALL', ...Object.keys(counts)];
-      const bar = document.getElementById('categoryFilterBar');
-      bar.innerHTML = categories.map(cat => {
-        const isActive = cat === CURRENT_CATEGORY;
-        const countNum = cat === 'ALL' ? ALL_LINKS.length : counts[cat];
-        const label = cat === 'ALL' ? `Tất cả (${countNum})` : `${cat} (${countNum})`;
-        const cls = isActive 
-          ? 'bg-amber-500 text-slate-950 font-bold shadow-sm' 
-          : 'bg-slate-800/90 text-slate-300 hover:bg-slate-700 font-medium border border-slate-700/60';
-        return `<button onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs whitespace-nowrap transition cursor-pointer ${cls}">${label}</button>`;
-      }).join('');
-    }
-
-    function setCategoryFilter(cat) {
-      CURRENT_CATEGORY = cat;
-      renderCategoryPills();
-      filterLinks();
-    }
-
-    function filterLinks() {
-      const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
-      const isAdmin = AUTH_STATE.role === 'ADMIN';
-      const isManagerOrAdmin = AUTH_STATE.role === 'ADMIN' || AUTH_STATE.role === 'MANAGER';
-      const canDrag = isAdmin && CURRENT_CATEGORY === 'ALL' && keyword === '';
-
-      document.querySelectorAll('.drag-hint-badge').forEach(el => {
-        if (canDrag) { el.classList.remove('hidden'); el.classList.add('inline-flex'); }
-        else { el.classList.add('hidden'); el.classList.remove('inline-flex'); }
+      const totalVisible = Object.values(catCounts).reduce((a, b) => a + b, 0);
+      const pillsEl = document.getElementById("categoryPills");
+      let pillsHtml = `<button class="pill ${selectedCategoryFilter === 'ALL' ? 'active' : ''}" onclick="setCatFilter('ALL')">Tất cả (${totalVisible})</button>`;
+      Object.keys(catCounts).sort().forEach(cat => {
+        pillsHtml += `<button class="pill ${selectedCategoryFilter === cat ? 'active' : ''}" onclick="setCatFilter('${cat.replace(/'/g, "\\'")}')">${cat} (${catCounts[cat]})</button>`;
       });
+      pillsEl.innerHTML = pillsHtml;
 
-      const filtered = ALL_LINKS.filter(item => {
-        const matchCat = CURRENT_CATEGORY === 'ALL' || item.danhMuc === CURRENT_CATEGORY;
-        const matchKey = !keyword || 
-          item.tieuDe.toLowerCase().includes(keyword) || 
-          item.ghiChu.toLowerCase().includes(keyword) || 
-          item.danhMuc.toLowerCase().includes(keyword);
-        return matchCat && matchKey;
-      });
-
-      const publicItems = filtered.filter(i => i.phanLoai === 'PUBLIC');
-      const managerItems = filtered.filter(i => i.phanLoai === 'MANAGER');
-      const adminItems = filtered.filter(i => i.phanLoai === 'ADMIN');
-
-      document.getElementById('publicCountBadge').textContent = `${publicItems.length} link`;
-      document.getElementById('managerCountBadge').textContent = `${managerItems.length} link`;
-      document.getElementById('adminCountBadge').textContent = `${adminItems.length} link`;
-
-      document.getElementById('publicLinksGrid').innerHTML = publicItems.length 
-        ? publicItems.map(item => createCompactCardHTML(item, 'PUBLIC', canDrag)).join('')
-        : `<div class="col-span-full text-center py-8 text-slate-500 text-xs">Chưa có liên kết nào trong mục này.</div>`;
-
-      if (isManagerOrAdmin) {
-        document.getElementById('managerLinksGrid').innerHTML = managerItems.length 
-          ? managerItems.map(item => createCompactCardHTML(item, 'MANAGER', canDrag)).join('')
-          : `<div class="col-span-full text-center py-6 text-emerald-400/70 text-xs border border-dashed border-emerald-500/25 rounded-xl">Chưa có link trong Khu vực Quản lý. Bấm "+ Thêm" ở góc trên để thêm mới.</div>`;
-      }
-
-      if (isAdmin) {
-        document.getElementById('adminLinksGrid').innerHTML = adminItems.length 
-          ? adminItems.map(item => createCompactCardHTML(item, 'ADMIN', canDrag)).join('')
-          : `<div class="col-span-full text-center py-6 text-amber-500/70 text-xs border border-dashed border-amber-500/25 rounded-xl">Chưa có link quản lý câu trả lời Biểu mẫu. Bấm "+ Thêm" ở góc trên để tạo.</div>`;
-      }
-
-      initDragAndDrop(canDrag);
-    }
-
-    function initDragAndDrop(canDrag) {
-      if (publicSortable) { publicSortable.destroy(); publicSortable = null; }
-      if (managerSortable) { managerSortable.destroy(); managerSortable = null; }
-      if (adminSortable) { adminSortable.destroy(); adminSortable = null; }
-      if (!canDrag || typeof Sortable === 'undefined') return;
-
-      const options = {
-        animation: 180,
-        ghostClass: 'sortable-ghost',
-        dragClass: 'sortable-drag',
-        handle: '.drag-handle',
-        onEnd: function () { saveNewOrderToSheet(); }
+      // Filter helper
+      const matchesFilter = (item) => {
+        const cat = (item.DanhMuc || "KHÁC").toUpperCase().trim();
+        if (selectedCategoryFilter !== "ALL" && cat !== selectedCategoryFilter) return false;
+        if (!q) return true;
+        const hay = `${item.TieuDe} ${item.DanhMuc} ${item.cleanNote} ${item.staffRole}`.toLowerCase();
+        return hay.includes(q);
       };
 
-      const publicGrid = document.getElementById('publicLinksGrid');
-      if (publicGrid && publicGrid.querySelector('[data-id]')) publicSortable = Sortable.create(publicGrid, options);
+      // Sort helper: Pinned first -> Custom order
+      const sortStandard = (a, b) => {
+        const pa = pinnedIds.includes(a.ID) ? 0 : 1;
+        const pb = pinnedIds.includes(b.ID) ? 0 : 1;
+        if (pa !== pb) return pa - pb;
+        const oa = customOrder[a.ID] ?? 9999;
+        const ob = customOrder[b.ID] ?? 9999;
+        return oa - ob;
+      };
 
-      const managerGrid = document.getElementById('managerLinksGrid');
-      if (managerGrid && managerGrid.querySelector('[data-id]')) managerSortable = Sortable.create(managerGrid, options);
+      // 1) ADMIN SECTION
+      const adminItems = allLinks.filter(i => i.PhanLoai === "ADMIN" && matchesFilter(i)).sort(sortStandard);
+      document.getElementById("countAdmin").textContent = `${adminItems.length} link`;
+      document.getElementById("gridAdmin").innerHTML = adminItems.map(renderCard).join("");
 
-      const adminGrid = document.getElementById('adminLinksGrid');
-      if (adminGrid && adminGrid.querySelector('[data-id]')) adminSortable = Sortable.create(adminGrid, options);
+      // 2) MANAGER SECTION — TỰ ĐỘNG XẾP DEADLINE GẤP LÊN TRÊN CÙNG
+      const managerItems = allLinks.filter(i => i.PhanLoai === "MANAGER" && matchesFilter(i)).sort((a, b) => {
+        const dlA = a.deadline ? new Date(a.deadline.replace(" ", "T")).getTime() : Infinity;
+        const dlB = b.deadline ? new Date(b.deadline.replace(" ", "T")).getTime() : Infinity;
+        // Việc có Deadline luôn đứng trên việc thường, và hạn gần nhất / quá hạn đứng trên cùng
+        if (dlA !== dlB) return dlA - dlB;
+        return sortStandard(a, b);
+      });
+      document.getElementById("countManager").textContent = `${managerItems.length} link`;
+      document.getElementById("gridManager").innerHTML = managerItems.map(renderCard).join("");
+
+      // 3) PUBLIC SECTION (KHÔNG GIAN LÀM VIỆC CHUNG — PHÂN BIỆT ALL / ĐMX / LEAD / PGs)
+      const publicBase = allLinks.filter(i => (i.PhanLoai === "PUBLIC" || !i.PhanLoai) && matchesFilter(i));
+      document.getElementById("rcAllTotal").textContent = publicBase.length;
+      document.getElementById("rcALL").textContent = publicBase.filter(i => i.staffRole === "ALL").length;
+      document.getElementById("rcDMX").textContent = publicBase.filter(i => i.staffRole === "ĐMX").length;
+      document.getElementById("rcLEAD").textContent = publicBase.filter(i => i.staffRole === "LEAD").length;
+      document.getElementById("rcPGS").textContent = publicBase.filter(i => i.staffRole === "PGs").length;
+
+      const publicItems = publicBase.filter(i => {
+        if (selectedPublicRoleFilter === "ALL_FILTER") return true;
+        return i.staffRole === selectedPublicRoleFilter;
+      }).sort(sortStandard);
+
+      document.getElementById("countPublic").textContent = `${publicItems.length} link`;
+      document.getElementById("gridPublic").innerHTML = publicItems.map(renderCard).join("");
+
+      populateReminderLinkDropdown();
     }
 
-    async function saveNewOrderToSheet() {
-      if (AUTH_STATE.role !== 'ADMIN') return;
-      const adminIds = Array.from(document.querySelectorAll('#adminLinksGrid [data-id]')).map(el => el.getAttribute('data-id'));
-      const managerIds = Array.from(document.querySelectorAll('#managerLinksGrid [data-id]')).map(el => el.getAttribute('data-id'));
-      const publicIds = Array.from(document.querySelectorAll('#publicLinksGrid [data-id]')).map(el => el.getAttribute('data-id'));
-      const orderedIds = [...adminIds, ...managerIds, ...publicIds];
-      if (orderedIds.length === 0) return;
+    function renderCard(item) {
+      const zoneClass = item.PhanLoai === "ADMIN" ? "zone-admin" : (item.PhanLoai === "MANAGER" ? "zone-manager" : "zone-public");
+      const roleNormalized = item.staffRole === "ĐMX" ? "DMX" : (item.staffRole === "PGs" ? "PGS" : item.staffRole);
+      const roleClass = item.PhanLoai === "PUBLIC" ? `role-${roleNormalized}` : "";
+      const dlInfo = formatDeadlineStatus(item.deadline);
+      const dlClass = dlInfo ? `has-deadline ${dlInfo.isOverdue ? "overdue" : ""}` : "";
+      const isPinned = pinnedIds.includes(item.ID);
+      const canEdit = currentRole === "ADMIN" || (currentRole === "MANAGER" && item.PhanLoai !== "ADMIN");
 
-      const syncEl = document.getElementById('syncIndicator');
-      syncEl.classList.remove('hidden');
-      syncEl.classList.add('flex');
+      const roleIconMap = { ALL: "🌐 ALL", "ĐMX": "🔵 ĐMX", LEAD: "👑 LEAD", PGs: "🌸 PGs" };
+      const roleBadgeHtml = item.PhanLoai === "PUBLIC"
+        ? `<span class="role-badge ${roleNormalized}">${roleIconMap[item.staffRole] || "🌐 ALL"}</span>`
+        : "";
 
-      try {
-        const res = await callGasApi({ action: "reorder", email: AUTH_STATE.email, pin: AUTH_STATE.pin, orderedIds: orderedIds });
-        if (res && res.success) {
-          if (res.data) {
-            ALL_LINKS = res.data;
-            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-          }
-          Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: 'Đã lưu thứ tự mới!', showConfirmButton: false, timer: 1300, background: '#0f172a', color: '#fbbf24' });
-        }
-      } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Lỗi lưu thứ tự', text: err.message, background: '#0f172a', color: '#fff' });
-      } finally {
-        syncEl.classList.add('hidden');
-        syncEl.classList.remove('flex');
-      }
-    }
+      const deadlineBadgeHtml = dlInfo
+        ? `<span class="deadline-badge ${dlInfo.isOverdue ? "overdue" : ""}">${dlInfo.text}</span>`
+        : "";
 
-    function createCompactCardHTML(item, sectionType, canDrag) {
-      let cardClass = 'compact-card';
-      let tagClass = 'text-sky-400 bg-sky-500/15 border-sky-500/30';
-      let openBtnClass = 'bg-sky-500 hover:bg-sky-400 text-slate-950';
+      // Detect password in note for 1-click copy
+      const passMatch = (item.cleanNote || "").match(/mật khẩu\s*:\s*([^\s,]+)/i);
+      const copyPassBtn = passMatch
+        ? `<button class="icon-btn" onclick="copyText('${passMatch[1]}', 'Đã copy mật khẩu: ${passMatch[1]}')" title="Copy mật khẩu nhanh">🔑</button>`
+        : "";
 
-      if (sectionType === 'ADMIN') {
-        cardClass = 'compact-admin-card';
-        tagClass = 'text-amber-400 bg-amber-500/15 border-amber-500/30';
-        openBtnClass = 'btn-gold';
-      } else if (sectionType === 'MANAGER') {
-        cardClass = 'compact-manager-card';
-        tagClass = 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30';
-        openBtnClass = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950';
-      }
-
-      const scheduled = NOTIFY_MAP[item.id];
-      const notifyBtnClass = scheduled
-        ? 'bg-amber-500/20 border-amber-400 text-amber-300 font-bold'
-        : 'bg-slate-800 hover:bg-slate-700 border-slate-700/70 text-slate-300 font-medium';
-      const notifyBtnLabel = scheduled ? `${scheduled.time}` : 'Notify';
-
-      const dragHandleHTML = canDrag ? `
-        <div title="Nắm kéo để đổi vị trí" class="drag-handle w-6 h-10 shrink-0 rounded-lg bg-slate-800/80 hover:bg-amber-500/20 text-slate-400 hover:text-amber-400 border border-slate-700/70 flex items-center justify-center cursor-grab active:cursor-grabbing transition">
-          <i class="fa-solid fa-grip-vertical text-xs"></i>
-        </div>
-      ` : '';
-      
-      const adminTools = (AUTH_STATE.role === 'ADMIN') ? `
-        <div class="flex items-center gap-1 ml-auto">
-          <button onclick='editItem(${JSON.stringify(item).replace(/'/g, "&#39;")})' title="Sửa" class="w-6 h-6 rounded-md bg-slate-800/90 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition cursor-pointer">
-            <i class="fa-solid fa-pen text-[10px]"></i>
-          </button>
-          <button onclick="deleteItem('${item.id}')" title="Xóa" class="w-6 h-6 rounded-md bg-slate-800/90 hover:bg-rose-500 hover:text-white text-slate-300 flex items-center justify-center transition cursor-pointer">
-            <i class="fa-solid fa-trash text-[10px]"></i>
-          </button>
-        </div>
-      ` : '';
+      const completeDlBtn = (dlInfo && canEdit)
+        ? `<button class="icon-btn" onclick="clearDeadline('${item.ID}')" title="Hoàn tất & gỡ Deadline" style="color:#34d399; border-color:rgba(16,185,129,0.4);">✅</button>`
+        : "";
 
       return `
-        <div data-id="${item.id}" class="${cardClass} rounded-xl p-3 flex items-center justify-between gap-2.5">
-          ${dragHandleHTML}
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide border ${tagClass} truncate max-w-[160px]">${item.danhMuc}</span>
-              ${adminTools}
+        <div class="link-card ${zoneClass} ${roleClass} ${dlClass}" draggable="true" ondragstart="onDragStart(event, '${item.ID}')" ondragover="event.preventDefault()" ondrop="onDropCard(event, '${item.ID}')">
+          <div class="card-left">
+            <div class="drag-handle" title="Kéo thả sắp xếp">⋮⋮</div>
+            <div class="card-body">
+              <div class="badges-row">
+                ${roleBadgeHtml}
+                <span class="cat-tag">${escapeHtml(item.DanhMuc || "CHUNG")}</span>
+                ${deadlineBadgeHtml}
+              </div>
+              <div class="card-title">${escapeHtml(item.TieuDe)}</div>
+              ${item.cleanNote ? `<div class="card-note"><span>💡</span><span>${escapeHtml(item.cleanNote)}</span></div>` : ""}
             </div>
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-bold text-white hover:text-amber-300 transition leading-snug line-clamp-2">${item.tieuDe}</a>
-            ${item.ghiChu ? `<p class="text-[11px] text-slate-400 mt-1 leading-tight line-clamp-2"><i class="fa-solid fa-circle-info text-amber-400/80 mr-1 text-[10px]"></i>${item.ghiChu}</p>` : ''}
           </div>
-          <div class="flex flex-col items-end gap-1.5 shrink-0">
-            <div class="flex items-center gap-1.5">
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg text-xs font-bold ${openBtnClass} shadow flex items-center gap-1 whitespace-nowrap">
-                <span>Mở</span>
-                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-              </a>
-              <button onclick="copyLink('${item.url}')" title="Sao chép link" class="px-2.5 py-2 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700/70 flex items-center justify-center cursor-pointer">
-                <i class="fa-regular fa-copy"></i>
-              </button>
+
+          <div class="card-right">
+            <div class="card-top-tools">
+              ${completeDlBtn}
+              ${copyPassBtn}
+              <button class="icon-btn ${isPinned ? "pinned" : ""}" onclick="togglePin('${item.ID}')" title="Ghim lên đầu">📌</button>
+              ${canEdit ? `<button class="icon-btn" onclick="openLinkModal('${item.ID}')" title="Sửa link">✏️</button>` : ""}
+              ${canEdit ? `<button class="icon-btn" onclick="deleteLink('${item.ID}')" title="Xóa link">🗑️</button>` : ""}
             </div>
-            <button onclick="openNotifyModal('${item.id}')" title="Hẹn ngày giờ nhắc việc" class="w-full px-2.5 py-1 rounded-lg text-[11px] border ${notifyBtnClass} flex items-center justify-center gap-1 cursor-pointer transition">
-              <i class="fa-solid fa-bell text-[10px] ${scheduled ? 'text-amber-400' : ''}"></i>
-              <span>${notifyBtnLabel}</span>
-            </button>
+            <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+              <a class="open-btn" href="${escapeHtml(item.Url)}" target="_blank" rel="noopener">Mở ↗</a>
+              <button class="notify-chip" onclick="quickRemindFromCard('${item.ID}')">🔔 Notify</button>
+            </div>
           </div>
         </div>
       `;
     }
 
-    function copyLink(url) {
-      navigator.clipboard.writeText(url);
-      Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã sao chép link!', showConfirmButton: false, timer: 1200, background: '#0f172a', color: '#fff' });
-    }
+    // =========================================================================
+    // 4. MODAL THÊM / SỬA VỚI DROPDOWN DANH MỤC (NÚT THÊM MỚI Ở TRÊN CÙNG)
+    // =========================================================================
+    function openLinkModal(editId = null) {
+      if (currentRole === "STAFF") {
+        showToast("🔒 Vui lòng đăng nhập Quản Lý hoặc Admin để thêm/sửa!");
+        return;
+      }
 
-    function openFormModal(item = null) {
-      if (AUTH_STATE.role !== 'ADMIN' && AUTH_STATE.role !== 'MANAGER') return;
-      if (item && AUTH_STATE.role !== 'ADMIN') return;
+      const modal = document.getElementById("linkModal");
+      const selCat = document.getElementById("selCategory");
+      const newCatInp = document.getElementById("inpNewCategory");
 
-      document.getElementById('linkForm').reset();
-      document.getElementById('itemId').value = item ? item.id : '';
-      document.getElementById('modalTitle').textContent = item ? 'Cập Nhật Liên Kết' : 'Thêm Liên Kết Mới';
+      // Lấy danh sách Danh Mục đã có từ dữ liệu + danh mục chuẩn
+      const defaultCats = ["BÁO CÁO NGÀY", "DEADLINE", "CÔNG VIỆC", "TRUYỀN THÔNG", "IN ẤN", "NGHIỆP VỤ", "VÙNG", "NGÀNH HÀNG", "BIỂU MẪU", "WEB ĐMX"];
+      const existingCats = [...new Set([...allLinks.map(i => (i.DanhMuc || "").toUpperCase().trim()).filter(Boolean), ...defaultCats])].sort();
 
-      const selectRole = document.getElementById('itemPhanLoai');
-      const managerHint = document.getElementById('managerRoleHint');
+      // ĐƯA NÚT THÊM MỚI LÊN TRÊN CÙNG DANH SÁCH XỔ XUỐNG
+      let optionsHtml = `<option value="__NEW__" style="color:#fbbf24; font-weight:800;">➕ Thêm danh mục / nhóm việc mới (gõ tay)...</option>`;
+      existingCats.forEach(c => {
+        optionsHtml += `<option value="${escapeHtml(c)}">📁 ${escapeHtml(c)}</option>`;
+      });
+      selCat.innerHTML = optionsHtml;
+      newCatInp.classList.add("hidden");
+      newCatInp.value = "";
 
-      if (AUTH_STATE.role === 'MANAGER') {
-        selectRole.value = 'MANAGER';
-        selectRole.disabled = true;
-        managerHint.classList.remove('hidden');
+      if (editId) {
+        const item = allLinks.find(x => x.ID === editId);
+        if (!item) return;
+        document.getElementById("linkModalTitle").textContent = "Chỉnh Sửa Liên Kết";
+        document.getElementById("editLinkId").value = item.ID;
+        document.getElementById("inpZone").value = item.PhanLoai || "PUBLIC";
+        selCat.value = (item.DanhMuc || existingCats[0]).toUpperCase().trim();
+        document.getElementById("inpTitle").value = item.TieuDe || "";
+        document.getElementById("inpUrl").value = item.Url || "";
+        document.getElementById("inpNote").value = item.cleanNote || "";
+        document.getElementById("inpDeadline").value = item.deadline ? item.deadline.replace(" ", "T").slice(0, 16) : "";
+        selectRoleOption(item.staffRole || "ALL");
       } else {
-        selectRole.disabled = false;
-        managerHint.classList.add('hidden');
-        selectRole.value = item ? item.phanLoai : 'PUBLIC';
+        document.getElementById("linkModalTitle").textContent = "Thêm Liên Kết Mới";
+        document.getElementById("editLinkId").value = "";
+        document.getElementById("inpZone").value = currentRole === "MANAGER" ? "MANAGER" : "PUBLIC";
+        selCat.value = existingCats[0];
+        document.getElementById("inpTitle").value = "";
+        document.getElementById("inpUrl").value = "";
+        document.getElementById("inpNote").value = "";
+        document.getElementById("inpDeadline").value = "";
+        selectRoleOption("ALL");
       }
-      
-      if (item) {
-        document.getElementById('itemDanhMuc').value = item.danhMuc;
-        document.getElementById('itemTieuDe').value = item.tieuDe;
-        document.getElementById('itemUrl').value = item.url;
-        document.getElementById('itemGhiChu').value = item.ghiChu;
-      }
-      document.getElementById('linkFormModal').classList.remove('hidden');
+
+      onZoneChange();
+      modal.classList.add("open");
     }
 
-    function closeFormModal() { document.getElementById('linkFormModal').classList.add('hidden'); }
-    function editItem(item) { if (AUTH_STATE.role === 'ADMIN') openFormModal(item); }
+    function closeLinkModal() {
+      document.getElementById("linkModal").classList.remove("open");
+    }
 
-    async function submitLinkForm(e) {
-      e.preventDefault();
-      const payload = {
-        id: document.getElementById('itemId').value,
-        phanLoai: AUTH_STATE.role === 'MANAGER' ? 'MANAGER' : document.getElementById('itemPhanLoai').value,
-        danhMuc: document.getElementById('itemDanhMuc').value.trim(),
-        tieuDe: document.getElementById('itemTieuDe').value.trim(),
-        url: document.getElementById('itemUrl').value.trim(),
-        ghiChu: document.getElementById('itemGhiChu').value.trim()
+    function onCategorySelectChange() {
+      const val = document.getElementById("selCategory").value;
+      const newInp = document.getElementById("inpNewCategory");
+      if (val === "__NEW__") {
+        newInp.classList.remove("hidden");
+        newInp.focus();
+      } else {
+        newInp.classList.add("hidden");
+      }
+    }
+
+    function onZoneChange() {
+      const zone = document.getElementById("inpZone").value;
+      document.getElementById("groupRoleBox").classList.toggle("hidden", zone !== "PUBLIC");
+      // Tự động gợi ý danh mục DEADLINE khi chọn khu Quản Lý nếu đang thêm mới
+      if (zone === "MANAGER" && !document.getElementById("editLinkId").value) {
+        const selCat = document.getElementById("selCategory");
+        if ([...selCat.options].some(o => o.value === "DEADLINE")) {
+          selCat.value = "DEADLINE";
+        }
+      }
+    }
+
+    function selectRoleOption(role) {
+      selectedModalRole = role;
+      document.querySelectorAll(".role-option").forEach(el => {
+        el.classList.toggle("selected", el.dataset.val === role);
+      });
+    }
+
+    function setDeadlinePreset(daysOffset, hour, minute) {
+      const d = new Date();
+      d.setDate(d.getDate() + daysOffset);
+      d.setHours(hour, minute, 0, 0);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const hh = String(d.getHours()).padStart(2, "0");
+      const min = String(d.getMinutes()).padStart(2, "0");
+      document.getElementById("inpDeadline").value = `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+    }
+
+    async function saveLink() {
+      const id = document.getElementById("editLinkId").value || `LNK_${Date.now()}`;
+      const zone = document.getElementById("inpZone").value;
+      const selCat = document.getElementById("selCategory").value;
+      const rawCat = selCat === "__NEW__" ? document.getElementById("inpNewCategory").value : selCat;
+      const danhMuc = (rawCat || "").trim().toUpperCase();
+      let tieuDe = (document.getElementById("inpTitle").value || "").trim();
+      const url = (document.getElementById("inpUrl").value || "").trim();
+      let ghiChu = (document.getElementById("inpNote").value || "").trim();
+      const deadlineVal = document.getElementById("inpDeadline").value;
+
+      if (!danhMuc || !tieuDe || !url) {
+        showToast("⚠️ Vui lòng nhập đủ Danh mục, Tiêu đề và Đường dẫn!");
+        return;
+      }
+
+      // Gắn tiền tố nhận diện nhóm nếu ở Không gian làm việc chung và chưa có tiền tố
+      if (zone === "PUBLIC") {
+        const upperTitle = tieuDe.toUpperCase();
+        const hasPrefix = /^(ALL|ĐMX|LEAD|PGS)\b/.test(upperTitle);
+        if (!hasPrefix && selectedModalRole !== "ALL") {
+          tieuDe = `${selectedModalRole} - ${tieuDe}`;
+        }
+        if (selectedModalRole === "ALL" && !hasPrefix) {
+          ghiChu = `${ghiChu} [ROLE:ALL]`.trim();
+        }
+      }
+
+      if (deadlineVal) {
+        ghiChu = `${ghiChu} [DL:${deadlineVal.replace("T", " ")}]`.trim();
+      }
+
+      const btn = document.getElementById("btnSaveLink");
+      btn.disabled = true;
+      btn.textContent = "⏳ Đang lưu...";
+
+      // Cập nhật Optimistic UI ngay lập tức
+      const parsedDl = extractDeadlineFromNote(ghiChu);
+      const newObj = {
+        ID: id,
+        PhanLoai: zone,
+        DanhMuc: danhMuc,
+        TieuDe: tieuDe,
+        Url: url,
+        GhiChu: ghiChu,
+        cleanNote: stripRoleTag(parsedDl.cleanNote),
+        deadline: parsedDl.deadline,
+        staffRole: zone === "PUBLIC" ? selectedModalRole : "ALL"
       };
 
-      Swal.fire({ title: 'Đang lưu...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+      const idx = allLinks.findIndex(x => x.ID === id);
+      if (idx >= 0) allLinks[idx] = newObj;
+      else allLinks.unshift(newObj);
+
+      localStorage.setItem("dmx7266_links_cache", JSON.stringify(allLinks));
+      renderAll();
+      closeLinkModal();
+
+      // Tự động tạo lịch nhắc Chrome nếu có đặt Deadline
+      if (deadlineVal) {
+        const timePart = deadlineVal.split("T")[1];
+        reminders.push({
+          id: `REM_${Date.now()}`,
+          title: `⏳ DEADLINE: ${tieuDe}`,
+          time: timePart,
+          repeat: "once",
+          url: url
+        });
+        saveReminders();
+      }
+
       try {
-        const res = await callGasApi({ action: "save", email: AUTH_STATE.email, pin: AUTH_STATE.pin, item: payload });
-        closeFormModal();
-        if (res && res.data) {
-          ALL_LINKS = res.data;
-          localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-        }
-        renderCategoryPills();
-        filterLinks();
-        Swal.fire({ icon: 'success', title: 'Đã lưu!', timer: 900, showConfirmButton: false, background: '#0f172a', color: '#fff' });
-      } catch (err) {
-        Swal.fire({ icon: 'error', title: 'Lỗi lưu dữ liệu', text: err.message, background: '#0f172a', color: '#fff' });
+        const params = new URLSearchParams({
+          action: "saveLink",
+          ID: id,
+          PhanLoai: zone,
+          DanhMuc: danhMuc,
+          TieuDe: tieuDe,
+          Url: url,
+          GhiChu: ghiChu
+        });
+        await fetch(`${API_ENDPOINT}?${params.toString()}`);
+        showToast("✅ Đã lưu liên kết thành công!");
+      } catch (e) {
+        showToast("✅ Đã lưu tạm trên máy (sẽ đồng bộ khi có mạng)");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "💾 Lưu Lại";
       }
     }
 
-    async function deleteItem(id) {
-      if (AUTH_STATE.role !== 'ADMIN') return;
-      const res = await Swal.fire({
-        title: 'Xóa liên kết này?', icon: 'warning', showCancelButton: true,
-        confirmButtonColor: '#e11d48', cancelButtonColor: '#334155', confirmButtonText: 'Xóa', cancelButtonText: 'Hủy',
-        background: '#0f172a', color: '#fff'
-      });
-      if (res.isConfirmed) {
-        Swal.fire({ title: 'Đang xóa...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+    async function clearDeadline(id) {
+      const item = allLinks.find(x => x.ID === id);
+      if (!item) return;
+      item.deadline = "";
+      item.GhiChu = item.cleanNote;
+      renderAll();
+      showToast("✅ Đã hoàn tất & gỡ Deadline!");
+
+      try {
+        const params = new URLSearchParams({
+          action: "saveLink",
+          ID: item.ID,
+          PhanLoai: item.PhanLoai,
+          DanhMuc: item.DanhMuc,
+          TieuDe: item.TieuDe,
+          Url: item.Url,
+          GhiChu: item.cleanNote
+        });
+        await fetch(`${API_ENDPOINT}?${params.toString()}`);
+      } catch (e) {}
+    }
+
+    async function deleteLink(id) {
+      if (!confirm("Bạn có chắc muốn xóa liên kết này không?")) return;
+      allLinks = allLinks.filter(x => x.ID !== id);
+      localStorage.setItem("dmx7266_links_cache", JSON.stringify(allLinks));
+      renderAll();
+      showToast("🗑️ Đã xóa liên kết");
+
+      try {
+        await fetch(`${API_ENDPOINT}?action=deleteLink&ID=${encodeURIComponent(id)}`);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. HỆ THỐNG THÔNG BÁO CHROME (SERVICE WORKER + PWA + ÂM THANH TRÊN ĐIỆN THOẠI & LAPTOP)
+    // =========================================================================
+    let swRegistration = null;
+
+    async function initServiceWorkerAndNotifications() {
+      if ("serviceWorker" in navigator) {
         try {
-          const out = await callGasApi({ action: "delete", email: AUTH_STATE.email, pin: AUTH_STATE.pin, id: id });
-          if (out && out.data) {
-            ALL_LINKS = out.data;
-            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-          }
-          renderCategoryPills();
-          filterLinks();
-          Swal.fire({ icon: 'success', title: 'Đã xóa!', timer: 800, showConfirmButton: false, background: '#0f172a', color: '#fff' });
-        } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Lỗi xóa', text: err.message, background: '#0f172a', color: '#fff' });
+          swRegistration = await navigator.serviceWorker.register("sw.js");
+        } catch (e) {
+          console.log("SW register skipped:", e);
+        }
+      }
+      updateNotificationStatusUI();
+    }
+
+    function updateNotificationStatusUI() {
+      const statusEl = document.getElementById("notifPermStatus");
+      const bannerEl = document.getElementById("notifBanner");
+      if (!("Notification" in window)) {
+        if (statusEl) statusEl.textContent = "Trình duyệt chưa hỗ trợ";
+        return;
+      }
+      const perm = Notification.permission;
+      if (perm === "granted") {
+        if (statusEl) { statusEl.textContent = "✅ Đã bật (Sẵn sàng)"; statusEl.style.color = "#34d399"; }
+        if (bannerEl) bannerEl.classList.remove("show");
+      } else if (perm === "denied") {
+        if (statusEl) { statusEl.textContent = "🚫 Đang bị chặn (Mở cài đặt Chrome để bật)"; statusEl.style.color = "#fca5a5"; }
+      } else {
+        if (statusEl) { statusEl.textContent = "⚠️ Chưa cấp quyền"; statusEl.style.color = "#fbbf24"; }
+        if (!localStorage.getItem("dmx7266_notif_dismissed") && bannerEl) {
+          bannerEl.classList.add("show");
         }
       }
     }
+
+    async function requestChromeNotifications() {
+      if (!("Notification" in window)) {
+        showToast("⚠️ Trình duyệt này không hỗ trợ thông báo đẩy");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      updateNotificationStatusUI();
+      if (perm === "granted") {
+        showToast("🎉 Đã bật thông báo Chrome cho Điện thoại & Laptop!");
+        sendTestNotification();
+      } else {
+        showToast("⚠️ Bạn đã từ chối quyền thông báo. Hãy bật lại trong biểu tượng ổ khóa trên thanh địa chỉ Chrome.");
+      }
+    }
+
+    function dismissNotifBanner() {
+      localStorage.setItem("dmx7266_notif_dismissed", "1");
+      document.getElementById("notifBanner").classList.remove("show");
+    }
+
+    function playChimeSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(1174.66, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.55);
+      } catch (e) {}
+    }
+
+    async function triggerPushNotification(title, body, targetUrl = "") {
+      playChimeSound();
+      if ("vibrate" in navigator) navigator.vibrate([300, 150, 300]);
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        const options = {
+          body: body,
+          icon: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+          badge: "https://cdn-icons-png.flaticon.com/512/3135/3135715.png",
+          vibrate: [300, 150, 300],
+          requireInteraction: true,
+          tag: "dmx7266-reminder-" + Date.now(),
+          data: { url: targetUrl || window.location.href }
+        };
+
+        if (swRegistration && swRegistration.showNotification) {
+          await swRegistration.showNotification(title, options);
+        } else {
+          const n = new Notification(title, options);
+          n.onclick = () => {
+            window.focus();
+            if (targetUrl) window.open(targetUrl, "_blank");
+            n.close();
+          };
+        }
+      }
+      showToast(`🔔 ${title}: ${body}`);
+    }
+
+    function sendTestNotification() {
+      triggerPushNotification(
+        "🔔 7266 WORKSPACE HUB",
+        "Thông báo hoạt động tốt trên Chrome Điện thoại & Laptop!"
+      );
+    }
+
+    // Kiểm tra lịch nhắc mỗi 15 giây & ngay khi mở lại tab
+    function checkRemindersLoop() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const currentHM = `${hh}:${mm}`;
+      const todayKey = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+
+      let changed = false;
+      reminders.forEach(rem => {
+        const fireKey = `${rem.id}_${todayKey}_${currentHM}`;
+        if (rem.time === currentHM && !firedAlerts[fireKey]) {
+          firedAlerts[fireKey] = true;
+          localStorage.setItem("dmx7266_fired", JSON.stringify(firedAlerts));
+          triggerPushNotification(
+            "⏰ NHẮC VIỆC 7266 HUB",
+            rem.title,
+            rem.url || ""
+          );
+          if (rem.repeat === "once") {
+            rem._done = true;
+            changed = true;
+          }
+        }
+      });
+
+      if (changed) {
+        reminders = reminders.filter(r => !r._done);
+        saveReminders();
+      }
+    }
+
+    function openReminderModal() {
+      updateNotificationStatusUI();
+      renderRemindersList();
+      document.getElementById("reminderModal").classList.add("open");
+    }
+
+    function closeReminderModal() {
+      document.getElementById("reminderModal").classList.remove("open");
+    }
+
+    function populateReminderLinkDropdown() {
+      const sel = document.getElementById("remLinkUrl");
+      if (!sel) return;
+      const cur = sel.value;
+      let html = `<option value="">-- Mở trang 7266 Workspace Hub --</option>`;
+      allLinks.filter(i => canViewZone(i.PhanLoai)).forEach(i => {
+        html += `<option value="${escapeHtml(i.Url)}">🔗 ${escapeHtml(i.TieuDe)}</option>`;
+      });
+      sel.innerHTML = html;
+      sel.value = cur;
+    }
+
+    function addReminder() {
+      const title = (document.getElementById("remTitle").value || "").trim();
+      const time = document.getElementById("remTime").value;
+      const repeat = document.getElementById("remRepeat").value;
+      const url = document.getElementById("remLinkUrl").value;
+
+      if (!title || !time) {
+        showToast("⚠️ Nhập tên công việc và giờ nhắc!");
+        return;
+      }
+
+      if ("Notification" in window && Notification.permission === "default") {
+        requestChromeNotifications();
+      }
+
+      reminders.push({
+        id: `REM_${Date.now()}`,
+        title,
+        time,
+        repeat,
+        url
+      });
+      saveReminders();
+      document.getElementById("remTitle").value = "";
+      renderRemindersList();
+      showToast(`✅ Đã đặt lịch nhắc lúc ${time}`);
+    }
+
+    function quickRemindFromCard(linkId) {
+      const item = allLinks.find(x => x.ID === linkId);
+      if (!item) return;
+      openReminderModal();
+      document.getElementById("remTitle").value = item.TieuDe;
+      document.getElementById("remLinkUrl").value = item.Url;
+    }
+
+    function deleteReminder(remId) {
+      reminders = reminders.filter(r => r.id !== remId);
+      saveReminders();
+      renderRemindersList();
+    }
+
+    function saveReminders() {
+      localStorage.setItem("dmx7266_reminders", JSON.stringify(reminders));
+      document.getElementById("reminderCount").textContent = reminders.length;
+    }
+
+    function renderRemindersList() {
+      const listEl = document.getElementById("reminderList");
+      document.getElementById("reminderCount").textContent = reminders.length;
+      if (reminders.length === 0) {
+        listEl.innerHTML = `<div style="color:#64748b; font-size:12.5px; text-align:center; padding:12px;">Chưa có lịch nhắc nào.</div>`;
+        return;
+      }
+      listEl.innerHTML = reminders.map(r => `
+        <div style="display:flex; justify-content:space-between; align-items:center; background:#0b1120; border:1px solid rgba(148,163,184,0.18); padding:10px 12px; border-radius:10px;">
+          <div>
+            <div style="font-weight:800; font-size:13px; color:#f8fafc;">⏰ ${r.time} — ${escapeHtml(r.title)}</div>
+            <div style="font-size:11px; color:#94a3b8;">${r.repeat === "daily" ? "🔁 Lặp hằng ngày" : "1️⃣ Nhắc 1 lần"}</div>
+          </div>
+          <button class="icon-btn" onclick="deleteReminder('${r.id}')">🗑️</button>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 6. PHÂN QUYỀN, LỌC NHÓM, GHIM & TIỆN ÍCH
+    // =========================================================================
+    function canViewZone(zone) {
+      if (zone === "ADMIN") return currentRole === "ADMIN";
+      if (zone === "MANAGER") return currentRole === "ADMIN" || currentRole === "MANAGER";
+      return true;
+    }
+
+    function updateAuthUI() {
+      const btnAuth = document.getElementById("btnAuth");
+      const btnAdd = document.getElementById("btnAddLink");
+      document.getElementById("secAdmin").classList.toggle("hidden", currentRole !== "ADMIN");
+      document.getElementById("secManager").classList.toggle("hidden", currentRole === "STAFF");
+
+      if (currentRole === "ADMIN") {
+        btnAuth.textContent = "🔑 Thoát Admin";
+        btnAdd.classList.remove("hidden");
+      } else if (currentRole === "MANAGER") {
+        btnAuth.textContent = "👔 Thoát Quản Lý";
+        btnAdd.classList.remove("hidden");
+      } else {
+        btnAuth.textContent = "🔐 Quản Lý / Admin";
+        btnAdd.classList.add("hidden");
+      }
+    }
+
+    function toggleAdminAuth() {
+      if (currentRole !== "STAFF") {
+        currentRole = "STAFF";
+        localStorage.setItem("dmx7266_auth_role", "STAFF");
+        renderAll();
+        showToast("👋 Đã thoát chế độ Quản trị");
+        return;
+      }
+      const pass = prompt("Nhập mã truy cập Quản Lý (7266) hoặc Admin:");
+      if (!pass) return;
+      if (pass.trim() === ADMIN_PASSCODE) {
+        currentRole = "ADMIN";
+        localStorage.setItem("dmx7266_auth_role", "ADMIN");
+        renderAll();
+        showToast("👑 Xin chào Admin!");
+      } else if (pass.trim() === MANAGER_PASSCODE) {
+        currentRole = "MANAGER";
+        localStorage.setItem("dmx7266_auth_role", "MANAGER");
+        renderAll();
+        showToast("👔 Xin chào Quản Lý!");
+      } else {
+        showToast("❌ Sai mã truy cập!");
+      }
+    }
+
+    function setCatFilter(cat) {
+      selectedCategoryFilter = cat;
+      renderAll();
+    }
+
+    function setRoleFilter(role) {
+      selectedPublicRoleFilter = role;
+      document.querySelectorAll(".role-tab").forEach(el => {
+        el.classList.toggle("active", el.dataset.role === role);
+      });
+      renderAll();
+    }
+
+    function togglePin(id) {
+      if (pinnedIds.includes(id)) {
+        pinnedIds = pinnedIds.filter(x => x !== id);
+        showToast("📌 Đã bỏ ghim");
+      } else {
+        pinnedIds.push(id);
+        showToast("📌 Đã ghim lên đầu nhóm!");
+      }
+      localStorage.setItem("dmx7266_pinned", JSON.stringify(pinnedIds));
+      renderAll();
+    }
+
+    let draggedId = null;
+    function onDragStart(e, id) { draggedId = id; }
+    function onDropCard(e, targetId) {
+      e.preventDefault();
+      if (!draggedId || draggedId === targetId) return;
+      const ids = allLinks.map(x => x.ID);
+      const fromIdx = ids.indexOf(draggedId);
+      const toIdx = ids.indexOf(targetId);
+      if (fromIdx < 0 || toIdx < 0) return;
+      const [moved] = allLinks.splice(fromIdx, 1);
+      allLinks.splice(toIdx, 0, moved);
+      allLinks.forEach((item, index) => { customOrder[item.ID] = index; });
+      localStorage.setItem("dmx7266_order", JSON.stringify(customOrder));
+      renderAll();
+    }
+
+    function nextQuote() {
+      quoteIdx = (quoteIdx + 1) % QUOTES.length;
+      document.getElementById("quoteDisplay").textContent = QUOTES[quoteIdx];
+    }
+
+    function copyText(txt, msg) {
+      navigator.clipboard.writeText(txt).then(() => showToast(`📋 ${msg}`));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    // =========================================================================
+    // KHỞI ĐỘNG HỆ THỐNG
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("quoteDisplay").textContent = QUOTES[quoteIdx];
+      document.getElementById("reminderCount").textContent = reminders.length;
+      initServiceWorkerAndNotifications();
+      loadLinks(false);
+      setInterval(checkRemindersLoop, 15000);
+      setInterval(renderAll, 60000); // Cập nhật đếm ngược Deadline mỗi phút
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) checkRemindersLoop();
+      });
+    });
   </script>
 </body>
 </html>
