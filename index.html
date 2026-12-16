@@ -87,7 +87,7 @@
     .bell-ringing { animation: ringBell 1.5s infinite ease-in-out; }
   </style>
 </head>
-<body class="antialiased selection:bg-amber-500 selection:text-slate-900 pb-12">
+<body class="antialiased selection:bg-amber-500 selection:text-slate-900 pb-14">
 
   <!-- THANH HEADER -->
   <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
@@ -98,10 +98,10 @@
         </div>
         <div class="truncate">
           <div class="flex items-center gap-2">
-            <h1 class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 WORKSPACE HUB</h1>
+            <h1 id="hubMainTitle" class="text-sm sm:text-lg font-extrabold tracking-tight text-gold-gradient truncate">7266 WORKSPACE HUB</h1>
             <span id="roleBadgeHeader" class="hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700">NHÂN VIÊN</span>
           </div>
-          <p class="text-[11px] text-slate-400 truncate">Tài Nguyên Siêu Thị 7266</p>
+          <p id="hubMainSubtitle" class="text-[11px] text-slate-400 truncate">Tài Nguyên Siêu Thị 7266</p>
         </div>
       </div>
 
@@ -114,6 +114,11 @@
           <i class="fa-solid fa-bell text-amber-400"></i>
           <span class="hidden sm:inline">Lịch nhắc</span>
           <span id="activeNotifyBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-extrabold bg-rose-500 text-white">0</span>
+        </button>
+
+        <button id="btnOpenAdminSettings" onclick="openAdminSettingsModal()" title="Toàn quyền cài đặt hệ thống (Chỉ Admin)" class="hidden px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/45 text-amber-300 flex items-center gap-1.5 transition cursor-pointer">
+          <i class="fa-solid fa-gear"></i>
+          <span class="hidden md:inline">Cài đặt</span>
         </button>
 
         <button id="btnOpenAddModal" onclick="openFormModal()" class="hidden btn-gold px-3 sm:px-4 py-1.5 rounded-xl text-xs flex items-center gap-1.5 shadow-md cursor-pointer">
@@ -143,7 +148,7 @@
       <i class="fa-solid fa-shuffle text-xs text-slate-400 shrink-0"></i>
     </div>
 
-    <!-- THANH 4 CHỈ SỐ TỔNG QUAN TRỰC QUAN (BẤM ĐỂ LỌC NHANH) -->
+    <!-- THANH 4 CHỈ SỐ TỔNG QUAN TRỰC QUAN -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 mb-4">
       <button onclick="quickFilterMode('ALL')" id="kpiCardAll" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-sky-400/60 transition cursor-pointer flex items-center justify-between">
         <div>
@@ -175,13 +180,13 @@
         </div>
       </button>
 
-      <button onclick="openNotifyManagerModal()" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-amber-400/60 transition cursor-pointer flex items-center justify-between">
+      <button onclick="scrollToHistorySection()" class="glass-panel rounded-xl p-2.5 sm:p-3 text-left hover:border-teal-400/60 transition cursor-pointer flex items-center justify-between">
         <div>
-          <p class="text-[10px] font-bold uppercase text-amber-300">Chuông Nhắc Việc</p>
-          <p id="kpiNotifyCount" class="text-lg sm:text-xl font-extrabold text-amber-400 mt-0.5">0</p>
+          <p class="text-[10px] font-bold uppercase text-teal-300">Lịch Sử Hoàn Tất</p>
+          <p id="kpiHistoryCount" class="text-lg sm:text-xl font-extrabold text-teal-400 mt-0.5">0</p>
         </div>
-        <div class="w-8 h-8 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xs">
-          <i class="fa-solid fa-bell"></i>
+        <div class="w-8 h-8 rounded-lg bg-teal-500/15 border border-teal-500/30 text-teal-400 flex items-center justify-center text-xs">
+          <i class="fa-solid fa-clock-rotate-left"></i>
         </div>
       </button>
     </div>
@@ -199,14 +204,13 @@
         </div>
       </div>
 
-      <!-- Các nút Danh mục tự xuống dòng trên PC để hiện 100% không bị cắt chữ -->
       <div class="flex items-center sm:flex-wrap gap-1.5 overflow-x-auto sm:overflow-visible no-scrollbar pt-0.5" id="categoryFilterBar"></div>
     </div>
 
     <!-- KHU VỰC 3 (CHỈ ADMIN) -->
     <section id="adminVaultSection" class="hidden mb-8">
       <div class="flex items-center justify-between mb-3 px-1">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="w-6 h-6 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-xs">
             <i class="fa-solid fa-shield-halved"></i>
           </span>
@@ -223,7 +227,7 @@
     <!-- KHU VỰC 2 (QUẢN LÝ & ADMIN) -->
     <section id="managerVaultSection" class="hidden mb-8">
       <div class="flex items-center justify-between mb-3 px-1">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="w-6 h-6 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-xs">
             <i class="fa-solid fa-user-tie"></i>
           </span>
@@ -238,9 +242,9 @@
     </section>
 
     <!-- KHU VỰC 1 (CÔNG KHAI) -->
-    <section id="publicWorkspaceSection">
+    <section id="publicWorkspaceSection" class="mb-10">
       <div class="flex items-center justify-between mb-3 px-1">
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
           <span class="w-6 h-6 rounded-lg bg-sky-500/20 border border-sky-500/40 text-sky-400 flex items-center justify-center text-xs">
             <i class="fa-solid fa-layer-group"></i>
           </span>
@@ -255,6 +259,39 @@
         <div class="col-span-full text-center py-10 text-slate-400 text-xs">
           <i class="fa-solid fa-circle-notch fa-spin text-amber-400 mr-1.5"></i> Đang đồng bộ danh sách link...
         </div>
+      </div>
+    </section>
+
+    <!-- KHU VỰC LỊCH SỬ CÔNG VIỆC ĐÃ HOÀN TẤT & ĐÃ XÓA -->
+    <section id="historyWorkspaceSection" class="glass-panel rounded-2xl p-4 sm:p-5 border border-slate-800/90">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-xl bg-teal-500/20 border border-teal-500/40 text-teal-400 flex items-center justify-center text-xs shrink-0">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </span>
+          <div>
+            <h2 class="text-xs sm:text-sm font-extrabold text-teal-300 uppercase tracking-wider">Lịch Sử Công Việc (Đã Hoàn Tất & Đã Xóa)</h2>
+            <p class="text-[11px] text-slate-400">Ghi nhận tự động người thực hiện, phân vùng và mốc thời gian chính xác</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button onclick="setHistoryFilter('ALL')" id="histTabAll" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-teal-500 text-slate-950 cursor-pointer transition">Tất cả (0)</button>
+          <button onclick="setHistoryFilter('COMPLETED')" id="histTabCompleted" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-emerald-300 border border-slate-700 hover:bg-slate-700 cursor-pointer transition">✅ Hoàn tất (0)</button>
+          <button onclick="setHistoryFilter('DELETED')" id="histTabDeleted" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-rose-300 border border-slate-700 hover:bg-slate-700 cursor-pointer transition">🗑️ Đã xóa (0)</button>
+        </div>
+      </div>
+
+      <div class="mt-3 mb-3 flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+          <input type="text" id="historySearchInput" onkeyup="renderHistorySection()" placeholder="Tìm trong lịch sử theo tên việc, người thực hiện (Admin, quanly7266)..."
+            class="w-full bg-slate-900/95 border border-slate-700/80 rounded-xl pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-400">
+        </div>
+      </div>
+
+      <div id="historyListContainer" class="space-y-2 max-h-[460px] overflow-y-auto pr-0.5">
+        <p class="text-center py-6 text-xs text-slate-500">Chưa có dữ liệu lịch sử công việc.</p>
       </div>
     </section>
 
@@ -344,7 +381,7 @@
     </div>
   </div>
 
-  <!-- MODAL THÊM / SỬA LINK (TÍCH HỢP CHỌN NHANH DANH MỤC & CÀI DEADLINE GIỜ + THÔNG BÁO) -->
+  <!-- MODAL THÊM / SỬA LINK -->
   <div id="linkFormModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="glass-panel border-t sm:border border-amber-500/35 rounded-t-3xl sm:rounded-2xl w-full max-w-xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
@@ -363,17 +400,16 @@
         <input type="hidden" id="itemId">
         <div>
           <label class="block text-[11px] font-bold uppercase text-amber-400 mb-1">Phân vùng hiển thị *</label>
-          <select id="itemPhanLoai" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none disabled:opacity-75 disabled:cursor-not-allowed">
+          <select id="itemPhanLoai" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
             <option value="PUBLIC">👥 Không gian làm việc chung (Tất cả nhân viên cùng xem)</option>
             <option value="MANAGER">👔 Khu vực Quản lý (Link công việc chung của Tỉnh & Vùng)</option>
-            <option value="ADMIN">🔒 Chỉ 1 mình Admin thấy (Quản lý câu trả lời Biểu mẫu)</option>
+            <option value="ADMIN" id="optAdminZone">🔒 Chỉ 1 mình Admin thấy (Quản lý câu trả lời Biểu mẫu)</option>
           </select>
           <p id="managerRoleHint" class="hidden text-[11px] text-emerald-400 mt-1">
-            <i class="fa-solid fa-lock mr-1"></i>Tài khoản Quản lý chỉ được thêm link vào thư mục Quản lý.
+            <i class="fa-solid fa-circle-check mr-1"></i>Tài khoản Quản lý được toàn quyền thêm/sửa tại Khu vực Quản lý & Không gian chung.
           </p>
         </div>
 
-        <!-- DANH MỤC ĐỒNG BỘ GIAO DIỆN TỐI (KHÔNG DÙNG DATALIST TRẮNG) -->
         <div>
           <label class="block text-[11px] font-bold uppercase text-slate-300 mb-1">Danh mục / Nhóm việc *</label>
           <input type="text" id="itemDanhMuc" required autocomplete="off" placeholder="Bấm chọn nhanh bên dưới hoặc gõ tên danh mục mới..."
@@ -393,7 +429,6 @@
             class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none">
         </div>
 
-        <!-- KHỐI CÀI DEADLINE GIỜ & THÔNG BÁO ĐỒNG BỘ GOOGLE SHEET -->
         <div class="bg-slate-900/90 border border-rose-500/30 rounded-xl p-3 space-y-2.5">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-extrabold uppercase text-rose-300 flex items-center gap-1.5">
@@ -447,10 +482,129 @@
     </div>
   </div>
 
+  <!-- MODAL CÀI ĐẶT TOÀN QUYỀN SUPER ADMIN TRỰC TIẾP TRÊN WEB -->
+  <div id="adminSettingsModal" class="fixed inset-0 z-50 hidden bg-slate-950/85 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="glass-panel border-t sm:border border-amber-500/45 rounded-t-3xl sm:rounded-2xl w-full max-w-2xl p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-400 flex items-center justify-center text-sm">
+            <i class="fa-solid fa-sliders"></i>
+          </span>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-gold-gradient">Bảng Điều Khiển Super Admin</h3>
+            <p class="text-[11px] text-slate-400">Chỉnh sửa trực tiếp cấu hình trên Web & Cloud – Không cần động vào code</p>
+          </div>
+        </div>
+        <button onclick="closeAdminSettingsModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- TABS CÀI ĐẶT -->
+      <div class="flex gap-1.5 mb-4 border-b border-slate-800 pb-2.5 overflow-x-auto no-scrollbar">
+        <button type="button" onclick="switchAdminTab('ACCOUNTS')" id="admTabBtnACCOUNTS" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 cursor-pointer whitespace-nowrap">
+          <i class="fa-solid fa-user-shield mr-1"></i>Tài khoản & PIN
+        </button>
+        <button type="button" onclick="switchAdminTab('BRANDING')" id="admTabBtnBRANDING" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap">
+          <i class="fa-solid fa-palette mr-1"></i>Tên Web & Danh mục
+        </button>
+        <button type="button" onclick="switchAdminTab('QUOTES')" id="admTabBtnQUOTES" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap">
+          <i class="fa-solid fa-fire mr-1"></i>Câu động lực & Sao lưu
+        </button>
+      </div>
+
+      <form onsubmit="saveAdminSettingsForm(event)" class="space-y-4">
+        <!-- TAB 1: TÀI KHOẢN & MÃ PIN -->
+        <div id="admTabPaneACCOUNTS" class="space-y-3.5">
+          <div class="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 space-y-2.5">
+            <p class="text-xs font-extrabold text-amber-300 uppercase"><i class="fa-solid fa-crown mr-1"></i>Tài Khoản Admin (Ông Chủ)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Gmail Admin</label>
+                <input type="email" id="cfgAdminEmail" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Mã PIN Admin</label>
+                <input type="text" id="cfgAdminPin" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-amber-300 focus:border-amber-500 focus:outline-none">
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3.5 space-y-2.5">
+            <p class="text-xs font-extrabold text-emerald-300 uppercase"><i class="fa-solid fa-user-tie mr-1"></i>Tài Khoản Quản Lý (Toàn quyền Khu Quản lý & Chung)</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Gmail Quản Lý</label>
+                <input type="email" id="cfgManagerEmail" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-emerald-400 focus:outline-none">
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Mã PIN Quản Lý</label>
+                <input type="text" id="cfgManagerPin" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-emerald-300 focus:border-emerald-400 focus:outline-none">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: TÊN WEB & ĐỔI TÊN DANH MỤC HÀNG LOẠT -->
+        <div id="admTabPaneBRANDING" class="hidden space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Tên Tiêu Đề Trang Web</label>
+              <input type="text" id="cfgHubTitle" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Dòng Phụ Đề Dưới Tiêu Đề</label>
+              <input type="text" id="cfgHubSubtitle" required class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-amber-500 focus:outline-none">
+            </div>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 space-y-2.5">
+            <p class="text-xs font-extrabold text-sky-300 uppercase"><i class="fa-solid fa-tags mr-1"></i>Đổi Tên / Gộp Danh Mục Hàng Loạt</p>
+            <p class="text-[11px] text-slate-400">Chọn danh mục cũ và nhập tên mới để cập nhật đồng loạt tất cả thẻ liên quan.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="bulkOldCategory" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none"></select>
+              <input type="text" id="bulkNewCategory" placeholder="Nhập tên danh mục mới..." class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-400 focus:outline-none">
+              <button type="button" onclick="executeBulkRenameCategory()" class="px-3 py-2 rounded-xl text-xs font-bold bg-sky-500 hover:bg-sky-400 text-slate-950 cursor-pointer">
+                <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Đổi Hàng Loạt
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: CÂU ĐỘNG LỰC & SAO LƯU -->
+        <div id="admTabPaneQUOTES" class="hidden space-y-3.5">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-[11px] font-bold text-amber-300 uppercase">Danh Sách Câu Truyền Cảm Hứng (Mỗi câu 1 dòng)</label>
+              <button type="button" onclick="resetQuotesToDefault()" class="text-[11px] text-sky-400 hover:underline cursor-pointer">Khôi phục 36 câu gốc</button>
+            </div>
+            <textarea id="cfgQuotesText" rows="6" class="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 leading-relaxed focus:border-amber-500 focus:outline-none"></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-700/80 rounded-xl p-3">
+            <button type="button" onclick="exportFullBackupJson()" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer transition">
+              <i class="fa-solid fa-download mr-1"></i>Tải File Sao Lưu (.JSON)
+            </button>
+            <button type="button" onclick="confirmClearHistoryAdmin()" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/40 hover:bg-rose-500 hover:text-white cursor-pointer transition">
+              <i class="fa-solid fa-broom mr-1"></i>Dọn Sạch Lịch Sử Cũ
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-800">
+          <button type="button" onclick="closeAdminSettingsModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700 cursor-pointer">Đóng</button>
+          <button type="submit" class="btn-gold px-5 py-2 rounded-xl text-xs shadow-lg cursor-pointer">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Lưu Toàn Bộ Cấu Hình
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbwQaT0sf6CfCMFGwOQP0W060-pjsLww5i52O6NPRnzhuf-gENzlDoRTWI1GAPDC_cLYWw/exec";
 
-    const MOTIVATION_QUOTES = [
+    const DEFAULT_MOTIVATION_QUOTES = [
       "“Tập thể 7266 – Nơi không có người bình thường, chỉ có những chiến binh đang đánh thức phiên bản rực rỡ nhất của chính mình!”",
       "“Tại 7266, chúng ta không chỉ bán điện máy – chúng ta mang tiện nghi và niềm vui đến từng mái ấm Hòa Hiệp!”",
       "“Một người đi nhanh, cả team 7266 cùng đi xa – Đồng lòng bứt phá, dẫn đầu mọi bảng xếp hạng!”",
@@ -489,9 +643,15 @@
       "“Hãy tin vào tiềm năng vô hạn của chính mình: Khi tâm trí bạn quyết tâm, cả vũ trụ và cơ hội sẽ mở đường cho bạn!”"
     ];
 
+    let MOTIVATION_QUOTES = [...DEFAULT_MOTIVATION_QUOTES];
     let ALL_LINKS = [];
+    let ALL_HISTORY = [];
+    let ADMIN_CONFIG_CACHE = null;
+
     let CURRENT_CATEGORY = 'ALL';
-    let QUICK_FILTER = 'ALL'; // ALL | DEADLINE_ONLY | MANAGER_ONLY
+    let QUICK_FILTER = 'ALL';
+    let HISTORY_FILTER = 'ALL'; // ALL | COMPLETED | DELETED
+
     let AUTH_STATE = {
       role: 'PUBLIC',
       email: localStorage.getItem('7266_auth_email') || '',
@@ -509,7 +669,31 @@
     let currentQuoteIdx = Math.floor(Math.random() * MOTIVATION_QUOTES.length);
     let isAlertOpen = false;
 
-    // GIẢI MÃ & MÃ HÓA DEADLINE TRONG GHI CHÚ ĐỂ ĐỒNG BỘ QUA GOOGLE SHEET
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function applySiteMeta(meta) {
+      if (!meta) return;
+      if (meta.hubTitle) {
+        document.getElementById('hubMainTitle').textContent = meta.hubTitle;
+        document.title = meta.hubTitle;
+      }
+      if (meta.hubSubtitle) {
+        document.getElementById('hubMainSubtitle').textContent = meta.hubSubtitle;
+      }
+      if (Array.isArray(meta.quotes) && meta.quotes.length > 0) {
+        MOTIVATION_QUOTES = meta.quotes;
+        currentQuoteIdx = currentQuoteIdx % MOTIVATION_QUOTES.length;
+        showRandomQuote();
+      }
+    }
+
     function parseDeadlineFromGhiChu(rawGhiChu) {
       const text = String(rawGhiChu || '').trim();
       const match = text.match(/^⏰\s*(\d{2}:\d{2})\s*\((Hằng ngày|\d{2}\/\d{2}\/\d{4})\)(?:\s*•\s*(.*))?$/);
@@ -598,7 +782,9 @@
 
     function showRandomQuote() {
       const el = document.getElementById('dailyQuoteText');
-      if (el) el.textContent = MOTIVATION_QUOTES[currentQuoteIdx];
+      if (el && MOTIVATION_QUOTES.length > 0) {
+        el.textContent = MOTIVATION_QUOTES[currentQuoteIdx % MOTIVATION_QUOTES.length];
+      }
     }
 
     function nextQuote() {
@@ -640,8 +826,6 @@
     function updateNotifyHeaderBadge() {
       const count = Object.keys(NOTIFY_MAP).length;
       const badge = document.getElementById('activeNotifyBadge');
-      const kpiNotify = document.getElementById('kpiNotifyCount');
-      if (kpiNotify) kpiNotify.textContent = count;
       if (count > 0) {
         badge.textContent = count;
         badge.classList.remove('hidden');
@@ -755,9 +939,9 @@
         return `
           <div class="bg-slate-900 border border-slate-700/80 rounded-xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
-              <p class="text-xs font-bold text-white truncate">${n.title}</p>
-              <p class="text-[11px] text-amber-400 font-bold mt-0.5"><i class="fa-solid fa-bell mr-1"></i>${n.time} • ${modeTxt}</p>
-              ${n.note ? `<p class="text-[10px] text-slate-400 truncate mt-0.5">${n.note}</p>` : ''}
+              <p class="text-xs font-bold text-white truncate">${escapeHtml(n.title)}</p>
+              <p class="text-[11px] text-amber-400 font-bold mt-0.5"><i class="fa-solid fa-bell mr-1"></i>${escapeHtml(n.time)} • ${escapeHtml(modeTxt)}</p>
+              ${n.note ? `<p class="text-[10px] text-slate-400 truncate mt-0.5">${escapeHtml(n.note)}</p>` : ''}
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button onclick="closeNotifyManagerModal(); openNotifyModal('${n.id}')" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-amber-500 hover:text-slate-950 text-xs text-slate-200 cursor-pointer"><i class="fa-solid fa-pen"></i></button>
@@ -814,19 +998,19 @@
         title: '<span class="text-amber-400 font-extrabold text-lg"><i class="fa-solid fa-bell bell-ringing mr-2"></i>NHẮC DEADLINE CÔNG VIỆC!</span>',
         html: `
           <div class="text-left bg-slate-900 border border-amber-500/40 rounded-xl p-3.5 mt-2 space-y-1.5">
-            <p class="text-xs font-bold uppercase text-rose-400">Hạng mục đến hạn (${n.time}):</p>
-            <p class="text-base font-extrabold text-white leading-snug">${n.title}</p>
-            ${n.note ? `<p class="text-xs text-amber-200 pt-1"><i class="fa-solid fa-circle-info mr-1"></i>${n.note}</p>` : ''}
+            <p class="text-xs font-bold uppercase text-rose-400">Hạng mục đến hạn (${escapeHtml(n.time)}):</p>
+            <p class="text-base font-extrabold text-white leading-snug">${escapeHtml(n.title)}</p>
+            ${n.note ? `<p class="text-xs text-amber-200 pt-1"><i class="fa-solid fa-circle-info mr-1"></i>${escapeHtml(n.note)}</p>` : ''}
           </div>
         `,
         showCancelButton: true,
         showDenyButton: true,
         confirmButtonText: '<i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> Mở làm ngay',
         denyButtonText: 'Nhắc lại sau 5p',
-        cancelButtonText: 'Đã xong',
+        cancelButtonText: 'Hoàn tất việc này',
         confirmButtonColor: '#f59e0b',
         denyButtonColor: '#0284c7',
-        cancelButtonColor: '#334155',
+        cancelButtonColor: '#10b981',
         background: '#0f172a',
         color: '#f8fafc',
         allowOutsideClick: false
@@ -850,6 +1034,8 @@
           };
           persistNotifyMap();
           Swal.fire({ toast: true, position: 'bottom-end', icon: 'info', title: `Sẽ nhắc lại lúc ${sH}:${sMin}`, showConfirmButton: false, timer: 1500, background: '#0f172a', color: '#fff' });
+        } else if (result.dismiss === Swal.DismissReason.cancel) {
+          completeItemPrompt(n.id);
         }
       });
     }
@@ -878,30 +1064,42 @@
           const res = await callGasApi({ action: "login", email: AUTH_STATE.email, pin: AUTH_STATE.pin });
           if (res && res.success) {
             ALL_LINKS = res.data || [];
+            ALL_HISTORY = res.history || [];
+            if (res.adminConfig) ADMIN_CONFIG_CACHE = res.adminConfig;
+            if (res.meta) applySiteMeta(res.meta);
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
             syncServerDeadlinesToNotifyMap();
             setUserRole(res.role, res.email, AUTH_STATE.pin);
           } else {
             clearSavedAuth();
             const pubRes = await callGasApi({ action: "getPublic" });
             ALL_LINKS = pubRes.data || [];
+            ALL_HISTORY = pubRes.history || [];
+            if (pubRes.meta) applySiteMeta(pubRes.meta);
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
             syncServerDeadlinesToNotifyMap();
             updateKpiStats();
             renderCategoryPills();
             filterLinks();
+            renderHistorySection();
           }
         } else {
           const pubRes = await callGasApi({ action: "getPublic" });
           ALL_LINKS = pubRes.data || [];
+          ALL_HISTORY = pubRes.history || [];
+          if (pubRes.meta) applySiteMeta(pubRes.meta);
           localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+          localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
           syncServerDeadlinesToNotifyMap();
           updateKpiStats();
           renderCategoryPills();
           filterLinks();
+          renderHistorySection();
         }
         if (showToast) {
-          Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: `Đã đồng bộ ${ALL_LINKS.length} link mới nhất!`, showConfirmButton: false, timer: 1400, background: '#0f172a', color: '#fbbf24' });
+          Swal.fire({ toast: true, position: 'bottom-end', icon: 'success', title: `Đã đồng bộ ${ALL_LINKS.length} link & ${ALL_HISTORY.length} lịch sử!`, showConfirmButton: false, timer: 1500, background: '#0f172a', color: '#fbbf24' });
         }
       } catch (err) {
         console.error(err);
@@ -922,16 +1120,19 @@
       showRandomQuote();
       updateNotifyHeaderBadge();
       setInterval(checkScheduledNotifications, 5000);
-      setInterval(filterLinks, 60000); // Cập nhật đếm ngược mỗi phút
+      setInterval(filterLinks, 60000);
 
       const cachedLocal = localStorage.getItem('7266_cached_links');
+      const cachedHist = localStorage.getItem('7266_cached_history');
       if (cachedLocal) {
         try {
           ALL_LINKS = JSON.parse(cachedLocal);
+          ALL_HISTORY = cachedHist ? JSON.parse(cachedHist) : [];
           syncServerDeadlinesToNotifyMap();
           updateKpiStats();
           renderCategoryPills();
           filterLinks();
+          renderHistorySection();
         } catch (e) {}
       }
 
@@ -946,11 +1147,18 @@
         return isCatDl || dl.hasDeadline;
       }).length;
       const managerCount = ALL_LINKS.filter(i => i.phanLoai === 'MANAGER').length;
+      const completedCount = ALL_HISTORY.filter(h => h.actionType === 'COMPLETED').length;
 
       document.getElementById('kpiTotalCount').textContent = total;
       document.getElementById('kpiDeadlineCount').textContent = deadlineCount;
       document.getElementById('kpiManagerCount').textContent = managerCount;
+      document.getElementById('kpiHistoryCount').textContent = completedCount;
       updateNotifyHeaderBadge();
+    }
+
+    function scrollToHistorySection() {
+      const el = document.getElementById('historyWorkspaceSection');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function quickFilterMode(mode) {
@@ -966,6 +1174,7 @@
       if (pin) AUTH_STATE.pin = pin;
 
       const btnAdd = document.getElementById('btnOpenAddModal');
+      const btnSettings = document.getElementById('btnOpenAdminSettings');
       const authBtnText = document.getElementById('authBtnText');
       const roleBadgeHeader = document.getElementById('roleBadgeHeader');
       const adminSection = document.getElementById('adminVaultSection');
@@ -973,6 +1182,7 @@
 
       if (role === 'ADMIN') {
         btnAdd.classList.remove('hidden');
+        btnSettings.classList.remove('hidden');
         authBtnText.innerHTML = `<span class="text-amber-400">Thoát Admin</span>`;
         roleBadgeHeader.textContent = 'ADMIN 7266';
         roleBadgeHeader.className = 'hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40';
@@ -980,6 +1190,7 @@
         managerSection.classList.remove('hidden');
       } else if (role === 'MANAGER') {
         btnAdd.classList.remove('hidden');
+        btnSettings.classList.add('hidden');
         authBtnText.innerHTML = `<span class="text-emerald-400">Thoát QL</span>`;
         roleBadgeHeader.textContent = 'QUẢN LÝ';
         roleBadgeHeader.className = 'hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
@@ -987,12 +1198,14 @@
         managerSection.classList.remove('hidden');
       } else {
         btnAdd.classList.add('hidden');
+        btnSettings.classList.add('hidden');
         authBtnText.textContent = 'Đăng nhập';
         roleBadgeHeader.textContent = 'NHÂN VIÊN';
         roleBadgeHeader.className = 'hidden sm:inline-flex px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-800 text-slate-300 border border-slate-700';
         adminSection.classList.add('hidden');
         managerSection.classList.add('hidden');
         ALL_LINKS = ALL_LINKS.filter(i => i.phanLoai === 'PUBLIC');
+        ALL_HISTORY = ALL_HISTORY.filter(h => h.phanLoai === 'PUBLIC');
       }
 
       CURRENT_CATEGORY = 'ALL';
@@ -1000,12 +1213,14 @@
       updateKpiStats();
       renderCategoryPills();
       filterLinks();
+      renderHistorySection();
     }
 
     function clearSavedAuth() {
       localStorage.removeItem('7266_auth_email');
       localStorage.removeItem('7266_auth_pin');
       AUTH_STATE = { role: 'PUBLIC', email: '', pin: '' };
+      ADMIN_CONFIG_CACHE = null;
     }
 
     async function handleAuthClick() {
@@ -1027,6 +1242,7 @@
           clearSavedAuth();
           setUserRole('PUBLIC', '', '');
           localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+          localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
         }
         return;
       }
@@ -1064,9 +1280,13 @@
             localStorage.setItem('7266_auth_email', email.trim());
             localStorage.setItem('7266_auth_pin', pin.trim());
             ALL_LINKS = res.data || [];
+            ALL_HISTORY = res.history || [];
+            if (res.adminConfig) ADMIN_CONFIG_CACHE = res.adminConfig;
+            if (res.meta) applySiteMeta(res.meta);
             localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
             syncServerDeadlinesToNotifyMap();
-            const welcomeTitle = res.role === 'ADMIN' ? 'Chào mừng Ông Chủ (Admin)!' : 'Đã mở quyền Quản Lý!';
+            const welcomeTitle = res.role === 'ADMIN' ? 'Chào mừng Ông Chủ (Admin)!' : 'Đã mở toàn quyền Quản Lý!';
             Swal.fire({ icon: 'success', title: welcomeTitle, timer: 950, showConfirmButton: false, background: '#0f172a', color: '#fff' });
             setUserRole(res.role, email.trim(), pin.trim());
           } else {
@@ -1090,7 +1310,7 @@
         const cls = isActive 
           ? 'bg-amber-500 text-slate-950 font-extrabold shadow-sm' 
           : 'bg-slate-800/95 text-slate-300 hover:bg-slate-700 font-semibold border border-slate-700/70';
-        return `<button onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs whitespace-nowrap transition cursor-pointer ${cls}">${label}</button>`;
+        return `<button onclick="setCategoryFilter('${cat.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-lg text-[11px] sm:text-xs whitespace-nowrap transition cursor-pointer ${cls}">${escapeHtml(label)}</button>`;
       }).join('');
     }
 
@@ -1115,7 +1335,8 @@
 
       const isAdmin = AUTH_STATE.role === 'ADMIN';
       const isManagerOrAdmin = AUTH_STATE.role === 'ADMIN' || AUTH_STATE.role === 'MANAGER';
-      const canDrag = isAdmin && CURRENT_CATEGORY === 'ALL' && QUICK_FILTER === 'ALL' && keyword === '';
+      // Cả Admin và Quản lý đều có quyền kéo thả sắp xếp khi đang ở chế độ xem tất cả
+      const canDrag = isManagerOrAdmin && CURRENT_CATEGORY === 'ALL' && QUICK_FILTER === 'ALL' && keyword === '';
 
       document.querySelectorAll('.drag-hint-badge').forEach(el => {
         if (canDrag) { el.classList.remove('hidden'); el.classList.add('inline-flex'); }
@@ -1138,11 +1359,7 @@
       });
 
       const publicItems = filtered.filter(i => i.phanLoai === 'PUBLIC');
-      const managerItems = filtered.filter(i => i.phanLoai === 'MANAGER').sort((a, b) => {
-        const aDl = parseDeadlineFromGhiChu(a.ghiChu).hasDeadline || String(a.danhMuc || '').toUpperCase().includes('DEADLINE') ? 0 : 1;
-        const bDl = parseDeadlineFromGhiChu(b.ghiChu).hasDeadline || String(b.danhMuc || '').toUpperCase().includes('DEADLINE') ? 0 : 1;
-        return aDl - bDl;
-      });
+      const managerItems = filtered.filter(i => i.phanLoai === 'MANAGER');
       const adminItems = filtered.filter(i => i.phanLoai === 'ADMIN');
 
       document.getElementById('publicCountBadge').textContent = `${publicItems.length} link`;
@@ -1188,13 +1405,17 @@
       const managerGrid = document.getElementById('managerLinksGrid');
       if (managerGrid && managerGrid.querySelector('[data-id]')) managerSortable = Sortable.create(managerGrid, options);
 
-      const adminGrid = document.getElementById('adminLinksGrid');
-      if (adminGrid && adminGrid.querySelector('[data-id]')) adminSortable = Sortable.create(adminGrid, options);
+      if (AUTH_STATE.role === 'ADMIN') {
+        const adminGrid = document.getElementById('adminLinksGrid');
+        if (adminGrid && adminGrid.querySelector('[data-id]')) adminSortable = Sortable.create(adminGrid, options);
+      }
     }
 
     async function saveNewOrderToSheet() {
-      if (AUTH_STATE.role !== 'ADMIN') return;
-      const adminIds = Array.from(document.querySelectorAll('#adminLinksGrid [data-id]')).map(el => el.getAttribute('data-id'));
+      if (AUTH_STATE.role !== 'ADMIN' && AUTH_STATE.role !== 'MANAGER') return;
+      const adminIds = AUTH_STATE.role === 'ADMIN'
+        ? Array.from(document.querySelectorAll('#adminLinksGrid [data-id]')).map(el => el.getAttribute('data-id'))
+        : [];
       const managerIds = Array.from(document.querySelectorAll('#managerLinksGrid [data-id]')).map(el => el.getAttribute('data-id'));
       const publicIds = Array.from(document.querySelectorAll('#publicLinksGrid [data-id]')).map(el => el.getAttribute('data-id'));
       const orderedIds = [...adminIds, ...managerIds, ...publicIds];
@@ -1217,6 +1438,12 @@
       } finally {
         if (refreshIcon) refreshIcon.classList.remove('fa-spin');
       }
+    }
+
+    function canManageCard(sectionType) {
+      if (AUTH_STATE.role === 'ADMIN') return true;
+      if (AUTH_STATE.role === 'MANAGER' && (sectionType === 'MANAGER' || sectionType === 'PUBLIC')) return true;
+      return false;
     }
 
     function createWorkCardHTML(item, sectionType, canDrag) {
@@ -1248,7 +1475,7 @@
       const deadlineBadgeHTML = displayTime ? `
         <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40">
           <i class="fa-solid fa-clock text-[9px] text-amber-400"></i>
-          <span>${displayTime}${countdownTxt ? ` • ${countdownTxt}` : ''}</span>
+          <span>${escapeHtml(displayTime)}${countdownTxt ? ` • ${escapeHtml(countdownTxt)}` : ''}</span>
         </span>
       ` : '';
 
@@ -1256,46 +1483,52 @@
         ? 'bg-amber-500/20 border-amber-400/70 text-amber-300 font-bold'
         : 'bg-slate-800/90 hover:bg-slate-700 border-slate-700 text-slate-300 font-medium';
 
-      const dragHandleHTML = canDrag ? `
+      const allowControl = canManageCard(sectionType);
+
+      const dragHandleHTML = (canDrag && allowControl) ? `
         <div title="Nắm kéo để đổi vị trí" class="drag-handle w-6 h-6 shrink-0 rounded-md bg-slate-800/90 hover:bg-amber-500/20 text-slate-400 hover:text-amber-400 border border-slate-700/80 flex items-center justify-center cursor-grab active:cursor-grabbing transition">
           <i class="fa-solid fa-grip-vertical text-[10px]"></i>
         </div>
       ` : '';
       
-      const adminTools = (AUTH_STATE.role === 'ADMIN') ? `
+      const manageTools = allowControl ? `
         <div class="flex items-center gap-1 ml-auto shrink-0">
           <button onclick='editItem(${JSON.stringify(item).replace(/'/g, "&#39;")})' title="Sửa link & cài Deadline" class="w-6 h-6 rounded-md bg-slate-800/95 hover:bg-amber-500 hover:text-slate-950 text-slate-300 flex items-center justify-center transition cursor-pointer">
             <i class="fa-solid fa-pen text-[10px]"></i>
           </button>
-          <button onclick="deleteItem('${item.id}')" title="Xóa" class="w-6 h-6 rounded-md bg-slate-800/95 hover:bg-rose-500 hover:text-white text-slate-300 flex items-center justify-center transition cursor-pointer">
+          <button onclick="deleteItem('${item.id}')" title="Xóa công việc" class="w-6 h-6 rounded-md bg-slate-800/95 hover:bg-rose-500 hover:text-white text-slate-300 flex items-center justify-center transition cursor-pointer">
             <i class="fa-solid fa-trash text-[10px]"></i>
           </button>
         </div>
       ` : '';
 
       return `
-        <div data-id="${item.id}" class="${cardClass} rounded-2xl p-3.5 flex flex-col justify-between gap-3">
+        <div data-id="${escapeHtml(item.id)}" class="${cardClass} rounded-2xl p-3.5 flex flex-col justify-between gap-3">
           <div>
             <div class="flex items-center gap-1.5 mb-2 flex-wrap">
               ${dragHandleHTML}
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide border ${tagClass} truncate max-w-[150px]">${item.danhMuc}</span>
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide border ${tagClass} truncate max-w-[140px]">${escapeHtml(item.danhMuc)}</span>
               ${deadlineBadgeHTML}
-              ${adminTools}
+              ${manageTools}
             </div>
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="block text-sm font-extrabold text-white hover:text-amber-300 transition leading-snug line-clamp-2">${item.tieuDe}</a>
-            ${dl.cleanNote ? `<p class="text-[11px] text-slate-300/85 mt-1.5 leading-relaxed line-clamp-2"><i class="fa-solid fa-circle-info text-amber-400/85 mr-1 text-[10px]"></i>${dl.cleanNote}</p>` : ''}
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="block text-sm font-extrabold text-white hover:text-amber-300 transition leading-snug line-clamp-2">${escapeHtml(item.tieuDe)}</a>
+            ${dl.cleanNote ? `<p class="text-[11px] text-slate-300/85 mt-1.5 leading-relaxed line-clamp-2"><i class="fa-solid fa-circle-info text-amber-400/85 mr-1 text-[10px]"></i>${escapeHtml(dl.cleanNote)}</p>` : ''}
           </div>
 
           <div class="flex items-center gap-1.5 pt-2.5 border-t border-slate-800/80">
-            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-3 rounded-xl text-xs font-extrabold ${openBtnClass} shadow flex items-center justify-center gap-1.5 transition">
-              <span>Mở liên kết</span>
-              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="flex-1 py-1.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-extrabold ${openBtnClass} shadow flex items-center justify-center gap-1 transition whitespace-nowrap">
+              <span>Mở link</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
             </a>
-            <button onclick="openNotifyModal('${item.id}')" title="Hẹn giờ nhắc việc" class="px-2.5 py-1.5 rounded-xl text-[11px] border ${notifyBtnClass} flex items-center justify-center gap-1 cursor-pointer transition shrink-0">
-              <i class="fa-solid fa-bell text-[10px] ${scheduled ? 'text-amber-400' : ''}"></i>
-              <span>${scheduled ? scheduled.time : 'Hẹn giờ'}</span>
+            <button onclick="completeItemPrompt('${item.id}')" title="Đánh dấu hoàn tất & lưu lịch sử" class="py-1.5 px-2.5 rounded-xl text-[11px] sm:text-xs font-bold bg-teal-500/20 hover:bg-teal-500 text-teal-300 hover:text-slate-950 border border-teal-500/45 flex items-center justify-center gap-1 cursor-pointer transition shrink-0 whitespace-nowrap">
+              <i class="fa-solid fa-circle-check text-[10px]"></i>
+              <span>Hoàn tất</span>
             </button>
-            <button onclick="copyLink('${item.url}')" title="Sao chép đường dẫn" class="w-8 h-8 rounded-xl text-xs bg-slate-800/95 hover:bg-slate-700 text-slate-300 border border-slate-700/80 flex items-center justify-center cursor-pointer shrink-0">
+            <button onclick="openNotifyModal('${item.id}')" title="Hẹn giờ nhắc việc" class="px-2 py-1.5 rounded-xl text-[11px] border ${notifyBtnClass} flex items-center justify-center gap-1 cursor-pointer transition shrink-0">
+              <i class="fa-solid fa-bell text-[10px] ${scheduled ? 'text-amber-400' : ''}"></i>
+              ${scheduled ? `<span class="text-[10px]">${escapeHtml(scheduled.time)}</span>` : ''}
+            </button>
+            <button onclick="copyLink('${item.url.replace(/'/g, "\\'")}')" title="Sao chép đường dẫn" class="w-8 h-8 rounded-xl text-xs bg-slate-800/95 hover:bg-slate-700 text-slate-300 border border-slate-700/80 flex items-center justify-center cursor-pointer shrink-0">
               <i class="fa-regular fa-copy"></i>
             </button>
           </div>
@@ -1308,6 +1541,246 @@
       Swal.fire({ toast: true, position: 'bottom', icon: 'success', title: 'Đã sao chép đường dẫn!', showConfirmButton: false, timer: 1200, background: '#0f172a', color: '#fff' });
     }
 
+    // ================= HOÀN TẤT CÔNG VIỆC & LƯU LỊCH SỬ =================
+    async function completeItemPrompt(id) {
+      const item = ALL_LINKS.find(x => String(x.id) === String(id));
+      if (!item) return;
+
+      const dl = parseDeadlineFromGhiChu(item.ghiChu);
+      const isDaily = dl.mode === 'DAILY';
+      const isLoggedIn = AUTH_STATE.role === 'ADMIN' || AUTH_STATE.role === 'MANAGER';
+      const actorBadge = AUTH_STATE.role === 'ADMIN'
+        ? '👑 Admin (binhthien.online)'
+        : (AUTH_STATE.role === 'MANAGER' ? '👔 Quản lý (quanly7266)' : '👥 Nhân viên (Công khai)');
+
+      const { value: formRes } = await Swal.fire({
+        title: '<span class="text-teal-400 font-extrabold text-base"><i class="fa-solid fa-circle-check mr-1.5"></i>Xác Nhận Hoàn Tất Công Việc</span>',
+        html: `
+          <div class="text-left space-y-3 mt-1">
+            <div class="bg-slate-900 border border-slate-700/80 rounded-xl p-3">
+              <p class="text-[10px] font-bold uppercase text-teal-400">Hạng mục hoàn tất:</p>
+              <p class="text-sm font-extrabold text-white mt-0.5">${escapeHtml(item.tieuDe)}</p>
+              <p class="text-[11px] text-slate-400 mt-1">Người ghi nhận: <span class="text-amber-300 font-bold">${actorBadge}</span></p>
+            </div>
+            ${!isLoggedIn ? `
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1">Tên bạn (Tùy chọn):</label>
+                <input id="swal-comp-actor" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="VD: Toán, Nhi, Tân...">
+              </div>
+            ` : ''}
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 mb-1">Ghi chú kết quả hoàn tất (Tùy chọn):</label>
+              <input id="swal-comp-note" type="text" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" placeholder="VD: Đã hoàn tất 100% đúng hạn...">
+            </div>
+            <label class="flex items-start gap-2 bg-slate-900/90 border border-slate-700/70 rounded-xl p-2.5 cursor-pointer">
+              <input id="swal-comp-archive" type="checkbox" ${isDaily ? '' : 'checked'} class="mt-0.5 accent-teal-500">
+              <span class="text-[11px] text-slate-300 leading-snug">
+                <b>Ẩn khỏi danh sách đang làm</b> (Chuyển vào mục Lịch sử bên dưới)
+                ${isDaily ? '<br><span class="text-amber-300 text-[10px]">* Việc này đặt lặp Hằng ngày nên mặc định giữ lại thẻ cho ngày mai.</span>' : ''}
+              </span>
+            </label>
+          </div>
+        `,
+        showCancelButton: true,
+        confirmButtonText: '<i class="fa-solid fa-check mr-1"></i> Hoàn Tất & Lưu Lịch Sử',
+        cancelButtonText: 'Hủy',
+        confirmButtonColor: '#14b8a6',
+        cancelButtonColor: '#334155',
+        background: '#0f172a',
+        color: '#f8fafc',
+        preConfirm: () => {
+          const actorInput = document.getElementById('swal-comp-actor');
+          return {
+            actorName: actorInput ? actorInput.value.trim() : '',
+            note: document.getElementById('swal-comp-note').value.trim(),
+            archiveTask: document.getElementById('swal-comp-archive').checked
+          };
+        }
+      });
+
+      if (formRes) {
+        Swal.fire({ title: 'Đang lưu lịch sử...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+        try {
+          const out = await callGasApi({
+            action: "complete",
+            email: AUTH_STATE.email,
+            pin: AUTH_STATE.pin,
+            id: id,
+            note: formRes.note,
+            archiveTask: formRes.archiveTask,
+            actorName: formRes.actorName
+          });
+
+          if (out && out.success) {
+            if (out.data) {
+              ALL_LINKS = out.data;
+              localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            }
+            if (out.history) {
+              ALL_HISTORY = out.history;
+              localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
+            }
+            if (formRes.archiveTask && NOTIFY_MAP[id]) {
+              delete NOTIFY_MAP[id];
+              localStorage.setItem('7266_notify_schedules', JSON.stringify(NOTIFY_MAP));
+            }
+            updateKpiStats();
+            renderCategoryPills();
+            filterLinks();
+            renderHistorySection();
+            Swal.fire({ icon: 'success', title: 'Đã hoàn tất & lưu vào Lịch sử!', timer: 1100, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+          } else {
+            Swal.fire({ icon: 'error', title: 'Không thể hoàn tất', text: out ? out.message : 'Lỗi hệ thống', background: '#0f172a', color: '#fff' });
+          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: err.message, background: '#0f172a', color: '#fff' });
+        }
+      }
+    }
+
+    function setHistoryFilter(mode) {
+      HISTORY_FILTER = mode;
+      renderHistorySection();
+    }
+
+    function renderHistorySection() {
+      const completedCount = ALL_HISTORY.filter(h => h.actionType === 'COMPLETED').length;
+      const deletedCount = ALL_HISTORY.filter(h => h.actionType === 'DELETED').length;
+
+      const tabAll = document.getElementById('histTabAll');
+      const tabComp = document.getElementById('histTabCompleted');
+      const tabDel = document.getElementById('histTabDeleted');
+
+      tabAll.textContent = `Tất cả (${ALL_HISTORY.length})`;
+      tabComp.textContent = `✅ Hoàn tất (${completedCount})`;
+      tabDel.textContent = `🗑️ Đã xóa (${deletedCount})`;
+
+      tabAll.className = HISTORY_FILTER === 'ALL'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-teal-500 text-slate-950 cursor-pointer transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 cursor-pointer transition';
+
+      tabComp.className = HISTORY_FILTER === 'COMPLETED'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-emerald-500 text-slate-950 cursor-pointer transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-emerald-300 border border-slate-700 hover:bg-slate-700 cursor-pointer transition';
+
+      tabDel.className = HISTORY_FILTER === 'DELETED'
+        ? 'px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-rose-500 text-white cursor-pointer transition'
+        : 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-rose-300 border border-slate-700 hover:bg-slate-700 cursor-pointer transition';
+
+      const keyword = (document.getElementById('historySearchInput')?.value || '').toLowerCase().trim();
+      const filtered = ALL_HISTORY.filter(h => {
+        if (HISTORY_FILTER !== 'ALL' && h.actionType !== HISTORY_FILTER) return false;
+        if (!keyword) return true;
+        return String(h.tieuDe || '').toLowerCase().includes(keyword) ||
+          String(h.actor || '').toLowerCase().includes(keyword) ||
+          String(h.danhMuc || '').toLowerCase().includes(keyword) ||
+          String(h.ghiChu || '').toLowerCase().includes(keyword);
+      });
+
+      const container = document.getElementById('historyListContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `<p class="text-center py-6 text-xs text-slate-500">Không có bản ghi lịch sử nào phù hợp.</p>`;
+        return;
+      }
+
+      const canRestore = AUTH_STATE.role === 'ADMIN' || AUTH_STATE.role === 'MANAGER';
+
+      container.innerHTML = filtered.map(h => {
+        const isComp = h.actionType === 'COMPLETED';
+        const statusBadge = isComp
+          ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 whitespace-nowrap"><i class="fa-solid fa-check mr-1"></i>ĐÃ HOÀN TẤT</span>`
+          : `<span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40 whitespace-nowrap"><i class="fa-solid fa-trash mr-1"></i>ĐÃ XÓA</span>`;
+
+        const zoneLabel = h.phanLoai === 'ADMIN' ? 'Admin' : (h.phanLoai === 'MANAGER' ? 'Quản lý' : 'Chung');
+        const zoneBadge = h.phanLoai === 'ADMIN'
+          ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">${zoneLabel}</span>`
+          : (h.phanLoai === 'MANAGER'
+            ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">${zoneLabel}</span>`
+            : `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">${zoneLabel}</span>`);
+
+        const isAdminActor = String(h.actor || '').toLowerCase().includes('admin');
+        const actorPill = isAdminActor
+          ? `<span class="text-amber-300 font-extrabold"><i class="fa-solid fa-crown mr-1 text-[10px]"></i>${escapeHtml(h.actor)}</span>`
+          : `<span class="text-emerald-300 font-bold"><i class="fa-solid fa-user-check mr-1 text-[10px]"></i>${escapeHtml(h.actor)}</span>`;
+
+        const restoreBtn = canRestore ? `
+          <button onclick="restoreHistoryPrompt('${h.historyId}')" title="Khôi phục công việc này lên lại bảng" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 hover:bg-amber-500 text-slate-200 hover:text-slate-950 border border-slate-700 cursor-pointer transition shrink-0">
+            <i class="fa-solid fa-rotate-left mr-1"></i>Khôi phục
+          </button>
+        ` : '';
+
+        return `
+          <div class="bg-slate-900/90 border border-slate-800 hover:border-slate-700 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                ${statusBadge}
+                ${zoneBadge}
+                <span class="text-[10px] font-bold uppercase text-slate-400">${escapeHtml(h.danhMuc)}</span>
+                <span class="text-[10px] text-slate-500">•</span>
+                <span class="text-[11px]">${actorPill}</span>
+                <span class="text-[10px] text-slate-400 font-mono bg-slate-950 px-1.5 py-0.5 rounded border border-slate-800"><i class="fa-regular fa-clock mr-1 text-teal-400"></i>${escapeHtml(h.timestamp)}</span>
+              </div>
+              <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" class="block text-xs sm:text-sm font-bold text-slate-100 hover:text-amber-300 truncate">
+                ${escapeHtml(h.tieuDe)}
+              </a>
+              ${h.ghiChu ? `<p class="text-[11px] text-slate-400 truncate"><i class="fa-solid fa-comment-dots mr-1 text-slate-500"></i>${escapeHtml(h.ghiChu)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <a href="${escapeHtml(h.url)}" target="_blank" rel="noopener noreferrer" title="Mở lại link" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-sky-500 text-slate-300 hover:text-slate-950 flex items-center justify-center text-xs transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </a>
+              ${restoreBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function restoreHistoryPrompt(historyId) {
+      if (AUTH_STATE.role !== 'ADMIN' && AUTH_STATE.role !== 'MANAGER') return;
+
+      const confirmRes = await Swal.fire({
+        title: 'Khôi phục công việc này?',
+        text: 'Thẻ công việc sẽ được đưa trở lại danh sách hoạt động bên trên.',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#f59e0b',
+        cancelButtonColor: '#334155',
+        confirmButtonText: 'Khôi phục ngay',
+        cancelButtonText: 'Hủy',
+        background: '#0f172a',
+        color: '#f8fafc'
+      });
+
+      if (confirmRes.isConfirmed) {
+        Swal.fire({ title: 'Đang khôi phục...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+        try {
+          const out = await callGasApi({
+            action: "restore",
+            email: AUTH_STATE.email,
+            pin: AUTH_STATE.pin,
+            historyId: historyId
+          });
+          if (out && out.success) {
+            ALL_LINKS = out.data || [];
+            ALL_HISTORY = out.history || [];
+            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
+            updateKpiStats();
+            renderCategoryPills();
+            filterLinks();
+            renderHistorySection();
+            Swal.fire({ icon: 'success', title: 'Đã khôi phục thành công!', timer: 950, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+          } else {
+            Swal.fire({ icon: 'error', title: 'Lỗi khôi phục', text: out ? out.message : 'Không thể khôi phục', background: '#0f172a', color: '#fff' });
+          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: err.message, background: '#0f172a', color: '#fff' });
+        }
+      }
+    }
+
+    // ================= FORM THÊM / SỬA LINK (CHO CẢ ADMIN & QUẢN LÝ) =================
     function renderFormCategoryPicks(selectedCat = '') {
       const cats = [...new Set(ALL_LINKS.map(i => i.danhMuc).filter(Boolean))];
       const container = document.getElementById('categoryQuickPicks');
@@ -1321,7 +1794,7 @@
         const cls = isSelected
           ? 'bg-amber-500 text-slate-950 font-extrabold border-amber-400'
           : 'bg-slate-800/95 hover:bg-slate-700 text-slate-200 border-slate-700';
-        return `<button type="button" onclick="pickFormCategory('${c.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] border transition cursor-pointer ${cls}">${c}</button>`;
+        return `<button type="button" onclick="pickFormCategory('${c.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg text-[11px] border transition cursor-pointer ${cls}">${escapeHtml(c)}</button>`;
       }).join('');
     }
 
@@ -1355,21 +1828,22 @@
 
     function openFormModal(item = null) {
       if (AUTH_STATE.role !== 'ADMIN' && AUTH_STATE.role !== 'MANAGER') return;
-      if (item && AUTH_STATE.role !== 'ADMIN') return;
+      if (item && AUTH_STATE.role === 'MANAGER' && item.phanLoai === 'ADMIN') return;
 
       document.getElementById('linkForm').reset();
       document.getElementById('itemId').value = item ? item.id : '';
       document.getElementById('modalTitle').textContent = item ? 'Cập Nhật Liên Kết & Deadline' : 'Thêm Liên Kết Mới';
 
       const selectRole = document.getElementById('itemPhanLoai');
+      const optAdminZone = document.getElementById('optAdminZone');
       const managerHint = document.getElementById('managerRoleHint');
 
       if (AUTH_STATE.role === 'MANAGER') {
-        selectRole.value = 'MANAGER';
-        selectRole.disabled = true;
+        if (optAdminZone) optAdminZone.classList.add('hidden');
         managerHint.classList.remove('hidden');
+        selectRole.value = item ? (item.phanLoai === 'PUBLIC' ? 'PUBLIC' : 'MANAGER') : 'MANAGER';
       } else {
-        selectRole.disabled = false;
+        if (optAdminZone) optAdminZone.classList.remove('hidden');
         managerHint.classList.add('hidden');
         selectRole.value = item ? item.phanLoai : 'PUBLIC';
       }
@@ -1400,7 +1874,11 @@
     }
 
     function closeFormModal() { document.getElementById('linkFormModal').classList.add('hidden'); }
-    function editItem(item) { if (AUTH_STATE.role === 'ADMIN') openFormModal(item); }
+    function editItem(item) {
+      if (AUTH_STATE.role === 'ADMIN' || (AUTH_STATE.role === 'MANAGER' && item.phanLoai !== 'ADMIN')) {
+        openFormModal(item);
+      }
+    }
 
     async function submitLinkForm(e) {
       e.preventDefault();
@@ -1410,10 +1888,12 @@
       const plainNote = document.getElementById('itemGhiChu').value.trim();
 
       const combinedGhiChu = buildGhiChuWithDeadline(dlTime, dlMode, dlDate, plainNote);
+      let chosenZone = document.getElementById('itemPhanLoai').value;
+      if (AUTH_STATE.role === 'MANAGER' && chosenZone === 'ADMIN') chosenZone = 'MANAGER';
 
       const payload = {
         id: document.getElementById('itemId').value,
-        phanLoai: AUTH_STATE.role === 'MANAGER' ? 'MANAGER' : document.getElementById('itemPhanLoai').value,
+        phanLoai: chosenZone,
         danhMuc: document.getElementById('itemDanhMuc').value.trim(),
         tieuDe: document.getElementById('itemTieuDe').value.trim(),
         url: document.getElementById('itemUrl').value.trim(),
@@ -1426,45 +1906,246 @@
       try {
         const res = await callGasApi({ action: "save", email: AUTH_STATE.email, pin: AUTH_STATE.pin, item: payload });
         closeFormModal();
-        if (res && res.data) {
-          ALL_LINKS = res.data;
-          localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
-          syncServerDeadlinesToNotifyMap();
+        if (res && res.success) {
+          if (res.data) {
+            ALL_LINKS = res.data;
+            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            syncServerDeadlinesToNotifyMap();
+          }
+          updateKpiStats();
+          renderCategoryPills();
+          filterLinks();
+          Swal.fire({ icon: 'success', title: dlTime ? `Đã lưu & đặt nhắc ${dlTime}!` : 'Đã lưu!', timer: 1000, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+        } else {
+          Swal.fire({ icon: 'error', title: 'Từ chối thao tác', text: res ? res.message : 'Lỗi lưu dữ liệu', background: '#0f172a', color: '#fff' });
         }
-        updateKpiStats();
-        renderCategoryPills();
-        filterLinks();
-        Swal.fire({ icon: 'success', title: dlTime ? `Đã lưu & đặt nhắc ${dlTime}!` : 'Đã lưu!', timer: 1000, showConfirmButton: false, background: '#0f172a', color: '#fff' });
       } catch (err) {
         Swal.fire({ icon: 'error', title: 'Lỗi lưu dữ liệu', text: err.message, background: '#0f172a', color: '#fff' });
       }
     }
 
     async function deleteItem(id) {
-      if (AUTH_STATE.role !== 'ADMIN') return;
+      const target = ALL_LINKS.find(x => String(x.id) === String(id));
+      if (!target) return;
+      if (AUTH_STATE.role !== 'ADMIN' && !(AUTH_STATE.role === 'MANAGER' && target.phanLoai !== 'ADMIN')) return;
+
       const res = await Swal.fire({
-        title: 'Xóa liên kết này?', icon: 'warning', showCancelButton: true,
-        confirmButtonColor: '#e11d48', cancelButtonColor: '#334155', confirmButtonText: 'Xóa', cancelButtonText: 'Hủy',
-        background: '#0f172a', color: '#fff'
+        title: 'Xóa liên kết này?',
+        text: 'Mục này sẽ được lưu vào Lịch sử đã xóa để có thể xem lại hoặc khôi phục khi cần.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        cancelButtonColor: '#334155',
+        confirmButtonText: 'Xóa & Lưu Lịch Sử',
+        cancelButtonText: 'Hủy',
+        background: '#0f172a',
+        color: '#fff'
       });
       if (res.isConfirmed) {
         Swal.fire({ title: 'Đang xóa...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
         try {
           const out = await callGasApi({ action: "delete", email: AUTH_STATE.email, pin: AUTH_STATE.pin, id: id });
-          if (out && out.data) {
-            ALL_LINKS = out.data;
-            localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+          if (out && out.success) {
+            if (out.data) {
+              ALL_LINKS = out.data;
+              localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
+            }
+            if (out.history) {
+              ALL_HISTORY = out.history;
+              localStorage.setItem('7266_cached_history', JSON.stringify(ALL_HISTORY));
+            }
+            if (NOTIFY_MAP[id]) {
+              delete NOTIFY_MAP[id];
+              localStorage.setItem('7266_notify_schedules', JSON.stringify(NOTIFY_MAP));
+            }
+            updateKpiStats();
+            renderCategoryPills();
+            filterLinks();
+            renderHistorySection();
+            Swal.fire({ icon: 'success', title: 'Đã xóa & lưu lịch sử!', timer: 900, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+          } else {
+            Swal.fire({ icon: 'error', title: 'Không thể xóa', text: out ? out.message : 'Lỗi xóa', background: '#0f172a', color: '#fff' });
           }
-          if (NOTIFY_MAP[id]) {
-            delete NOTIFY_MAP[id];
-            localStorage.setItem('7266_notify_schedules', JSON.stringify(NOTIFY_MAP));
-          }
+        } catch (err) {
+          Swal.fire({ icon: 'error', title: 'Lỗi xóa', text: err.message, background: '#0f172a', color: '#fff' });
+        }
+      }
+    }
+
+    // ================= BẢNG ĐIỀU KHIỂN SUPER ADMIN TRỰC TIẾP TRÊN WEB =================
+    function switchAdminTab(tabName) {
+      ['ACCOUNTS', 'BRANDING', 'QUOTES'].forEach(t => {
+        const btn = document.getElementById('admTabBtn' + t);
+        const pane = document.getElementById('admTabPane' + t);
+        if (t === tabName) {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-500 text-slate-950 cursor-pointer whitespace-nowrap';
+          pane.classList.remove('hidden');
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700 cursor-pointer whitespace-nowrap';
+          pane.classList.add('hidden');
+        }
+      });
+    }
+
+    function openAdminSettingsModal() {
+      if (AUTH_STATE.role !== 'ADMIN') return;
+
+      const cfg = ADMIN_CONFIG_CACHE || {
+        adminEmail: AUTH_STATE.email,
+        adminPin: AUTH_STATE.pin,
+        managerEmail: 'quanly7266@gmail.com',
+        managerPin: '7266',
+        hubTitle: document.getElementById('hubMainTitle').textContent,
+        hubSubtitle: document.getElementById('hubMainSubtitle').textContent,
+        quotes: MOTIVATION_QUOTES
+      };
+
+      document.getElementById('cfgAdminEmail').value = cfg.adminEmail || AUTH_STATE.email;
+      document.getElementById('cfgAdminPin').value = cfg.adminPin || AUTH_STATE.pin;
+      document.getElementById('cfgManagerEmail').value = cfg.managerEmail || 'quanly7266@gmail.com';
+      document.getElementById('cfgManagerPin').value = cfg.managerPin || '7266';
+      document.getElementById('cfgHubTitle').value = cfg.hubTitle || '7266 WORKSPACE HUB';
+      document.getElementById('cfgHubSubtitle').value = cfg.hubSubtitle || 'Tài Nguyên Siêu Thị 7266';
+      document.getElementById('cfgQuotesText').value = (cfg.quotes && cfg.quotes.length > 0 ? cfg.quotes : MOTIVATION_QUOTES).join('\n');
+
+      const cats = [...new Set(ALL_LINKS.map(i => i.danhMuc).filter(Boolean))];
+      const oldCatSelect = document.getElementById('bulkOldCategory');
+      oldCatSelect.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      document.getElementById('bulkNewCategory').value = '';
+
+      switchAdminTab('ACCOUNTS');
+      document.getElementById('adminSettingsModal').classList.remove('hidden');
+    }
+
+    function closeAdminSettingsModal() {
+      document.getElementById('adminSettingsModal').classList.add('hidden');
+    }
+
+    function resetQuotesToDefault() {
+      document.getElementById('cfgQuotesText').value = DEFAULT_MOTIVATION_QUOTES.join('\n');
+    }
+
+    async function saveAdminSettingsForm(e) {
+      e.preventDefault();
+      if (AUTH_STATE.role !== 'ADMIN') return;
+
+      const quotesArr = document.getElementById('cfgQuotesText').value
+        .split('\n')
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      const settingsPayload = {
+        adminEmail: document.getElementById('cfgAdminEmail').value.trim(),
+        adminPin: document.getElementById('cfgAdminPin').value.trim(),
+        managerEmail: document.getElementById('cfgManagerEmail').value.trim(),
+        managerPin: document.getElementById('cfgManagerPin').value.trim(),
+        hubTitle: document.getElementById('cfgHubTitle').value.trim(),
+        hubSubtitle: document.getElementById('cfgHubSubtitle').value.trim(),
+        quotes: quotesArr
+      };
+
+      Swal.fire({ title: 'Đang lưu cấu hình lên Cloud...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+
+      try {
+        const res = await callGasApi({
+          action: "saveSettings",
+          email: AUTH_STATE.email,
+          pin: AUTH_STATE.pin,
+          settings: settingsPayload
+        });
+
+        if (res && res.success) {
+          AUTH_STATE.email = settingsPayload.adminEmail;
+          AUTH_STATE.pin = settingsPayload.adminPin;
+          localStorage.setItem('7266_auth_email', settingsPayload.adminEmail);
+          localStorage.setItem('7266_auth_pin', settingsPayload.adminPin);
+          if (res.adminConfig) ADMIN_CONFIG_CACHE = res.adminConfig;
+          if (res.meta) applySiteMeta(res.meta);
+          closeAdminSettingsModal();
+          Swal.fire({ icon: 'success', title: 'Đã cập nhật toàn bộ hệ thống!', timer: 1100, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+        } else {
+          Swal.fire({ icon: 'error', title: 'Lỗi lưu cấu hình', text: res ? res.message : 'Không thể lưu', background: '#0f172a', color: '#fff' });
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi kết nối', text: err.message, background: '#0f172a', color: '#fff' });
+      }
+    }
+
+    async function executeBulkRenameCategory() {
+      if (AUTH_STATE.role !== 'ADMIN') return;
+      const oldCategory = document.getElementById('bulkOldCategory').value;
+      const newCategory = document.getElementById('bulkNewCategory').value.trim();
+      if (!oldCategory || !newCategory) {
+        Swal.fire({ icon: 'warning', title: 'Thiếu thông tin', text: 'Vui lòng nhập tên danh mục mới!', background: '#0f172a', color: '#fff' });
+        return;
+      }
+
+      Swal.fire({ title: 'Đang cập nhật hàng loạt...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+      try {
+        const res = await callGasApi({
+          action: "renameCategory",
+          email: AUTH_STATE.email,
+          pin: AUTH_STATE.pin,
+          oldCategory: oldCategory,
+          newCategory: newCategory
+        });
+        if (res && res.success) {
+          ALL_LINKS = res.data || [];
+          localStorage.setItem('7266_cached_links', JSON.stringify(ALL_LINKS));
           updateKpiStats();
           renderCategoryPills();
           filterLinks();
-          Swal.fire({ icon: 'success', title: 'Đã xóa!', timer: 800, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+          openAdminSettingsModal();
+          Swal.fire({ icon: 'success', title: `Đã cập nhật ${res.updatedCount} thẻ sang "${newCategory}"!`, timer: 1300, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+        }
+      } catch (err) {
+        Swal.fire({ icon: 'error', title: 'Lỗi cập nhật', text: err.message, background: '#0f172a', color: '#fff' });
+      }
+    }
+
+    function exportFullBackupJson() {
+      const backupObj = {
+        exportedAt: new Date().toISOString(),
+        hubTitle: document.getElementById('hubMainTitle').textContent,
+        links: ALL_LINKS,
+        history: ALL_HISTORY
+      };
+      const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Backup_7266_Workspace_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function confirmClearHistoryAdmin() {
+      if (AUTH_STATE.role !== 'ADMIN') return;
+      const res = await Swal.fire({
+        title: 'Dọn sạch toàn bộ Lịch sử?',
+        text: 'Thao tác này sẽ xóa các dòng trong tab HISTORY trên Google Sheet.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        cancelButtonColor: '#334155',
+        confirmButtonText: 'Xóa sạch lịch sử',
+        cancelButtonText: 'Hủy',
+        background: '#0f172a',
+        color: '#fff'
+      });
+      if (res.isConfirmed) {
+        Swal.fire({ title: 'Đang dọn lịch sử...', allowOutsideClick: false, didOpen: () => Swal.showLoading(), background: '#0f172a', color: '#fff' });
+        try {
+          const out = await callGasApi({ action: "clearHistory", email: AUTH_STATE.email, pin: AUTH_STATE.pin });
+          if (out && out.success) {
+            ALL_HISTORY = [];
+            localStorage.setItem('7266_cached_history', JSON.stringify([]));
+            updateKpiStats();
+            renderHistorySection();
+            Swal.fire({ icon: 'success', title: 'Đã dọn sạch lịch sử!', timer: 900, showConfirmButton: false, background: '#0f172a', color: '#fff' });
+          }
         } catch (err) {
-          Swal.fire({ icon: 'error', title: 'Lỗi xóa', text: err.message, background: '#0f172a', color: '#fff' });
+          Swal.fire({ icon: 'error', title: 'Lỗi', text: err.message, background: '#0f172a', color: '#fff' });
         }
       }
     }
